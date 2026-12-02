@@ -12,6 +12,16 @@ const reader = createReader(process.cwd(), keystaticConfig);
 // Markdoc transform config: custom tags rendered to the markup the `.blog-content`
 // CSS targets. Headings/lists/tables use Markdoc defaults.
 const markdocConfig: Config = {
+  nodes: {
+    // Every table sits in a scroll box, so one too wide for a phone scrolls by itself (see .table-scroll in v2.css).
+    table: {
+      transform(node: Node, config: Config): RenderableTreeNode {
+        return new Markdoc.Tag("div", { class: "table-scroll" }, [
+          new Markdoc.Tag("table", node.transformAttributes(config), node.transformChildren(config)),
+        ]);
+      },
+    },
+  },
   tags: {
     callout: {
       render: "div",
