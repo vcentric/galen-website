@@ -1433,6 +1433,14 @@ main > .v2, main > .page-in > .v2 { min-height: 100vh; }
 .v2 .post-tabs { gap: 0.25rem 1.15rem; }
 .v2 .post-tabs button { font-size: 0.88rem; }
 .v2 .post-band .blog-content .action-box { background: var(--color-light); border: 1px solid #ead9ca; box-shadow: none; }
+/* Article tables sit in a .table-scroll box (lib/posts.ts): a table too wide for a phone scrolls inside it, and never moves the page. Cells are tighter on phones so most tables fit without scrolling. */
+.v2 .blog-content .table-scroll { margin: 3rem 0; overflow-x: auto; border-radius: 1.5rem; }
+.v2 .blog-content .table-scroll table { margin: 0; }
+@media (max-width: 640px) {
+  .v2 .blog-content th, .v2 .blog-content td { padding: 0.85rem 0.75rem; }
+  .v2 .blog-content th { font-size: 0.75rem; letter-spacing: 0.03em; }
+  .v2 .blog-content td { font-size: 0.94rem; line-height: 1.6; }
+}
 
 /* ═══════ Footer: a shade darker than the dark sections, so it reads as its own block ═══════ */
 .v2.foot { background: #222; padding-block: clamp(2.75rem, 6vw, 4rem) 1.75rem; font-size: 0.92rem; }

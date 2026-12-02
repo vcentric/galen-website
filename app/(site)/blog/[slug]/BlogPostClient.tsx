@@ -210,7 +210,18 @@ export default function BlogPostClient({
                     <span className="font-primary font-bold text-orange shrink-0">
                       {index + 1}.
                     </span>
-                    <span className="break-words">{source}</span>
+                    {/* A web address has no spaces to break at, so it may break anywhere: otherwise a long one pushes the page sideways on phones. */}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      {source.split(/(https?:\/\/[^\s)]+)/).map((part, i) =>
+                        i % 2 ? (
+                          <a key={i} href={part} target="_blank" rel="noopener noreferrer nofollow" className="underline decoration-orange/50 underline-offset-2 hover:text-dark">
+                            {part}
+                          </a>
+                        ) : (
+                          part
+                        )
+                      )}
+                    </span>
                   </li>
                 ))}
               </ol>
