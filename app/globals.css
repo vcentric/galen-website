@@ -55,10 +55,20 @@
   background: #ffffff;
 }
 
+/* Arial resized to each font's proportions, shown until the real font arrives so text does not jump. */
+@font-face { font-family: "Space Grotesk Fallback"; src: local("Arial"); ascent-override: 89.71%; descent-override: 26.62%; line-gap-override: 0%; size-adjust: 109.69%; }
+@font-face { font-family: "Raleway Fallback"; src: local("Arial"); ascent-override: 90.51%; descent-override: 22.53%; line-gap-override: 0%; size-adjust: 103.86%; }
+@font-face { font-family: "Hanken Grotesk Fallback"; src: local("Arial"); ascent-override: 99.07%; descent-override: 30.02%; line-gap-override: 0%; size-adjust: 100.94%; }
+
 body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  /* Each font is two files set up in app/layout.tsx. Latin Extended comes first but only
+     claims its own unicode-range, so everything else falls through to the Latin file. */
+  --font-space-var: var(--font-space-ext), var(--font-space-latin), "Space Grotesk Fallback";
+  --font-raleway-var: var(--font-raleway-ext), var(--font-raleway-latin), "Raleway Fallback";
+  --font-app-var: var(--font-app-ext), var(--font-app-latin), "Hanken Grotesk Fallback";
   font-family: var(--font-raleway-var), sans-serif;
 }
 
