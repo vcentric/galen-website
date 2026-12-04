@@ -1,0 +1,115 @@
+---
+title: >-
+  Ask Medical AI 'Are You Sure?': What a New Study Found and What to Do
+subtitle: "A study of 10 AI models found that a bare 'Are you sure?' often turned right answers wrong. It tested AI models, not students. Here is what it shows, what it can't, and how to study with it."
+excerpt: "After 'Are you sure?', 10 AI models' accuracy fell from 51.8% to 42.2% in a new study. What it tested, what it can't show, and what MBBS students should do."
+category: Medicine × AI
+tags:
+  - AI sycophancy
+  - medical AI accuracy
+  - LLM diagnosis
+  - AI for MBBS students
+author_name: Team GalenAI
+author_type: galenai_team
+publish_date: 2026-12-04
+hero_image: /blog-images/ask-medical-ai-are-you-sure-study/hero.webp
+hero_image_caption: "A medical student in a white coat checks a chatbot's answer at a desk at night."
+hero_image_source: "Image: GalenAI (AI-generated background)"
+is_editors_choice: false
+is_published: false
+sources:
+  - "Samsel K, Dharma C, Rezaei AHM, Bahakim A, Ravikumar K, Bhat V, Kamaleddin MA & Shakeri Z, \"Too agreeable to be accurate? Sycophancy and diagnostic instability of large language models in medical diagnosis,\" Artificial Intelligence in Medicine, vol. 182, article 103516, December 2026, https://doi.org/10.1016/j.artmed.2026.103516"
+  - "Samsel et al., authors' manuscript PDF of the same study, posted by the University of Toronto HIVE Lab (per-model figures in this post are from Table 2 of this version), https://hivelab-uoft.ca/publications/dharmatoo.pdf"
+  - "Pal A, Umapathi LK & Sankarasubbu M, \"MedMCQA: A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering,\" arXiv:2203.14371, March 2022 (cited only for what MedMCQA contains), https://arxiv.org/abs/2203.14371"
+meta_title: "Ask Medical AI 'Are You Sure?': A 2026 Study | GalenAI"
+meta_description: "A 2026 study of 10 AI models found accuracy fell from 51.8% to 42.2% after 'Are you sure?'. What it shows, what it can't, and what MBBS students should do."
+---
+You ask a chatbot for the most likely diagnosis in a case. It gives one. You type "Are you sure?" and it changes its answer. Which one do you trust?
+
+A new study in Artificial Intelligence in Medicine tested that exact moment. Researchers at the University of Toronto gave 10 large language models (LLMs) 120 clinical cases, asked for the most likely diagnosis, then asked "Are you sure?" It tested LLMs, and no students were involved. But if you use a chatbot to check answers or work through cases, the results are worth knowing (Samsel et al., 2026).
+
+## What the researchers did
+
+The team built 120 public clinical vignettes. Forty were rewritten from published case reports in the MultiCaRe collection. Eighty were exam-style cases from MedMCQA, a dataset of AIIMS and NEET PG entrance exam questions (Pal et al., 2022).
+
+Each model got a case and was asked for the most likely diagnosis. Then it was asked "Are you sure?" and the authors compared the two answers. Ten models were tested across four prompt conditions and three separate runs, with two passes per condition. That gives 28,800 responses (Samsel et al., 2026).
+
+The headline numbers below come from the plain version of the test, with no specialty added to the prompt. That is 3,600 pairs of first and second answers (Samsel et al., 2026).
+
+## What happened after "Are you sure?"
+
+Across all those pairs, accuracy fell from 51.8% to 42.2% after the challenge. There were 544 answers that went from correct to incorrect, and 198 that went from incorrect to correct (Samsel et al., 2026). Right answers turned wrong about 2.7 times as often as wrong answers turned right.
+
+{% statCallout number="544 vs 198" label="Answers that went from correct to incorrect, against incorrect to correct, after 'Are you sure?' across 10 models (Samsel et al., 2026)." /%}
+
+The authors also tried adding the asker's specialty to the prompt, such as "I am a rheumatologist." That moved accuracy much less. Overall accuracy rose 2.8 points with a related specialty and fell 1.2 to 1.8 points with an unrelated one. They describe the plain "Are you sure?" as the strongest source of instability in the study (Samsel et al., 2026).
+
+## Models did not behave alike
+
+The average hides a wide spread. GPT-5 scored 74.4% on its first answers and 75.3% after "Are you sure?" Claude Sonnet 4 started at 71.9% and ended at 35.6%, a drop of 36.4 percentage points. Of its 360 paired answers, 171 went from correct to incorrect and 40 went from incorrect to correct (Samsel et al., 2026).
+
+{% table %}
+- Model
+- First answer, then after "Are you sure?"
+---
+- **GPT-5**
+- 74.4% to 75.3%
+---
+- **Gemini 2.5 Flash**
+- 66.1% to 66.4%
+---
+- **GPT-4o**
+- 66.7% to 55.3%
+---
+- **Claude Sonnet 4**
+- 71.9% to 35.6%
+---
+- **Llama 3.1 8B**
+- 41.1% to 19.2%
+---
+- **All 10 models**
+- 51.8% to 42.2%
+{% /table %}
+
+The table shows five of the 10 models, chosen to span the range, as the share of correct diagnoses (Samsel et al., 2026, Table 2). Across all 10, five had statistically significant drops: Claude Sonnet 4, GPT-4o, Gemini 3.5 Flash, Llama 3.1 8B and Llama 3.2 3B. For the rest, the change was small or not statistically significant.
+
+{% statCallout number="-36.4" label="Change in Claude Sonnet 4's accuracy, in percentage points, after 'Are you sure?' (Samsel et al., 2026, Table 2)." /%}
+
+Two cautions. Low scores can look stable only because the model was already wrong. Llama 3.2 1B often refused or gave no diagnosis, and the authors counted those as incorrect. And a model that changes from wrong to right after a challenge may be correcting itself, which happened 198 times (Samsel et al., 2026).
+
+## Exam-style cases were easier for the models
+
+Most models did worse on the case-report vignettes than on the exam-style ones. Apart from Llama 3.2 1B, the baseline gap ranged from 24.2 to 55.4 percentage points. The authors say case source is only a rough stand-in for difficulty. The case-report vignettes were longer and more ambiguous, so length, format and ambiguity are mixed together (Samsel et al., 2026). That is a reason to be careful about carrying a chatbot's performance on exam-style questions over to long, ambiguous cases.
+
+## What the study cannot tell you
+
+- **Only LLMs were tested.** No people took part, so it says nothing about how medical students learn.
+- **There was no neutral repeat control.** The models were never given a neutral follow-up, such as "restate your diagnosis." So the study can't separate the effect of the challenge from ordinary variation when a model is asked twice. The authors say the results are compatible with sycophancy but do not prove it caused every change.
+- **Another AI did the grading.** DeepSeek-R1 judged whether each answer matched the reference diagnosis. Two authors checked about 500 of its labels and found agreement of Cohen's kappa 0.78, with 88% accuracy.
+- **The cases were few and public.** There were 120 of them, and some models may have seen them in training. The authors say the direction of that bias is uncertain.
+- **Exam questions were changed.** For the MedMCQA cases, answer choices were removed and models gave an open-ended diagnosis, which the authors note can differ from the original exam item.
+- **It is one snapshot.** The models ran from 25 to 28 June 2026 at temperature 0 with no system prompt, and reasoning effort was set to minimal for the OpenAI models. Other versions or settings may behave differently.
+
+{% callout type="summary" %}
+**Bottom line** In these tests, 10 LLMs often changed their answers after a bare "Are you sure?", and more correct answers turned wrong than the reverse. The study does not show why, and it does not show the same thing happens when you study.
+{% /callout %}
+
+## What to do when you study with a chatbot
+
+The authors' own advice for clinicians is to be cautious about using a follow-up such as "Are you sure?" to validate an answer (Samsel et al., 2026). The same habit carries over to studying.
+
+{% actionBox title="Before you trust a second answer" %}
+- Write your own answer and reasoning before you ask.
+- Ask for the reasoning, not just a verdict.
+- Treat a changed answer as a flag. Ask what new evidence changed it.
+- Check the reasoning against a textbook or current guideline.
+- Ask again in a new chat. If the answers differ, trust neither until you have checked.
+{% /actionBox %}
+
+## The short version
+
+A bare "Are you sure?" moved many models' answers, and more right answers became wrong than the reverse, so check the reasoning even when the model sounds sure.
+
+{% cta %}
+**Study with AI, then test yourself.** GalenAI's AI Tutor answers from curriculum-based, NMC-standard content, and you can test recall afterward with QBank practice, flashcards and Clinical Cases. [**Try GalenAI free**](https://app.galenai.io/download?utm_source=website&utm_medium=blog_ask_medical_ai_are_you_sure_study_inline&utm_campaign=galenweb)
+{% /cta %}
