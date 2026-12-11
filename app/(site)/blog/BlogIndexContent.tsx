@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import Link from "next/link";
 import FeaturedPost from "@/app/components/blog/FeaturedPost";
 import BlogCard from "@/app/components/blog/BlogCard";
 import FilterBar from "@/app/components/blog/FilterBar";
 import SearchBar from "@/app/components/blog/SearchBar";
 import Pagination from "@/app/components/blog/Pagination";
-import { searchPosts, paginatePosts, getCategorySlug, type PostMeta } from "@/lib/blogFilters";
+import { searchPosts, paginatePosts, type PostMeta } from "@/lib/blogFilters";
 import { trackEvent } from "@/lib/analytics";
 
 interface BlogIndexContentProps {
@@ -51,14 +50,6 @@ export default function BlogIndexContent({
   // True once the reader has filtered, searched, sorted or paged: from then on the grid eases in on each change.
   const [moved, setMoved] = useState(false);
 
-  const handleCategoryChange = (category: string) => {
-    setMoved(true);
-    trackEvent("content_filter", { where: "articles", choice: category });
-    setSelectedCategory(category);
-    setCurrentPage(1);
-    setSearchQuery("");
-  };
-
   const handleSortChange = (order: string) => {
     setMoved(true);
     setSortOrder(order);
@@ -96,39 +87,17 @@ export default function BlogIndexContent({
           )}
         </h1>
         <p className="lead mt-6">Clinical reasoning, study systems, CBME insights, and medical learning science.</p>
-        {activeCategories.length > 0 && (
-          <nav aria-label="Article categories" className="flex flex-wrap gap-2 mt-6">
-            <Link
-              href="/blog"
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                selectedCategory === "All"
-                  ? "bg-dark text-white border-dark"
-                  : "border-black/15 text-dark/80 hover:border-dark"
-              }`}
-            >
-              All
-            </Link>
-            {activeCategories.map((c) => (
-              <Link
-                key={c}
-                href={`/blog/category/${getCategorySlug(c)}`}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                  selectedCategory === c
-                    ? "bg-dark text-white border-dark"
-                    : "border-black/15 text-dark/80 hover:border-dark"
-                }`}
-              >
-                {c}
-              </Link>
-            ))}
-          </nav>
-        )}
       </header>
 
       <div className="wrap">
         <div className="post-bar">
           <SearchBar onSearch={handleSearch} />
-          <FilterBar selectedCategory={selectedCategory} onCategoryChange={handleCategoryChange} sortOrder={sortOrder} onSortChange={handleSortChange} />
+          <FilterBar
+            categories={activeCategories}
+            selectedCategory={selectedCategory}
+            sortOrder={sortOrder}
+            onSortChange={handleSortChange}
+          />
         </div>
       </div>
 

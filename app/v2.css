@@ -1375,9 +1375,9 @@ main > .v2, main > .page-in > .v2 { min-height: 100vh; }
 .v2 .post-filter { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid rgba(46, 46, 46, 0.18); }
 .v2 .post-tabs { display: flex; gap: 0.25rem 1.5rem; overflow-x: auto; scrollbar-width: none; }
 .v2 .post-tabs::-webkit-scrollbar { display: none; }
-.v2 .post-tabs button { flex-shrink: 0; margin-bottom: -1px; padding: 0.8rem 0; border-bottom: 2px solid transparent; font: 700 0.92rem / 1 var(--font-space-var), sans-serif; letter-spacing: -0.01em; color: rgba(46, 46, 46, 0.7); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
-.v2 .post-tabs button:hover { color: var(--color-dark); }
-.v2 .post-tabs button[aria-pressed="true"] { border-bottom-color: var(--color-orange); color: var(--color-dark); }
+.v2 .post-tabs button, .v2 .post-tabs a { flex-shrink: 0; margin-bottom: -1px; padding: 0.8rem 0; border-bottom: 2px solid transparent; font: 700 0.92rem / 1 var(--font-space-var), sans-serif; letter-spacing: -0.01em; color: rgba(46, 46, 46, 0.7); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.v2 .post-tabs button:hover, .v2 .post-tabs a:hover { color: var(--color-dark); }
+.v2 .post-tabs button[aria-pressed="true"], .v2 .post-tabs a[aria-current="page"] { border-bottom-color: var(--color-orange); color: var(--color-dark); }
 .v2 .post-sort { flex-shrink: 0; display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.8rem 0; font: 700 0.85rem / 1 var(--font-space-var), sans-serif; cursor: pointer; }
 .v2 .post-sort span { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(46, 46, 46, 0.7); }
 .v2 .post-sort:hover { color: #c94d20; }
@@ -1431,7 +1431,7 @@ main > .v2, main > .page-in > .v2 { min-height: 100vh; }
 .v2 .post-tabs { grid-column: 1 / -1; grid-row: 2; border-bottom: 1px solid rgba(46, 46, 46, 0.18); }
 @media (max-width: 767px) { .v2 .post-search { grid-column: 1 / -1; } }
 .v2 .post-tabs { gap: 0.25rem 1.15rem; }
-.v2 .post-tabs button { font-size: 0.88rem; }
+.v2 .post-tabs button, .v2 .post-tabs a { font-size: 0.88rem; }
 .v2 .post-band .blog-content .action-box { background: var(--color-light); border: 1px solid #ead9ca; box-shadow: none; }
 /* Article tables sit in a .table-scroll box (lib/posts.ts): a table too wide for a phone scrolls inside it, and never moves the page. Cells are tighter on phones so most tables fit without scrolling. */
 .v2 .blog-content .table-scroll { margin: 3rem 0; overflow-x: auto; border-radius: 1.5rem; }

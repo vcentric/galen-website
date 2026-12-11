@@ -29,16 +29,14 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const FOUNDER_IDS = ["dr-arun-biju-oommen", "varun-jagannathan"];
-
 export default function TeamPage() {
   const trail = [
     { name: "Home", path: "/" },
     { name: "Team", path: "/team" },
   ];
   const people = [
-    ...founders.map((p, i) => ({
-      id: FOUNDER_IDS[i] ?? slugify(p.name),
+    ...founders.map((p) => ({
+      id: slugify(p.name),
       name: p.name,
       jobTitle: p.title,
       description: p.subTitle,

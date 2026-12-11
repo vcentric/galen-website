@@ -168,7 +168,7 @@ const RELATED_ALIASES: Record<string, string> = {
   "/learn/physiology/glomerular-filtration": "/learn/physiology/gfr",
 };
 
-function buildConfig(known: Map<string, string>): Config {
+function buildConfig(known: Map<string, string>, vivas: { q: string; a: string }[]): Config {
   let figureCount = 0;
   const T = (name: string, attrs: Record<string, unknown>, kids: RenderableTreeNode[] = []) =>
     new Markdoc.Tag(name, attrs, kids);
@@ -264,9 +264,13 @@ function buildConfig(known: Map<string, string>): Config {
         attributes: { question: { type: String, required: true } },
         transform(node: Node, config: Config) {
           const a = node.transformAttributes(config);
+          const kids = node.transformChildren(config);
+          const q = String(a.question ?? "").trim();
+          const ans = kids.map(textOf).join(" ").replace(/\s+/g, " ").trim();
+          if (q && ans) vivas.push({ q, a: ans });
           return T("details", { class: "lviva" }, [
             T("summary", {}, [a.question]),
-            T("div", { class: "lviva-a" }, node.transformChildren(config)),
+            T("div", { class: "lviva-a" }, kids),
           ]);
         },
       },
@@ -342,7 +346,8 @@ export function getLesson(subject: string, topic: string): Lesson | null {
   const ast = Markdoc.parse(src.source);
   const fm = (YAML.parse(ast.attributes.frontmatter ?? "") ?? {}) as Record<string, unknown>;
   const meta = toMeta(subject, topic, fm, src.app);
-  const tree = Markdoc.transform(ast, buildConfig(known));
+  const vivas: { q: string; a: string }[] = [];
+  const tree = Markdoc.transform(ast, buildConfig(known, vivas));
   let html = Markdoc.renderers.html(tree);
 
   const card = practiceCard(meta);
@@ -364,11 +369,6 @@ export function getLesson(subject: string, topic: string): Lesson | null {
     id: m[1],
     text: cleanText(m[2]),
   }));
-  const vivas = [
-    ...html.matchAll(/<details class="lviva"><summary>([\s\S]*?)<\/summary><div class="lviva-a">([\s\S]*?)<\/div><\/details>/g),
-  ]
-    .map((m) => ({ q: cleanText(m[1]), a: cleanText(m[2]) }))
-    .filter((v) => v.q && v.a);
   const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const imageCount = (html.match(/<figure class="lfig"/g) ?? []).length;
   return { meta, html, toc, vivas, imageCount, words };
