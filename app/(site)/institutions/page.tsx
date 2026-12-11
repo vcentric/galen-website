@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import TrackedLink from "@/app/components/v2/TrackedLink";
-import { faqLd, videoLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, videoLd, webAppLd } from "@/lib/seo";
 import { CONTACT, LINKS, SITE } from "@/lib/site";
 import JsonLd from "@/app/components/v2/JsonLd";
 import CtaLink from "@/app/components/v2/CtaLink";
@@ -106,7 +106,21 @@ const FAQS = [
 export default function InstitutionsPage() {
   return (
     <div className="v2">
-      <JsonLd data={[faqLd(FAQS), videoLd(VIDEO)]} />
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "For medical colleges", path: "/institutions" },
+          ]),
+          webAppLd({
+            name: "GalenAI for Medical Colleges",
+            description: SITE.defaultDescription,
+            path: "/institutions",
+          }),
+          faqLd(FAQS),
+          videoLd(VIDEO),
+        ]}
+      />
 
       {/* 1. Hero, brochure-cover style */}
       <section className="tone-dark overflow-hidden">

@@ -1,24 +1,57 @@
 import { AppLink } from "@/app/components/v2/CtaLink";
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg-preparation-guide";
+const TITLE = "How to Start NEET PG Preparation: Monthly Plan";
+const DESCRIPTION =
+  "Where to start NEET PG preparation: a plan for 12, 9, 6, 3 and 1 months left, a study loop for each topic, a sample week, a mock test routine and common mistakes.";
+
 export const metadata = buildMetadata({
-  title: "How to Start NEET PG Preparation: Monthly Plan",
-  description:
-    "Where to start NEET PG preparation: a plan for 12, 9, 6, 3 and 1 months left, a study loop for each topic, a sample week, a mock test routine and common mistakes.",
+  title: TITLE,
+  description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
 });
 
+const FAQS = [
+  {
+    q: "What exam format should I plan my NEET PG preparation around?",
+    a: "Per the 2026 NBEMS bulletin, NEET PG has 180 multiple choice questions in 3 hours 30 minutes, split into five timed sections of 36 questions and 42 minutes each, with +4 marks for a right answer and -1 for a wrong answer.",
+  },
+  {
+    q: "Is there an official subject-wise weightage for NEET PG?",
+    a: "No. The NBEMS bulletin states that the syllabus is the NMC MBBS curriculum and does not publish a separate topic list or official subject-wise weightage.",
+  },
+  {
+    q: "Have the NEET PG 2027 exam dates been announced?",
+    a: `No. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not published 2027 dates. The 2026 exam was held on 30 August, with applications in July.`,
+  },
+  {
+    q: "How should I practise mock tests for NEET PG?",
+    a: "Sit the full 180-question paper in 3.5 hours following the five 42-minute timed sections, then sort every wrong or skipped question into did not know, forgot, misread, or ran out of time.",
+  },
+];
+
 export default function Page() {
-  const trail = [{ name: "Home", path: "/" }, { name: "NEET PG guide", path: "/exams/neet-pg" }, { name: "Preparation guide", path }];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Exam guides", path: "/exams" },
+    { name: "NEET PG guide", path: "/exams/neet-pg" },
+    { name: "Preparation guide", path },
+  ];
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          faqLd(FAQS),
+        ]}
+      />
       <ExamHeader
         trail={trail}
         kick="NEET PG"
@@ -30,6 +63,7 @@ export default function Page() {
 
       <ExamBody
         path={path}
+        faqs={FAQS}
         source={
           <VerifiedBox
             source="NEET PG 2026 information bulletin, NBEMS"

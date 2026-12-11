@@ -79,6 +79,7 @@ export async function buildLlms(full: boolean): Promise<string> {
     line("For medical colleges", "/institutions", "Students, faculty and college administration on one CBME platform."),
     line("Features", "/features", "Every feature of the student app and the faculty workspace."),
     line("Free MBBS lessons", "/learn", "Topic lessons with MCQs, viva questions and flashcards."),
+    line("Exam guides", "/exams", "Official NBEMS-sourced guides for NEET PG and FMGE."),
     line("Articles", "/blog", "Articles on exam preparation, CBME and AI in medicine."),
     line("Team", "/team", "Founders and advisors."),
     line("Contact", "/contact", "Student support, college enquiries and demos."),

@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildMetadata } from "@/lib/seo";
 import { CONTACT, LINKS } from "@/lib/site";
 import CtaLink from "@/app/components/v2/CtaLink";
+import JsonLd from "@/app/components/v2/JsonLd";
 import { Headline, Kicker } from "@/app/components/v2/ui";
 
 export const metadata = buildMetadata({
-  title: "Contact GalenAI",
+  title: "Contact: Student Support and College Demos",
   description:
     "Get in touch with GalenAI: student support, medical college and faculty enquiries, demos and partnerships. Email, phone and WhatsApp. Bengaluru, India.",
   path: "/contact",
@@ -45,6 +46,7 @@ function Ways({ ways }: { ways: Way[] }) {
 export default function ContactPage() {
   return (
     <div className="v2 contact-page">
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <header className="wrap exam-head">
         <Kicker>Contact</Kicker>
         <div className="mt-5">

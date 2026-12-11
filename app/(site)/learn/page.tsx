@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAllLessons, subjectName, SUBJECTS } from "@/lib/learn";
 import { buildMetadata, breadcrumbLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
@@ -32,6 +33,29 @@ export default function LearnHub() {
         <p className="lead mt-6">
           Each lesson covers one topic from the MBBS syllabus, with diagrams where we have a good open one, six MCQs,
           viva questions and flashcards.{lessons.some((l) => l.reviewedBy) ? " Reviewed by faculty." : ""}
+        </p>
+        <p className="mt-4 text-sm font-semibold leading-relaxed" style={{ color: "var(--body)" }}>
+          Built for{" "}
+          <Link href="/for/mbbs-students" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            MBBS students
+          </Link>
+          . Pair these lessons with our{" "}
+          <Link href="/features/ai-tutor" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            AI tutor
+          </Link>
+          ,{" "}
+          <Link href="/features/question-bank" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            question bank
+          </Link>
+          ,{" "}
+          <Link href="/exams/neet-pg-mcq-practice" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            free NEET PG MCQs
+          </Link>
+          , and the{" "}
+          <Link href="/exams/neet-pg" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            NEET PG guide
+          </Link>
+          .
         </p>
       </header>
       <LessonIndex

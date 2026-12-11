@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import FeaturedPost from "@/app/components/blog/FeaturedPost";
 import BlogCard from "@/app/components/blog/BlogCard";
 import FilterBar from "@/app/components/blog/FilterBar";
 import SearchBar from "@/app/components/blog/SearchBar";
 import Pagination from "@/app/components/blog/Pagination";
-import { searchPosts, paginatePosts, type PostMeta } from "@/lib/blogFilters";
+import { searchPosts, paginatePosts, getCategorySlug, type PostMeta } from "@/lib/blogFilters";
 import { trackEvent } from "@/lib/analytics";
 
 interface BlogIndexContentProps {
@@ -36,11 +37,16 @@ export default function BlogIndexContent({
       result = [...result].reverse();
     }
 
-    return result.filter((post) => !post.isEditorsChoice);
-  }, [posts, selectedCategory, sortOrder, searchQuery]);
+    if (editorsChoice.length > 0 && !searchQuery && selectedCategory === "All") {
+      return result.filter((post) => !post.isEditorsChoice);
+    }
 
+    return result;
+  }, [posts, editorsChoice.length, selectedCategory, sortOrder, searchQuery]);
+
+  const activeCategories = [...new Set(posts.map((p) => p.category).filter(Boolean))];
   const filteredPosts = getFilteredPosts();
-  const paginatedData = paginatePosts(filteredPosts, currentPage, 12);
+  const paginatedData = paginatePosts(filteredPosts, currentPage, 24);
 
   // True once the reader has filtered, searched, sorted or paged: from then on the grid eases in on each change.
   const [moved, setMoved] = useState(false);
@@ -85,11 +91,38 @@ export default function BlogIndexContent({
             <span className="acc">{selectedCategory}.</span>
           ) : (
             <>
-              Articles<span className="acc">.</span>
+              Articles on exams, CBME and <span className="acc">AI in medicine.</span>
             </>
           )}
         </h1>
         <p className="lead mt-6">Clinical reasoning, study systems, CBME insights, and medical learning science.</p>
+        {activeCategories.length > 0 && (
+          <nav aria-label="Article categories" className="flex flex-wrap gap-2 mt-6">
+            <Link
+              href="/blog"
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                selectedCategory === "All"
+                  ? "bg-dark text-white border-dark"
+                  : "border-black/15 text-dark/80 hover:border-dark"
+              }`}
+            >
+              All
+            </Link>
+            {activeCategories.map((c) => (
+              <Link
+                key={c}
+                href={`/blog/category/${getCategorySlug(c)}`}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                  selectedCategory === c
+                    ? "bg-dark text-white border-dark"
+                    : "border-black/15 text-dark/80 hover:border-dark"
+                }`}
+              >
+                {c}
+              </Link>
+            ))}
+          </nav>
+        )}
       </header>
 
       <div className="wrap">

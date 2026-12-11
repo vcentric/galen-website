@@ -1,23 +1,56 @@
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg-test-day-guide";
+const TITLE = "NEET PG Test Day: Reporting Time, Documents, Rules";
+const DESCRIPTION =
+  "What to carry, when to reach the centre and what is not allowed on NEET PG test day, from the NBEMS bulletin, plus how to use the 42 minutes in each section.";
+
 export const metadata = buildMetadata({
-  title: "NEET PG Test Day: Reporting Time, Documents, Rules",
-  description:
-    "What to carry, when to reach the centre and what is not allowed on NEET PG test day, from the NBEMS bulletin, plus how to use the 42 minutes in each section.",
+  title: TITLE,
+  description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
 });
 
+const FAQS = [
+  {
+    q: "What documents must I carry on NEET PG test day?",
+    a: "Carry a printed colour copy of your barcoded admit card, one original photo ID (PAN card, driving licence, voter ID, passport, or Aadhaar card; photocopies and DigiLocker are not accepted), and a photocopy of your permanent or provisional NMC, MCI, or State Medical Council registration. FMGs must also carry their original FMGE pass certificate.",
+  },
+  {
+    q: "When do entry gates close for NEET PG?",
+    a: "Per the 2026 schedule, entry and registration open at 7:00 AM and close at 8:30 AM, 30 minutes before the 9:00 AM exam start. Late candidates are not allowed in under any circumstances.",
+  },
+  {
+    q: "What items are prohibited inside the NEET PG test centre?",
+    a: "Stationery, calculators, pens, notes, phones, earphones, smartwatches, health bands, ornaments, wallets, handbags, belts, caps, eatables, and water bottles are not allowed, and no rough paper or pen is provided.",
+  },
+  {
+    q: "Can I return to an earlier section during the NEET PG exam?",
+    a: "No. The exam has five timed sections of 36 questions and 42 minutes each. Once a section's time ends, you cannot review or change answers in it.",
+  },
+];
+
 export default function Page() {
-  const trail = [{ name: "Home", path: "/" }, { name: "NEET PG guide", path: "/exams/neet-pg" }, { name: "Test day guide", path }];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Exam guides", path: "/exams" },
+    { name: "NEET PG guide", path: "/exams/neet-pg" },
+    { name: "Test day guide", path },
+  ];
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          faqLd(FAQS),
+        ]}
+      />
       <ExamHeader
         trail={trail}
         kick="NEET PG"
@@ -29,6 +62,7 @@ export default function Page() {
 
       <ExamBody
         path={path}
+        faqs={FAQS}
         source={
           <VerifiedBox
             source="NEET PG 2026 information bulletin, NBEMS"

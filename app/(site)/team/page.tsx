@@ -3,7 +3,7 @@ import Link from "next/link";
 import TrackedLink from "@/app/components/v2/TrackedLink";
 import { SiLinkedin } from "react-icons/si";
 import { founders, advisors, timelineItems } from "@/app/data/team";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, teamPeopleLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { Kicker, Section } from "@/app/components/v2/ui";
 
@@ -23,14 +23,40 @@ const LinkedIn = ({ href, name }: { href: string; name: string }) => (
 /** "A | B" in the data becomes separate lines. */
 const lines = (s: string) => s.split("|").map((t) => t.trim());
 
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const FOUNDER_IDS = ["dr-arun-biju-oommen", "varun-jagannathan"];
+
 export default function TeamPage() {
   const trail = [
     { name: "Home", path: "/" },
     { name: "Team", path: "/team" },
   ];
+  const people = [
+    ...founders.map((p, i) => ({
+      id: FOUNDER_IDS[i] ?? slugify(p.name),
+      name: p.name,
+      jobTitle: p.title,
+      description: p.subTitle,
+      image: p.photo,
+      sameAs: [p.linkedin],
+    })),
+    ...advisors.map((p) => ({
+      id: slugify(p.name),
+      name: p.name,
+      jobTitle: p.title,
+      description: p.bio,
+      image: p.photo,
+      sameAs: [p.linkedin],
+    })),
+  ];
   return (
     <div className="v2">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd data={[breadcrumbLd(trail), ...teamPeopleLd(people)]} />
 
       <header className="wrap exam-head">
         <Kicker>The people</Kicker>

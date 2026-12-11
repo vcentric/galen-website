@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllLessons, subjectName, SUBJECTS } from "@/lib/learn";
 import { buildMetadata, breadcrumbLd, itemListLd } from "@/lib/seo";
@@ -53,6 +54,29 @@ export default async function SubjectHub({ params }: Params) {
             <LessonCard key={l.path} lesson={l} />
           ))}
         </div>
+        <p className="mt-10 font-semibold leading-relaxed" style={{ color: "var(--body)" }}>
+          Want more practice? Explore{" "}
+          <Link href="/for/mbbs-students" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            GalenAI for MBBS students
+          </Link>
+          , ask doubts with the{" "}
+          <Link href="/features/ai-tutor" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            AI tutor
+          </Link>
+          , drill the{" "}
+          <Link href="/features/question-bank" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            question bank
+          </Link>
+          , or try{" "}
+          <Link href="/exams/neet-pg-mcq-practice" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            free NEET PG MCQs
+          </Link>{" "}
+          and the{" "}
+          <Link href="/exams/neet-pg" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+            NEET PG guide
+          </Link>
+          .
+        </p>
       </section>
     </div>
   );

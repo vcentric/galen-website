@@ -98,7 +98,14 @@ export const institutionPages: PageSpec[] = [
       { q: "Can faculty use their own notes and slides?", a: "Yes. Faculty add their own references, videos and existing content as sources, and GalenAI drafts from those." },
       { q: "Can faculty change the class date or time?", a: "No. The timetable is managed by the college's secretary role, so the calendar stays consistent for every batch. Faculty plan and publish the teaching." },
     ],
-    related: ["/institutions/administration", "/how-to-use/faculty", "/features/ai-lesson-plan-generator"],
+    related: [
+      "/institutions/administration",
+      "/features/ai-lesson-plan-generator",
+      "/features/ai-quiz-generator",
+      "/features/ai-mind-map-generator",
+      "/features/ai-flashcard-generator",
+      "/how-to-use/faculty",
+    ],
   },
   {
     slug: "administration",
@@ -178,6 +185,7 @@ export const institutionPages: PageSpec[] = [
     faqs: [
       { q: "Can GalenAI produce reports for CBME audits?", a: "Yes. Lesson delivery, learning and assessment results are recorded per competency, with course and programme outcomes, so audit-ready reports come from one place." },
       { q: "How do we add students and faculty?", a: "Invite them individually or import them by CSV. The required columns are listed in the administration guide." },
+      { q: "What is the difference between Super Admin and Secretary roles?", a: "The Super Admin sets up the institute structure, people, settings, and timezone, and views all analytics. The Secretary manages the CBME timetable so class dates and batches stay consistent." },
     ],
     related: ["/institutions/faculty", "/institutions/vs-lms", "/how-to-use/administration"],
   },
@@ -241,7 +249,12 @@ export const institutionPages: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "See the student app", notes: "Try on web + Book a demo." },
     ],
-    related: ["/", "/institutions/faculty", "/institutions/administration"],
+    faqs: [
+      { q: "Where do the AI tutor's answers come from for college students?", a: "When a college uses GalenAI, the AI tutor answers from the college's approved references and displays the source on every reply." },
+      { q: "How do students receive faculty lessons?", a: "Once faculty review and publish a lesson, it appears on the student's college calendar mapped to the NMC competency, with slides, questions, and files attached." },
+      { q: "Can students track their own CBME progress?", a: "Yes. Each student sees their accuracy, streak, weak subjects, and competencies covered on their personal dashboard." },
+    ],
+    related: ["/", "/institutions/faculty", "/institutions/administration", "/for/mbbs-students"],
   },
   {
     slug: "vs-lms",
@@ -313,6 +326,7 @@ export const institutionPages: PageSpec[] = [
     faqs: [
       { q: "Do we have to replace our LMS?", a: "No. Existing content can be brought into GalenAI after you begin, so the AI tutor and faculty workspace build on it. The approach is agreed with your team." },
       { q: "Is voice viva available now?", a: "Voice tutor and viva practice are coming soon. Students can practise viva-style questions in text today with the tutor's Socratic mode." },
+      { q: "How does GalenAI help the Medical Education Unit (MEU)?", a: "Unlike a typical LMS that only tracks file downloads and grades, GalenAI records lesson delivery, learning, and assessment results per CBME competency along with CO and PO outcomes." },
     ],
     related: ["/institutions/integrations", "/institutions/faculty", "/institutions/administration"],
   },
@@ -358,6 +372,11 @@ export const institutionPages: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Talk to us about your setup", notes: "Book a demo." },
     ],
+    faqs: [
+      { q: "Do we lose our existing LMS lessons and videos?", a: "No. After deployment begins, existing lessons, materials, and videos stored in your LMS can be brought into GalenAI so your faculty's prior work stays active." },
+      { q: "How does the integration process work?", a: "Our team reviews your existing LMS materials with your college, agrees on which content comes across and how it maps to competencies, and imports it as sources." },
+      { q: "What can faculty do with imported content?", a: "Imported content becomes a source for the AI tutor and the faculty AI Workspace, so faculty can draft new lessons, slides, and assessments on top of it." },
+    ],
     related: ["/institutions/vs-lms", "/institutions/faculty"],
   },
   {
@@ -380,6 +399,11 @@ export const institutionPages: PageSpec[] = [
       { id: "form", kind: "form", heading: "Request a demo", notes: "LeadForm (bespoke section)." },
       { id: "why", kind: "steps", heading: "Why colleges choose GalenAI", notes: "Bespoke section." },
       { id: "try", kind: "cta", heading: "Or try it right now", notes: "Bespoke section." },
+    ],
+    faqs: [
+      { q: "What happens during a GalenAI college demo?", a: "We walk your team through the student app, the faculty AI Workspace, and CBME analytics live, using your own timetable and sample topics where possible." },
+      { q: "Can faculty try the platform before booking a demo?", a: "Yes. Faculty can try the workspace live at faculty.galenai.io anytime." },
+      { q: "Who should attend the demo?", a: "Deans, Medical Education Unit (MEU) coordinators, department heads, and faculty members involved in CBME planning and delivery." },
     ],
     related: ["/institutions"],
   },

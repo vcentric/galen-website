@@ -1557,3 +1557,22 @@ main > .v2, main > .page-in > .v2 { min-height: 100vh; }
   .v2 .nav-aud a { padding: 0.5rem 0.8rem; }
 }
 @media (max-width: 380px) { .v2 .nav-aud { font-size: 0.74rem; } .v2 .nav-aud a { padding: 0.5rem 0.55rem; } }
+
+@media print {
+  .no-print,
+  .v2.nav,
+  footer,
+  [data-sticky-cta],
+  .v2.lesson .lesson-side,
+  .v2.lesson .exam-fold,
+  .v2.lesson .lpractice {
+    display: none !important;
+  }
+  .v2.lesson .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .v2.lesson .lesson-body {
+    max-width: none;
+  }
+}

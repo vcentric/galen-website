@@ -1,15 +1,18 @@
 import { AppLink } from "@/app/components/v2/CtaLink";
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg";
+const TITLE = "NEET PG Guide 2026-2027: Dates, Pattern, Prep";
+const DESCRIPTION =
+  "A plain guide to NEET PG: what it is, how a cycle runs from application to counselling, the exam pattern, and where to start preparing. From the NBEMS bulletin.";
+
 export const metadata = buildMetadata({
-  title: "NEET PG Guide: Exam, Dates, Application, Prep",
-  description:
-    "A plain guide to NEET PG: what it is, how a cycle runs from application to counselling, the exam pattern, and where to start preparing. From the NBEMS bulletin.",
+  title: TITLE,
+  description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
 });
@@ -23,11 +26,40 @@ const STEPS: [string, string, string][] = [
   ["6", "Understand result, percentile and counselling", "/exams/neet-pg-result-and-counselling"],
 ];
 
+const FAQS = [
+  {
+    q: "Has NBEMS published NEET PG 2027 exam dates?",
+    a: `No. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not published an information bulletin or exam date for NEET PG 2027. Check natboard.edu.in for official announcements.`,
+  },
+  {
+    q: "What courses does NEET PG cover?",
+    a: "According to the 2026 NBEMS bulletin, NEET PG is the single eligibility-cum-ranking exam for MD, MS and PG Diploma seats, Post MBBS DNB, direct 6-year DrNB and NBEMS Post MBBS Diploma courses.",
+  },
+  {
+    q: "Who conducts the NEET PG exam and counselling?",
+    a: "The National Board of Examinations in Medical Sciences (NBEMS) conducts the exam and declares the result. Counselling and seat allotment are run separately by the Medical Counselling Committee (MCC) and state counselling authorities.",
+  },
+  {
+    q: "How many questions and marks are in NEET PG?",
+    a: "Per the 2026 bulletin, the computer-based exam has 180 multiple choice questions across five timed sections of 36 questions and 42 minutes each (3 hours 30 minutes total), with +4 marks for a right answer and -1 for a wrong answer.",
+  },
+];
+
 export default function Page() {
-  const trail = [{ name: "Home", path: "/" }, { name: "NEET PG guide", path }];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Exam guides", path: "/exams" },
+    { name: "NEET PG guide", path },
+  ];
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          faqLd(FAQS),
+        ]}
+      />
       <ExamHeader
         trail={trail}
         kick="NEET PG guide"
@@ -39,6 +71,7 @@ export default function Page() {
 
       <ExamBody
         path={path}
+        faqs={FAQS}
         source={
           <VerifiedBox
             source="NEET PG 2026 information bulletin, NBEMS"
@@ -89,9 +122,10 @@ export default function Page() {
 
           <h2>Where GalenAI helps</h2>
           <ul>
+            <li><Link href="/for/neet-pg">GalenAI for NEET PG</Link>: how the app organises your preparation around NMC competencies.</li>
             <li><Link href="/learn">Lessons</Link> mapped to NMC competencies, each with MCQs, viva questions and flashcards.</li>
             <li><Link href="/exams/neet-pg-mcq-practice">Free practice questions</Link> with an explanation for every answer.</li>
-            <li><AppLink intent="download" source="exam_neet_pg_inline">The GalenAI app</AppLink> for the full question bank and the AI tutor.</li>
+            <li><Link href="/features/question-bank">Competency-tagged question bank</Link> and the <Link href="/features/ai-tutor">AI tutor</Link> inside <AppLink intent="download" source="exam_neet_pg_inline">the GalenAI app</AppLink>.</li>
           </ul>
       </ExamBody>
     </div>

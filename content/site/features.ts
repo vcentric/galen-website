@@ -28,9 +28,9 @@ export const features: PageSpec[] = [
     path: "/features/ai-tutor",
     status: "live",
     audience: "student",
-    title: "AI Tutor for MBBS Students",
+    title: "AI Tutor for MBBS Students: Referenced Answers",
     description:
-      "Ask any MBBS doubt and get a clear, referenced answer in seconds. GalenAI's AI tutor explains, quizzes you and follows up, in the mode that suits the topic.",
+      "Ask any MBBS doubt and get a referenced, step-by-step answer with diagrams, videos, and quick quizzes. Free for a limited time while we gather feedback.",
     keywords: ["ai tutor 22,200", "ai tutor for students 1,300", "best ai for medical students 1,000", "ai study assistant 880"],
     kicker: "AI Tutor",
     h1: "Ask anything. Get it",
@@ -79,7 +79,15 @@ export const features: PageSpec[] = [
       { q: "Can I ask about a diagram or my own notes?", a: "Yes. Attach an image or a PDF with the paperclip and ask the tutor about it." },
       { q: "Can the tutor make quizzes and flashcards for me?", a: "Yes. Ask it to quiz you on any topic, or to turn a topic into flashcards, right inside the chat." },
     ],
-    related: ["/features/tutor-modes", "/features/question-bank", "/how-to-use/students/ai-tutor", "/vs/chatgpt"],
+    related: [
+      "/features/tutor-modes",
+      "/features/question-bank",
+      "/features/ai-quiz-generator",
+      "/learn",
+      "/for/mbbs-students",
+      "/vs/chatgpt",
+      "/how-to-use/students/ai-tutor",
+    ],
   },
   {
     slug: "tutor-modes",
@@ -127,7 +135,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Pick a mode and ask", notes: "" },
     ],
-    related: ["/features/ai-tutor", "/how-to-use/students/tutor-modes", "/for/inicet"],
+    faqs: [
+      { q: "What are the five tutor modes in GalenAI?", a: "Auto picks the best style for your question, Explain breaks topics down step by step, Socratic questions you until you reach the answer, Case-based teaches through a patient scenario, and Quick Q&A gives short answers for rapid revision." },
+      { q: "When should I use Socratic mode?", a: "Use Socratic mode when preparing for vivas or concept-heavy exams like INI-CET. Instead of giving the answer straight away, the tutor asks guiding questions and offers hints if you get stuck." },
+      { q: "What is a Tutor Profile?", a: "A Tutor Profile lets you write your own instructions for how the tutor teaches, what references it should focus on, and how replies should be formatted. You can switch between profiles anytime." },
+    ],
+    related: ["/features/ai-tutor", "/features/clinical-cases", "/for/inicet", "/vs/chatgpt", "/how-to-use/students/tutor-modes"],
   },
   {
     slug: "question-bank",
@@ -176,8 +189,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Get 4 questions now", notes: "" },
     ],
-    faqs: [{ q: "Does the question bank cover NEET PG and FMGE?", a: "Yes. You can practise clinical MCQs for university exams and PG entrance in the same app, including an exam mode." }],
-    related: ["/features/dashboard", "/for/neet-pg", "/how-to-use/students/question-bank"],
+    faqs: [
+      { q: "Does the question bank cover NEET PG and FMGE?", a: "Yes. You can practise clinical MCQs for university exams and PG entrance in the same app, including an exam mode." },
+      { q: "Are questions mapped to NMC CBME competencies?", a: "Yes. Questions are organised by MBBS subject and mapped to NMC competencies, so you can track which competencies you have covered." },
+      { q: "What happens when I get a question wrong?", a: "Every question includes step-by-step reasoning for why the right option is correct and why the others are not. You can also ask the AI tutor follow-up questions about any option." },
+    ],
+    related: ["/features/dashboard", "/features/ai-quiz-generator", "/exams/neet-pg-mcq-practice", "/for/neet-pg", "/learn", "/how-to-use/students/question-bank"],
   },
   {
     slug: "flashcards",
@@ -223,7 +240,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Start your first deck", notes: "" },
     ],
-    related: ["/features/question-bank", "/how-to-use/students/flashcards"],
+    faqs: [
+      { q: "How does spaced revision work in GalenAI flashcards?", a: "After flipping each card, you rate it as Easy, Medium, or Hard. Cards you know well return later, while cards you find hard come back sooner so your revision focuses on what you forget." },
+      { q: "Can I generate flashcards from my own notes?", a: "Yes. You can ask the AI tutor to turn any topic, PDF, or image of your notes into flashcards directly inside the chat." },
+      { q: "Can college faculty publish flashcard decks?", a: "Yes. In colleges using GalenAI, faculty can generate and review flashcard decks in the AI Workspace and publish them to their class." },
+    ],
+    related: ["/features/ai-flashcard-generator", "/features/question-bank", "/learn", "/for/mbbs-students", "/how-to-use/students/flashcards"],
   },
   {
     slug: "clinical-cases",
@@ -284,16 +306,21 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Take your first case", notes: "" },
     ],
-    related: ["/features/ai-tutor", "/how-to-use/students/clinical-cases"],
+    faqs: [
+      { q: "How does a clinical case simulation work?", a: "Each case moves stage by stage: history, examination, investigations, diagnosis, and management. You choose what to ask, examine, and order, and receive feedback and a score at the end." },
+      { q: "Are clinical cases mapped to NMC competencies?", a: "Yes. Each case lists the competencies it assesses before you begin, helping you connect clinical postings with your CBME curriculum." },
+      { q: "Can I practise quick clinical cases in chat?", a: "Yes. Switch the AI tutor to Case-based mode and ask for a case on any presentation, such as chest pain or painless jaundice, to work through one decision at a time." },
+    ],
+    related: ["/features/ai-tutor", "/features/tutor-modes", "/for/mbbs-students", "/learn", "/how-to-use/students/clinical-cases"],
   },
   {
     slug: "dashboard",
     path: "/features/dashboard",
     status: "live",
     audience: "student",
-    title: "Study Dashboard: Progress by Subject and Topic",
+    title: "MBBS Study Dashboard: Track Weak CBME Topics",
     description:
-      "See your accuracy, streak and weak topics by subject and CBME competency, so your next study session targets the gap.",
+      "Track your MBBS accuracy, daily streak, and CBME competencies in one study dashboard. Spot your weakest subject and jump straight into targeted practice.",
     keywords: ["mbbs study timetable 70"],
     kicker: "Dashboard",
     h1: "See exactly what is",
@@ -320,7 +347,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Find your weak topic", notes: "" },
     ],
-    related: ["/features/question-bank", "/how-to-use/students/dashboard"],
+    faqs: [
+      { q: "What does the GalenAI study dashboard track?", a: "It tracks your questions attempted, accuracy today and over the past 7 days, weekly study activity, daily streak, and CBME competencies covered." },
+      { q: "How does GalenAI help me fix weak subjects?", a: "The dashboard highlights your focus area (the subject where your accuracy is lowest) with a Practise now button that takes you straight to targeted questions." },
+      { q: "Is the study dashboard free for students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+    ],
+    related: ["/features/question-bank", "/features/ai-quiz-generator", "/for/neet-pg", "/for/mbbs-students", "/how-to-use/students/dashboard"],
   },
   {
     slug: "guided-lessons",
@@ -366,7 +398,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Start a guided lesson", notes: "" },
     ],
-    related: ["/institutions", "/how-to-use/students/guided-lessons"],
+    faqs: [
+      { q: "How are guided lessons structured?", a: "Each guided lesson organises a topic into Must know, Good to know, and Nice to know levels, followed by a quick quiz at the end to check your understanding." },
+      { q: "How do faculty-published lessons appear in the app?", a: "If your medical college uses GalenAI, lessons, slides, and materials published by your faculty appear automatically on your college calendar inside the app." },
+      { q: "Can I read free MBBS lessons on the website?", a: "Yes. You can browse free MBBS topic lessons mapped to NMC competency codes on the GalenAI website, complete with MCQs, viva questions, and flashcards." },
+    ],
+    related: ["/learn", "/for/mbbs-students", "/institutions", "/features/ai-lesson-plan-generator", "/how-to-use/students/guided-lessons"],
   },
   {
     slug: "voice-viva",
@@ -402,7 +439,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Practise in Socratic mode now", notes: "" },
     ],
-    related: ["/features/tutor-modes"],
+    faqs: [
+      { q: "When will Voice Viva launch on GalenAI?", a: "Voice viva is coming soon to GalenAI. It will let medical students practise viva questions by speaking aloud with an AI examiner." },
+      { q: "How can I practise viva questions on GalenAI today?", a: "Until Voice Viva launches, you can practise viva-style questions in text using the AI tutor's Socratic mode, which questions you step by step and offers hints when needed." },
+      { q: "Which subjects will Voice Viva support?", a: "It is designed for MBBS pre-clinical, para-clinical, and clinical subjects including anatomy, physiology, and clinical viva preparation." },
+    ],
+    related: ["/features/tutor-modes", "/features/ai-tutor", "/for/mbbs-students"],
   },
 
   /* ── Generator pages: keyword-led (9,900 / 3,600 / 2,900 / 2,400 monthly).
@@ -413,9 +455,9 @@ export const features: PageSpec[] = [
     path: "/features/ai-quiz-generator",
     status: "live",
     audience: "all",
-    title: "AI Quiz Generator for Medical Topics",
+    title: "AI Quiz Generator for Medical Topics and PDFs",
     description:
-      "Turn any medical topic or your own references into a quiz with answers and reasoning. Built for MBBS students and medical faculty.",
+      "Turn any MBBS topic, note, or PDF into medical MCQs with answers and reasoning. Students quiz in chat; faculty draft CBME assessments from references.",
     keywords: ["ai quiz generator 9,900", "ai mcq generator 390", "mcq generator from pdf 140", "ai assessment generator 110"],
     kicker: "AI quiz generator",
     h1: "Any topic. Quizzed in",
@@ -450,15 +492,21 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Make your first quiz", notes: "" },
     ],
-    related: ["/features/question-bank", "/institutions/faculty"],
+    faqs: [
+      { q: "Can students generate quizzes from a PDF or notes?", a: "Yes. Attach a PDF or an image of your notes in the AI tutor chat and ask for practice questions, or tap Quiz me on this after any explanation." },
+      { q: "How do medical faculty use the AI quiz generator?", a: "In the AI Workspace Studio, faculty upload their own references and generate competency-based assessments with answers and rationales, then review and edit before scheduling." },
+      { q: "Is the AI quiz generator free for students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+    ],
+    related: ["/features/question-bank", "/features/ai-flashcard-generator", "/exams/neet-pg-mcq-practice", "/institutions/faculty", "/learn"],
   },
   {
     slug: "ai-flashcard-generator",
     path: "/features/ai-flashcard-generator",
     status: "live",
     audience: "all",
-    title: "AI Flashcard Generator for Medical Students",
-    description: "Generate medical flashcards from a topic or your own references, then revise them with spaced revision in GalenAI.",
+    title: "AI Flashcard Generator for MBBS and Medical Notes",
+    description:
+      "Turn any medical topic, PDF, or lecture note into spaced-revision flashcards in seconds. Built for MBBS students and medical faculty on GalenAI.",
     keywords: ["ai flashcard generator 3,600"],
     kicker: "AI flashcard generator",
     h1: "Your notes, turned into",
@@ -503,7 +551,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Generate a deck", notes: "" },
     ],
-    related: ["/features/flashcards", "/institutions/faculty"],
+    faqs: [
+      { q: "How do students generate flashcards in GalenAI?", a: "Open the AI tutor, type a medical topic or attach a PDF or image of your notes, and ask GalenAI to make flashcards on it." },
+      { q: "Do generated flashcards use spaced revision?", a: "Yes. Flashcards in GalenAI use spaced revision so cards you rate as Hard return sooner and cards you rate as Easy return later." },
+      { q: "How do faculty create flashcard decks for a class?", a: "Faculty upload their own references in the AI Workspace, select Flashcards in Studio, review the draft deck, and publish it to their students." },
+    ],
+    related: ["/features/flashcards", "/features/ai-quiz-generator", "/features/ai-mind-map-generator", "/for/mbbs-students", "/institutions/faculty"],
   },
   {
     slug: "ai-mind-map-generator",
@@ -538,7 +591,12 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Try it live", notes: "" },
     ],
-    related: ["/institutions/faculty"],
+    faqs: [
+      { q: "What sources does the AI mind map generator use?", a: "It generates mind maps only from the references, notes, or slides that the faculty member uploads to the AI Workspace." },
+      { q: "Do students see generated mind maps automatically?", a: "No. Everything AI generates is a draft. Faculty review and edit the mind map first, then publish it to their class." },
+      { q: "How do mind maps help MBBS students?", a: "A mind map puts an entire medical topic on one visual map, helping students see how concepts connect before revising details." },
+    ],
+    related: ["/institutions/faculty", "/features/ai-lesson-plan-generator", "/features/ai-flashcard-generator", "/features/ai-quiz-generator"],
   },
   {
     slug: "ai-lesson-plan-generator",
@@ -582,6 +640,11 @@ export const features: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Try it live", notes: "" },
     ],
-    related: ["/institutions/faculty", "/how-to-use/faculty/lesson-planning"],
+    faqs: [
+      { q: "How does GalenAI map lesson plans to CBME competencies?", a: "When a college uploads its CBME timetable, competencies are prefilled from the classes attached to each lesson. Faculty can then generate content competency by competency." },
+      { q: "What are Must know, Good to know, and Nice to know sections?", a: "GalenAI structures each lesson into Must know, Good to know, and Nice to know levels so students focus on core competencies first." },
+      { q: "Does AI publish lesson plans to students automatically?", a: "No. AI drafts the lesson solely from the faculty member's own reference library, and nothing is saved or shown to students until faculty review and publish it." },
+    ],
+    related: ["/institutions/faculty", "/features/ai-mind-map-generator", "/features/ai-quiz-generator", "/how-to-use/faculty/lesson-planning"],
   },
 ];

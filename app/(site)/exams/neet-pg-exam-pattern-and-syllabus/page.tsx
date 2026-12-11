@@ -1,15 +1,18 @@
 import { AppLink } from "@/app/components/v2/CtaLink";
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg-exam-pattern-and-syllabus";
+const TITLE = "NEET PG Pattern & Syllabus: 180 MCQs, +4/-1 Rules";
+const DESCRIPTION =
+  "NEET PG exam pattern and syllabus from the NBEMS bulletin: 180 MCQs, 3 hours 30 minutes, +4 and -1 marking, five timed sections, and how the syllabus is set.";
+
 export const metadata = buildMetadata({
-  title: "NEET PG Exam Pattern and Syllabus (2026 Bulletin)",
-  description:
-    "NEET PG exam pattern and syllabus from the NBEMS bulletin: 180 MCQs, 3 hours 30 minutes, +4 and -1 marking, five timed sections, and how the syllabus is set.",
+  title: TITLE,
+  description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
 });
@@ -23,11 +26,41 @@ const SUBJECTS: [string, string][] = [
   ["Pharmacology", "/learn/pharmacology"],
 ];
 
+const FAQS = [
+  {
+    q: "How many questions and marks are in the NEET PG exam?",
+    a: "Per the NEET PG 2026 bulletin, the exam has 180 multiple choice questions with 4 options each, in English only, over 3 hours 30 minutes. Each right answer earns 4 marks and each wrong answer deducts 1 mark (0 for unattempted), for a maximum of 720 marks.",
+  },
+  {
+    q: "How do the five timed sections in NEET PG work?",
+    a: "The paper is divided into five time-bound sections, A to E, each with 36 questions and 42 minutes. You cannot move to the next section early, and once a section's 42 minutes end, you cannot review or change answers in it.",
+  },
+  {
+    q: "Does the NBEMS bulletin publish subject-wise weightage for NEET PG?",
+    a: "No. The bulletin defines the syllabus as the subjects and knowledge areas in the MBBS curriculum issued by the NMC (and the MCI before it), without a separate topic list or subject-wise weightage.",
+  },
+  {
+    q: "How are ties broken in NEET PG?",
+    a: "If candidates score the same, NBEMS ranks fewer wrong answers across the whole paper higher, followed by fewer wrong answers in Section A, then B, C, D, and E, and then MBBS professional examination marks.",
+  },
+];
+
 export default function Page() {
-  const trail = [{ name: "Home", path: "/" }, { name: "NEET PG guide", path: "/exams/neet-pg" }, { name: "NEET PG exam pattern and syllabus", path }];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Exam guides", path: "/exams" },
+    { name: "NEET PG guide", path: "/exams/neet-pg" },
+    { name: "NEET PG exam pattern and syllabus", path },
+  ];
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          faqLd(FAQS),
+        ]}
+      />
       <ExamHeader
         trail={trail}
         kick="NEET PG"
@@ -39,6 +72,7 @@ export default function Page() {
 
       <ExamBody
         path={path}
+        faqs={FAQS}
         source={
           <VerifiedBox
             source="NEET PG 2026 information bulletin, NBEMS"
@@ -106,7 +140,9 @@ export default function Page() {
             ))}
           </ul>
           <p>
-            Want to test yourself? <Link href="/exams/neet-pg-mcq-practice">Try the practice questions</Link> or{" "}
+            Want to test yourself? <Link href="/exams/neet-pg-mcq-practice">Try the practice questions</Link>, explore the{" "}
+            <Link href="/features/question-bank">competency-tagged question bank</Link>, see{" "}
+            <Link href="/for/neet-pg">GalenAI for NEET PG</Link>, or{" "}
             <AppLink intent="download" source="exam_neet_pg_exam_pattern_and_syllabus_inline">get the app</AppLink>.
           </p>
       </ExamBody>

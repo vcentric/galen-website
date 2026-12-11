@@ -21,12 +21,46 @@ export const dynamicParams = false;
 export const generateStaticParams = () =>
   howToRoleKeys.flatMap((role) => howToRoles[role].guides.map((g) => ({ role, guide: g.slug })));
 
+const ROLE_SINGULAR: Record<string, string> = {
+  Students: "Student",
+  Administration: "Admin",
+  Faculty: "Faculty",
+};
+
+const GUIDE_PRODUCT_LINK: Record<string, { label: string; href: string }> = {
+  "ai-tutor": { label: "Explore AI Tutor", href: "/features/ai-tutor" },
+  "tutor-modes": { label: "Explore Tutor Modes", href: "/features/tutor-modes" },
+  "profiles-notes-sources": { label: "Explore Tutor Modes", href: "/features/tutor-modes" },
+  "guided-lessons": { label: "Explore Guided Lessons", href: "/features/guided-lessons" },
+  "faculty-lessons": { label: "Explore Guided Lessons", href: "/features/guided-lessons" },
+  "question-bank": { label: "Explore Question Bank", href: "/features/question-bank" },
+  flashcards: { label: "Explore Flashcards", href: "/features/flashcards" },
+  "clinical-cases": { label: "Explore Clinical Cases", href: "/features/clinical-cases" },
+  dashboard: { label: "Explore Dashboard", href: "/features/dashboard" },
+  "voice-viva": { label: "Explore Voice Viva (Coming soon)", href: "/features/voice-viva" },
+  "lesson-planning": { label: "Explore AI Lesson Plan Generator", href: "/features/ai-lesson-plan-generator" },
+  "ai-workspace": { label: "Explore AI Workspace for Faculty", href: "/institutions/faculty" },
+  "content-bank": { label: "Explore AI Workspace for Faculty", href: "/institutions/faculty" },
+  assessments: { label: "Explore AI Quiz Generator", href: "/features/ai-quiz-generator" },
+  "cohort-analytics": { label: "Explore CBME Analytics", href: "/institutions/administration" },
+  "cbme-analytics": { label: "Explore CBME Analytics", href: "/institutions/administration" },
+  "cbme-timetable": { label: "Explore CBME Administration", href: "/institutions/administration" },
+  roles: { label: "Explore CBME Administration", href: "/institutions/administration" },
+};
+
+const ROLE_FALLBACK_LINK: Record<HowToRole, { label: string; href: string }> = {
+  students: { label: "Explore all student features", href: "/features" },
+  faculty: { label: "Explore GalenAI for faculty", href: "/institutions/faculty" },
+  administration: { label: "Explore GalenAI for administration", href: "/institutions/administration" },
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { role, guide } = await params;
   const hit = find(role, guide);
   if (!hit) return {};
+  const roleLabel = ROLE_SINGULAR[hit.r.label] ?? hit.r.label;
   return buildMetadata({
-    title: `${hit.g.title}: GalenAI ${hit.r.label === "Administration" ? "Admin" : hit.r.label} Guide`,
+    title: `${hit.g.title}: GalenAI ${roleLabel} Guide`,
     description: `${hit.g.description} A step-by-step GalenAI guide for ${hit.r.label.toLowerCase()}, with screenshots of every screen.`.slice(0, 160),
     path: `/how-to-use/${role}/${guide}`,
     noindex: !HOW_TO_LIVE,
@@ -78,13 +112,16 @@ export default async function HowToGuidePage({ params }: Props) {
               <span />
             )}
           </nav>
-          <p className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <CtaLink
               intent={role === "students" ? "try-web" : "faculty-live"}
               source={`howto_${role}_${guide}_open`}
               label={role === "students" ? "Open GalenAI" : "Open GalenAI for faculty"}
             />
-          </p>
+            <Link href={(GUIDE_PRODUCT_LINK[guide] ?? ROLE_FALLBACK_LINK[role as HowToRole]).href} className="vs-link">
+              {(GUIDE_PRODUCT_LINK[guide] ?? ROLE_FALLBACK_LINK[role as HowToRole]).label} <span aria-hidden>→</span>
+            </Link>
+          </div>
         </div>
       }
     >

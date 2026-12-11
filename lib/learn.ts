@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Markdoc, { type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import YAML from "yaml";
+import { publicImageSize } from "@/lib/imageSize";
 
 /**
  * /learn topic lessons. Source: content/learn/{subject}/{topic}/index.mdoc, produced by the
@@ -54,6 +55,7 @@ export type Lesson = {
   meta: LessonMeta;
   html: string;
   toc: { id: string; text: string }[];
+  vivas: { q: string; a: string }[];
   imageCount: number;
   words: number;
 };
@@ -155,7 +157,19 @@ const textOf = (n: RenderableTreeNode): string =>
       ? ((n as { children: RenderableTreeNode[] }).children ?? []).map(textOf).join("")
       : "";
 
+const RELATED_ALIASES: Record<string, string> = {
+  "/learn/biochemistry/citric-acid-cycle": "/learn/biochemistry/krebs-cycle",
+  "/learn/biochemistry/tca-cycle": "/learn/biochemistry/krebs-cycle",
+  "/learn/biochemistry/beta-oxidation-of-fatty-acids": "/learn/biochemistry/fatty-acid-oxidation",
+  "/learn/anatomy/brainstem": "/learn/anatomy/brain-stem",
+  "/learn/biochemistry/hmp-shunt": "/learn/biochemistry/pentose-phosphate-pathway",
+  "/learn/biochemistry/cholesterol-metabolism": "/learn/biochemistry/cholesterol-synthesis",
+  "/learn/microbiology/antigen-antibody-reactions": "/learn/microbiology/antigen-antibody-reaction",
+  "/learn/physiology/glomerular-filtration": "/learn/physiology/gfr",
+};
+
 function buildConfig(known: Map<string, string>): Config {
+  let figureCount = 0;
   const T = (name: string, attrs: Record<string, unknown>, kids: RenderableTreeNode[] = []) =>
     new Markdoc.Tag(name, attrs, kids);
 
@@ -215,8 +229,20 @@ function buildConfig(known: Map<string, string>): Config {
                 safeUrl(String(a.source ?? "")) ? T("a", { href: safeUrl(String(a.source)), rel: "noopener noreferrer", target: "_blank" }, [a.credit]) : a.credit,
               ])
             );
+          const fallback = !a.width || !a.height ? publicImageSize(String(a.src)) : null;
+          const width = a.width ?? fallback?.width;
+          const height = a.height ?? fallback?.height;
+          const isFirst = figureCount++ === 0;
           return T("figure", { class: "lfig" }, [
-            T("img", { src: a.src, alt: a.alt, ...(a.width ? { width: a.width } : {}), ...(a.height ? { height: a.height } : {}), loading: "lazy", decoding: "async" }),
+            T("img", {
+              src: a.src,
+              alt: a.alt,
+              ...(width ? { width } : {}),
+              ...(height ? { height } : {}),
+              ...(isFirst
+                ? { loading: "eager", fetchpriority: "high", decoding: "async" }
+                : { loading: "lazy", decoding: "async" }),
+            }),
             T("figcaption", {}, cap),
           ]);
         },
@@ -260,11 +286,18 @@ function buildConfig(known: Map<string, string>): Config {
         attributes: { links: { type: String, default: "" } },
         transform(node: Node, config: Config) {
           const a = node.transformAttributes(config);
-          const items = String(a.links)
-            .split(",")
-            .map((s) => s.trim())
-            .filter((href) => known.has(href))
-            .map((href) => T("li", {}, [T("a", { href }, [known.get(href) as string])]));
+          const resolved = [
+            ...new Set(
+              String(a.links)
+                .split(",")
+                .map((s) => {
+                  const href = s.trim();
+                  return RELATED_ALIASES[href] ?? href;
+                })
+                .filter((href) => known.has(href))
+            ),
+          ];
+          const items = resolved.map((href) => T("li", {}, [T("a", { href }, [known.get(href) as string])]));
           if (!items.length) return null;
           return T("nav", { class: "lrelated", "aria-label": "Related lessons" }, [
             T("p", { class: "lrelated-h" }, ["Related"]),
@@ -285,11 +318,16 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 /** In-app practice card placed straight after the lesson's last MCQ. */
 function practiceCard(m: LessonMeta): string {
-  if (!m.appPracticeUrl) return "";
   const code = m.cbmeCodes[0] ? `<span class="lpractice-code">${esc(m.cbmeCodes[0])}</span>` : "";
+  if (!m.appPracticeUrl) {
+    return (
+      `<aside class="lpractice no-print">${code}<p class="lpractice-h">Practise ${esc(m.title.toLowerCase())} questions and ask doubts in GalenAI</p>` +
+      `<a class="btn btn-primary" href="https://app.galenai.io/download?utm_source=website&utm_medium=learn_practice&utm_campaign=galenweb" rel="noopener">Get the free app</a></aside>`
+    );
+  }
   const what = m.competencyText ? `<p class="lpractice-comp">${esc(m.competencyText)}</p>` : "";
   return (
-    `<aside class="lpractice">${code}<p class="lpractice-h">Practise more ${esc(m.title.toLowerCase())} questions in the app</p>` +
+    `<aside class="lpractice no-print">${code}<p class="lpractice-h">Practise more ${esc(m.title.toLowerCase())} questions in the app</p>` +
     `${what}<a class="btn btn-primary" href="${esc(m.appPracticeUrl)}" rel="noopener">Open the question bank</a></aside>`
   );
 }
@@ -311,19 +349,29 @@ export function getLesson(subject: string, topic: string): Lesson | null {
   const last = html.lastIndexOf("</section>");
   if (card && last !== -1) html = html.slice(0, last + 10) + card + html.slice(last + 10);
 
-  const toc = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({
-    id: m[1],
-    text: m[2]
-      .replace(/<[^>]+>/g, "")
+  const cleanText = (s: string) =>
+    s
+      .replace(/<[^>]+>/g, " ")
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'")
       .replace(/&lt;/g, "<")
       .replace(/&gt;/g, ">")
-      .replace(/&amp;/g, "&"),
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const toc = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({
+    id: m[1],
+    text: cleanText(m[2]),
   }));
+  const vivas = [
+    ...html.matchAll(/<details class="lviva"><summary>([\s\S]*?)<\/summary><div class="lviva-a">([\s\S]*?)<\/div><\/details>/g),
+  ]
+    .map((m) => ({ q: cleanText(m[1]), a: cleanText(m[2]) }))
+    .filter((v) => v.q && v.a);
   const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const imageCount = (html.match(/<figure class="lfig"/g) ?? []).length;
-  return { meta, html, toc, imageCount, words };
+  return { meta, html, toc, vivas, imageCount, words };
 }
 
 export type PracticeMcq = {
