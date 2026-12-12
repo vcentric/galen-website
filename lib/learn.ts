@@ -157,6 +157,8 @@ const textOf = (n: RenderableTreeNode): string =>
       ? ((n as { children: RenderableTreeNode[] }).children ?? [])
           .map(textOf)
           .join(" ")
+          .replace(/\s+([.,;:!?)\]])/g, "$1")
+          .replace(/([(\[])\s+/g, "$1")
           .replace(/\s+/g, " ")
           .trim()
       : "";
