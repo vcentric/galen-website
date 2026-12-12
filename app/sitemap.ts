@@ -16,7 +16,7 @@ import { getAllLessons } from "@/lib/learn";
  * /go/*, /qr, /keystatic and skeleton pages never appear.
  * (The old static public/sitemap.xml that shadowed this file has been deleted.)
  */
-const CONTENT_UPDATED = new Date("2026-12-11");
+const CONTENT_UPDATED = new Date("2026-12-12");
 
 const maxDate = (dates: (string | undefined)[], fallback: Date): Date => {
   const times = dates.map((d) => (d ? new Date(d).getTime() : NaN)).filter((t) => Number.isFinite(t));
