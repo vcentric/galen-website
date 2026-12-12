@@ -3,10 +3,11 @@ import path from "node:path";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllPostsMeta, getPostBySlug, getRelatedPosts } from "@/lib/posts";
-import type { PostMeta } from "@/lib/blogFilters";
+import { getCategorySlug, type PostMeta } from "@/lib/blogFilters";
 import BlogPostClient from "./BlogPostClient";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd } from "@/lib/seo";
 import { publicImageSize } from "@/lib/imageSize";
+import JsonLd from "@/app/components/v2/JsonLd";
 
 const BASE_URL = "https://www.galenai.io";
 
@@ -52,6 +53,7 @@ function buildArticleJsonLd(meta: PostMeta, slug: string) {
     author,
     publisher: {
       "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
       name: "GalenAI",
       logo: {
         "@type": "ImageObject",
@@ -107,13 +109,16 @@ export default async function BlogPostPage({
   const all = await getAllPostsMeta();
   const relatedPosts = getRelatedPosts(post.meta, all, 3);
   const jsonLd = buildArticleJsonLd(post.meta, slug);
+  const breadcrumb = breadcrumbLd([
+    { name: "Home", path: "/" },
+    { name: "Articles", path: "/blog" },
+    { name: post.meta.category, path: `/blog/category/${getCategorySlug(post.meta.category)}` },
+    { name: post.meta.title, path: `/blog/${slug}` },
+  ]);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={[jsonLd, breadcrumb]} />
       <BlogPostClient
         post={post.meta}
         coverSize={publicImageSize(post.meta.coverImage)}

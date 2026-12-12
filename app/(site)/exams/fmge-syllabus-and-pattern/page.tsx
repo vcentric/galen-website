@@ -1,15 +1,18 @@
 import { AppLink } from "@/app/components/v2/CtaLink";
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox } from "@/app/components/v2/ExamFacts";
 import { EXAM_PAGES_LIVE } from "@/lib/exams";
 
 const path = "/exams/fmge-syllabus-and-pattern";
+const TITLE = "FMGE Syllabus, Subject Marks & Pattern (300 MCQs)";
+const DESCRIPTION =
+  "FMGE exam pattern, pass mark and the official subject-wise marks from the NBEMS bulletin: 300 MCQs in two parts, no negative marking, 150 out of 300 to pass.";
+
 export const metadata = buildMetadata({
-  title: "FMGE Syllabus, Subject-wise Marks and Exam Pattern",
-  description:
-    "FMGE exam pattern, pass mark and the official subject-wise marks from the NBEMS bulletin: 300 MCQs in two parts, no negative marking, 150 out of 300 to pass.",
+  title: TITLE,
+  description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
 });
@@ -24,11 +27,41 @@ const CLIN: [string, string, number][] = [
   ["Obstetrics and Gynaecology", "Obstetrics and Gynaecology", 30], ["Community Medicine", "Community Medicine", 30],
 ];
 
+const FAQS = [
+  {
+    q: "How many questions and parts are in the FMGE exam?",
+    a: "Per the NBEMS FMGE June 2026 bulletin, the paper has 300 multiple choice questions in English only, held on a single day in two parts of 150 questions and 150 minutes each, with a scheduled break between them.",
+  },
+  {
+    q: "Is there negative marking in FMGE?",
+    a: "No. There is no negative marking in FMGE.",
+  },
+  {
+    q: "What is the pass mark for FMGE?",
+    a: "You need at least 150 marks out of 300 to pass FMGE. Part-wise marks are not published; only the pass or fail result is shown.",
+  },
+  {
+    q: "How are the 300 marks divided across FMGE subjects?",
+    a: "The official NBEMS blueprint allocates 100 marks to pre-clinical and para-clinical subjects (Anatomy 17, Physiology 17, Biochemistry 17, Pathology 13, Microbiology 13, Pharmacology 13, Forensic Medicine 10) and 200 marks to clinical subjects.",
+  },
+];
+
 export default function Page() {
-  const trail = [{ name: "Home", path: "/" }, { name: "FMGE", path: "/for/fmge" }, { name: "FMGE syllabus and pattern", path }];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Exam guides", path: "/exams" },
+    { name: "FMGE", path: "/for/fmge" },
+    { name: "FMGE syllabus and pattern", path },
+  ];
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          faqLd(FAQS),
+        ]}
+      />
       <ExamHeader
         trail={trail}
         kick="FMGE"
@@ -39,6 +72,7 @@ export default function Page() {
 
       <ExamBody
         path={path}
+        faqs={FAQS}
         source={
           <VerifiedBox
             source="FMGE June 2026 information bulletin, NBEMS"
@@ -94,16 +128,21 @@ export default function Page() {
 
           <h2>Where to start</h2>
           <p>
-            Anatomy, physiology and biochemistry are worth 17 marks each, more than any other pre-clinical subject, and each of them has
-            GalenAI lessons mapped to NMC competencies:
+            Anatomy, physiology and biochemistry are worth 17 marks each, and pathology, microbiology and pharmacology are worth 13 marks each.
+            Each of these six subjects has GalenAI lessons mapped to NMC competencies:
           </p>
           <ul>
             <li><Link href="/learn/anatomy">Anatomy lessons</Link></li>
             <li><Link href="/learn/physiology">Physiology lessons</Link></li>
             <li><Link href="/learn/biochemistry">Biochemistry lessons</Link></li>
+            <li><Link href="/learn/pathology">Pathology lessons</Link></li>
+            <li><Link href="/learn/microbiology">Microbiology lessons</Link></li>
+            <li><Link href="/learn/pharmacology">Pharmacology lessons</Link></li>
           </ul>
           <p>
-            Test yourself with the <Link href="/exams/neet-pg-mcq-practice">practice questions</Link>, or <AppLink intent="download" source="exam_fmge_syllabus_and_pattern_inline">get the app</AppLink>.
+            See how <Link href="/for/fmge">GalenAI for FMGE</Link> fits your study plan, test yourself with the{" "}
+            <Link href="/exams/neet-pg-mcq-practice">practice questions</Link>, or{" "}
+            <AppLink intent="download" source="exam_fmge_syllabus_and_pattern_inline">get the app</AppLink>.
           </p>
       </ExamBody>
     </div>

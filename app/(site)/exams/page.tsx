@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamHeader } from "@/app/components/v2/ExamFacts";
 import { EXAM_GUIDE, EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
@@ -35,14 +35,17 @@ const APP_PAGES: [string, string][] = [
   ["GalenAI for NEET PG", "/for/neet-pg"],
   ["GalenAI for INI-CET", "/for/inicet"],
   ["GalenAI for FMGE", "/for/fmge"],
+  ["NMC-mapped MBBS lessons", "/learn"],
+  ["Competency-tagged question bank", "/features/question-bank"],
 ];
 
 export default function ExamsHub() {
   const trail = [{ name: "Home", path: "/" }, { name: "Exam guides", path }];
   const [neet, fmge] = EXAM_GUIDE;
+  const guideItems = EXAM_GUIDE.flatMap((g) => g.pages.map((p) => ({ name: p.label, path: p.path })));
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd data={[breadcrumbLd(trail), itemListLd("NEET PG and FMGE Exam Guides", guideItems)]} />
       <ExamHeader
         trail={trail}
         kick="Exam guides"

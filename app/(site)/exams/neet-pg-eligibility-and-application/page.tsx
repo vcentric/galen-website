@@ -1,23 +1,56 @@
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg-eligibility-and-application";
+const TITLE = "NEET PG Eligibility, Fee and How to Apply";
+const DESCRIPTION =
+  "Who can apply for NEET PG, the exam fee, the four application steps, document and photo rules, and how test cities are chosen, from the official NBEMS bulletin.";
+
 export const metadata = buildMetadata({
-  title: "NEET PG Eligibility, Fee and How to Apply",
-  description:
-    "Who can apply for NEET PG, the exam fee, the four application steps, document and photo rules, and how test cities are chosen, from the official NBEMS bulletin.",
+  title: TITLE,
+  description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
 });
 
+const FAQS = [
+  {
+    q: "What is the NEET PG application fee?",
+    a: "Per the 2026 NBEMS bulletin, the fee is Rs 3,500 for General, OBC, and EWS candidates and Rs 2,500 for SC, ST, and PwBD candidates. It is paid online only and is non-refundable.",
+  },
+  {
+    q: "Is there an age limit or attempt limit for NEET PG?",
+    a: "The NEET PG 2026 bulletin does not state a limit on the number of attempts, an age limit, or a minimum MBBS mark.",
+  },
+  {
+    q: "What are the eligibility requirements for Indian MBBS graduates?",
+    a: "You need an MBBS degree or provisional pass certificate recognised under the NMC Act, 2019, permanent or provisional registration with NMC (or earlier MCI) or a State Medical Council, and one year of internship completed by the bulletin's cut-off date (30 September 2026 in the 2026 cycle).",
+  },
+  {
+    q: "How does NBEMS allot NEET PG test cities?",
+    a: "You select three preferred Test States (the first must match your correspondence address state). Cities are not allotted first come, first served; NBEMS allots them by a computerised random sequence and preference subject to availability.",
+  },
+];
+
 export default function Page() {
-  const trail = [{ name: "Home", path: "/" }, { name: "NEET PG guide", path: "/exams/neet-pg" }, { name: "Eligibility and application", path }];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Exam guides", path: "/exams" },
+    { name: "NEET PG guide", path: "/exams/neet-pg" },
+    { name: "Eligibility and application", path },
+  ];
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          faqLd(FAQS),
+        ]}
+      />
       <ExamHeader
         trail={trail}
         kick="NEET PG"
@@ -29,6 +62,7 @@ export default function Page() {
 
       <ExamBody
         path={path}
+        faqs={FAQS}
         source={
           <VerifiedBox
             source="NEET PG 2026 information bulletin, NBEMS"

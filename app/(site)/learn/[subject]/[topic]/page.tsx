@@ -3,11 +3,13 @@ import Link from "next/link";
 import TrackedLink from "@/app/components/v2/TrackedLink";
 import { notFound } from "next/navigation";
 import { getAllLessons, getLesson, subjectName } from "@/lib/learn";
-import { buildMetadata, breadcrumbLd, learningResourceLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, faqLd, learningResourceLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { Breadcrumbs } from "@/app/components/v2/ui";
 import LessonEnhancer from "@/app/components/v2/LessonEnhancer";
 import LessonCard from "@/app/components/v2/LessonCard";
+import PrintButton from "@/app/components/v2/PrintButton";
+import StickyMobileCta from "@/app/components/v2/StickyMobileCta";
 
 export const dynamicParams = false;
 
@@ -73,6 +75,7 @@ export default async function LessonPage({ params }: Params) {
           keywords: [m.primaryKeyword, ...m.cbmeCodes.map((c) => `NMC ${c}`)].filter(Boolean),
         })}
       />
+      {lesson.vivas.length > 0 && <JsonLd data={faqLd(lesson.vivas)} />}
 
       <header className="wrap exam-head">
         <Breadcrumbs trail={trail} />
@@ -110,18 +113,48 @@ export default async function LessonPage({ params }: Params) {
             <dd>6 MCQs · viva · flashcards</dd>
           </div>
         </dl>
-        <p className="lesson-byline mt-6">
-          {m.authorName}
-          {m.publishDate ? ` · ${fmtDate(m.publishDate)}` : ""}
-          {m.reviewedBy ? ` · Reviewed by ${m.reviewedBy}` : " · Faculty review pending"}
-        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="lesson-byline">
+            {m.authorName}
+            {m.publishDate ? ` · ${fmtDate(m.publishDate)}` : ""}
+            {m.reviewedBy ? ` · Reviewed by ${m.reviewedBy}` : !m.isPublished ? " · Faculty review pending" : ""}
+          </p>
+          <PrintButton contentType="lesson" contentId={`${subject}/${topic}`} label="Save revision PDF" />
+        </div>
       </header>
 
       <div className="exam-band">
       <div className="wrap lesson-grid lesson-read">
+        {lesson.toc.length > 0 && (
+          <details className="exam-fold lg:hidden no-print mb-6">
+            <summary>On this page</summary>
+            <ol className="legal-toc">
+              {lesson.toc.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`}>{t.text}</a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
         <LessonEnhancer>
           <article className="lesson-body" dangerouslySetInnerHTML={{ __html: lesson.html }} />
         </LessonEnhancer>
+        <div className="lesson-appcard tone-dark mt-10 lg:hidden no-print">
+          <p className="h3">
+            Stuck on a step? <span className="acc">Ask the tutor.</span>
+          </p>
+          <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: "var(--body)" }}>
+            GalenAI explains {m.title.toLowerCase()} step by step, then tests you on it.
+          </p>
+          {m.appPracticeUrl ? (
+            <TrackedLink href={m.appPracticeUrl} source={`learn_${subject}_${topic}_mobile`} label={`Practise ${m.cbmeCodes[0] ?? "this topic"}`} className="btn btn-primary mt-5 w-full">
+              Practise {m.cbmeCodes[0] ?? "this topic"}
+            </TrackedLink>
+          ) : (
+            <CtaLink intent="download" source={`learn_${subject}_${topic}_mobile`} label="Get the app" className="mt-5 w-full" />
+          )}
+        </div>
 
         <aside className="lesson-side">
           <div className="lesson-side-inner">
@@ -172,14 +205,34 @@ export default async function LessonPage({ params }: Params) {
               <LessonCard key={l.path} lesson={l} />
             ))}
           </div>
-          <p className="mt-8 font-semibold" style={{ color: "var(--body)" }}>
-            Preparing for a PG entrance?{" "}
+          <p className="mt-8 font-semibold leading-relaxed" style={{ color: "var(--body)" }}>
+            Studying for{" "}
+            <Link href="/for/mbbs-students" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              MBBS exams
+            </Link>{" "}
+            or{" "}
+            <Link href="/for/neet-pg" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              NEET PG
+            </Link>
+            ?{" "}
             <Link href="/exams/neet-pg-mcq-practice" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
               Practise free MCQs
-            </Link>{" "}
-            or read the{" "}
+            </Link>
+            , read the{" "}
             <Link href="/exams/neet-pg" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
               NEET PG guide
+            </Link>
+            , or explore the{" "}
+            <Link href="/features/ai-tutor" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              AI tutor
+            </Link>
+            ,{" "}
+            <Link href="/features/question-bank" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              question bank
+            </Link>
+            , and{" "}
+            <Link href="/features/flashcards" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              spaced-repetition flashcards
             </Link>
             .
           </p>
@@ -199,6 +252,7 @@ export default async function LessonPage({ params }: Params) {
           </div>
         </section>
       )}
+      <StickyMobileCta intent="download" source={`learn_${subject}_${topic}`} label="Ask a doubt in the app" />
     </div>
   );
 }

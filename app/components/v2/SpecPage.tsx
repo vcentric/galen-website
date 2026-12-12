@@ -1,7 +1,18 @@
 import Link from "next/link";
 import type { PageSpec } from "@/content/site/types";
 import { pageLabel } from "@/content/site";
-import { breadcrumbLd, faqLd, softwareAppLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, softwareAppLd, webAppLd } from "@/lib/seo";
+
+const EXTRA_LABELS: Record<string, string> = {
+  "/learn": "Free MBBS lessons",
+  "/exams": "Exam guides",
+  "/exams/neet-pg-mcq-practice": "Free NEET PG MCQ practice",
+};
+
+const relatedLabel = (path: string) => {
+  const label = pageLabel(path);
+  return label === path ? EXTRA_LABELS[path] ?? path : label;
+};
 import JsonLd from "./JsonLd";
 import CtaLink from "./CtaLink";
 import StickyMobileCta from "./StickyMobileCta";
@@ -25,7 +36,14 @@ export default function SpecPage({
   const ld: object[] = [breadcrumbLd(fullTrail)];
   if (realFaqs.length) ld.push(faqLd(realFaqs));
   if (spec.path.startsWith("/features/")) {
-    ld.push(softwareAppLd({ name: `GalenAI ${spec.kicker}`, description: spec.description, path: spec.path }));
+    ld.push(
+      spec.audience === "faculty"
+        ? webAppLd({ name: `GalenAI ${spec.kicker}`, description: spec.description, path: spec.path })
+        : softwareAppLd({ name: `GalenAI ${spec.kicker}`, description: spec.description, path: spec.path }),
+    );
+  }
+  if (spec.path === "/institutions/faculty" || spec.path === "/institutions/administration") {
+    ld.push(webAppLd({ name: spec.title, description: spec.description, path: spec.path }));
   }
   const src = spec.path.replace(/\//g, "_").slice(1);
   // The shared closing band moves to the end; a page's own bespoke "cta" section stays where the page put it.
@@ -91,7 +109,7 @@ export default function SpecPage({
               {spec.related.map((p) => (
                 <li key={p}>
                   <Link href={p} className="vs-link">
-                    {pageLabel(p)} <span aria-hidden>→</span>
+                    {relatedLabel(p)} <span aria-hidden>→</span>
                   </Link>
                 </li>
               ))}

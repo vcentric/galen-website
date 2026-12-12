@@ -55,3 +55,9 @@
   to = "https://app.galenai.io/download?utm_source=website&utm_medium=qr_print&utm_campaign=galenweb"
   status = 301
   force = true
+# GSC Soft 404 fix: multiplication sign URL to ASCII 'x'.
+[[redirects]]
+  from = "/blog/category/medicine-×-ai"
+  to = "/blog/category/medicine-x-ai"
+  status = 301
+  force = true

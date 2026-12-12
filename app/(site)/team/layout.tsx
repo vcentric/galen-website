@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 
 // Server layout so this client-rendered route gets its own title, description and canonical.
 export const metadata = buildMetadata({
-  title: "Team",
+  title: "Founders, Doctors and Medical Educators",
   description:
-    "Meet the team behind GalenAI: doctors, medical educators and engineers building AI for medical colleges in India.",
+    "Meet GalenAI founders Dr. Arun Biju Oommen (MD Medicine, faculty at St. John's Medical College) and Varun Jagannathan, plus our advisors in medical education.",
   path: "/team",
 });
 

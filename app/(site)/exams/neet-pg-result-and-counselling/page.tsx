@@ -1,22 +1,56 @@
-import { buildMetadata, breadcrumbLd } from "@/lib/seo";
+import Link from "next/link";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg-result-and-counselling";
+const TITLE = "NEET PG Result, Percentile Cut-off and Counselling";
+const DESCRIPTION =
+  "How NEET PG scores become rank and percentile, the qualifying percentile by category, tie-breakers, and who runs counselling, from the official NBEMS bulletin.";
+
 export const metadata = buildMetadata({
-  title: "NEET PG Result, Percentile Cut-off and Counselling",
-  description:
-    "How NEET PG scores become rank and percentile, the qualifying percentile by category, tie-breakers, and who runs counselling, from the official NBEMS bulletin.",
+  title: TITLE,
+  description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
 });
 
+const FAQS = [
+  {
+    q: "What is the NEET PG qualifying percentile by category?",
+    a: "Per the 2026 NBEMS bulletin, the qualifying percentiles are the 50th percentile for General and EWS, the 45th percentile for General PwBD, and the 40th percentile for SC, ST, and OBC (including their PwBD).",
+  },
+  {
+    q: "Who conducts NEET PG counselling?",
+    a: "NBEMS does not run counselling. MCC (DGHS, Ministry of Health) runs counselling for 50% All India Quota seats, 100% of deemed and central university seats, and 100% of all-India open DNB seats, while state authorities run state quota and in-service seats.",
+  },
+  {
+    q: "How is the NEET PG percentile calculated?",
+    a: "Percentile equals 100 multiplied by the number of candidates whose total score is less than or equal to yours, divided by the total number of candidates who appeared.",
+  },
+  {
+    q: "Which medical institutes are outside NEET PG counselling?",
+    a: "Centralised MD and MS admission through NEET PG does not cover AIIMS New Delhi and other AIIMS, PGIMER Chandigarh, JIPMER Puducherry, NIMHANS Bengaluru, and Sree Chitra Tirunal Institute, which admit through their own entrance exam.",
+  },
+];
+
 export default function Page() {
-  const trail = [{ name: "Home", path: "/" }, { name: "NEET PG guide", path: "/exams/neet-pg" }, { name: "Result and counselling", path }];
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Exam guides", path: "/exams" },
+    { name: "NEET PG guide", path: "/exams/neet-pg" },
+    { name: "Result and counselling", path },
+  ];
   return (
     <div className="v2 lesson exam">
-      <JsonLd data={breadcrumbLd(trail)} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          faqLd(FAQS),
+        ]}
+      />
       <ExamHeader
         trail={trail}
         kick="NEET PG"
@@ -28,6 +62,7 @@ export default function Page() {
 
       <ExamBody
         path={path}
+        faqs={FAQS}
         source={
           <VerifiedBox
             source="NEET PG 2026 information bulletin, NBEMS"
@@ -95,7 +130,8 @@ export default function Page() {
           <h2>Institutes outside NEET PG</h2>
           <p>
             The bulletin says centralised MD and MS admission through NEET PG does not cover AIIMS New Delhi and the other AIIMS, PGIMER Chandigarh,
-            JIPMER Puducherry, NIMHANS Bengaluru and Sree Chitra Tirunal Institute. Those institutes admit through their own entrance exam.
+            JIPMER Puducherry, NIMHANS Bengaluru and Sree Chitra Tirunal Institute. Those institutes admit through their own entrance exam (see{" "}
+            <Link href="/for/inicet">GalenAI for INI-CET</Link>).
           </p>
 
           <h2>Reservation notes</h2>

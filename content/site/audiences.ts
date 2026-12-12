@@ -75,9 +75,10 @@ export const audiences: PageSpec[] = [
     ],
     faqs: [
       { q: "Can GalenAI help me prepare for NEET PG?", a: "Yes. Use the question bank in exam mode, ask the tutor about every question you get wrong, revise with flashcards, and use the dashboard to find your weakest subject." },
+      { q: "Are dedicated NEET PG modules available yet?", a: "Dedicated NEET PG modules are coming soon. Until they launch, you can prepare with the AI tutor, clinical question bank, flashcards, and free NBEMS-sourced NEET PG guides." },
       { q: "Is GalenAI free?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
     ],
-    related: [...(EXAM_PAGES_LIVE ? ["/exams/neet-pg"] : []), "/features/question-bank", "/features/ai-tutor", "/for/inicet", "/for/fmge"],
+    related: [...(EXAM_PAGES_LIVE ? ["/exams/neet-pg", "/exams/neet-pg-mcq-practice"] : []), "/features/question-bank", "/features/ai-tutor", "/features/ai-quiz-generator", "/for/inicet", "/for/fmge"],
   },
   {
     slug: "inicet",
@@ -101,7 +102,12 @@ export const audiences: PageSpec[] = [
       LOOP,
       { id: "cta", kind: "cta", heading: "Ask your first question", notes: "" },
     ],
-    related: ["/for/neet-pg", "/features/tutor-modes"],
+    faqs: [
+      { q: "How does GalenAI help with INI-CET preparation?", a: "INI-CET rewards conceptual understanding. GalenAI's Socratic mode questions you step by step, Explain mode breaks down mechanisms with references, and clinical cases test decision-making." },
+      { q: "Are dedicated INI-CET modules live?", a: "Dedicated INI-CET modules are coming soon. Today you can prepare with the AI tutor, tutor modes, clinical question bank, and flashcards." },
+      { q: "Is GalenAI free for INI-CET aspirants?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+    ],
+    related: ["/for/neet-pg", "/features/tutor-modes", "/features/clinical-cases", "/exams/neet-pg-mcq-practice", "/vs/chatgpt"],
   },
   {
     slug: "fmge",
@@ -137,7 +143,12 @@ export const audiences: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Start now", notes: "" },
     ],
-    related: [...(EXAM_PAGES_LIVE ? ["/exams/fmge-syllabus-and-pattern"] : []), "/for/neet-pg", "/features/question-bank"],
+    faqs: [
+      { q: "How does GalenAI support FMGE preparation?", a: "GalenAI gives foreign medical graduates an AI tutor for step-by-step explanations with references, clinical MCQs with reasoning, and spaced-revision flashcards in one app." },
+      { q: "Are dedicated FMGE modules available?", a: "Dedicated FMGE modules are coming soon. Meanwhile, you can use the AI tutor, question bank, flashcards, and our FMGE syllabus and pattern guide." },
+      { q: "Is GalenAI free for FMGE students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+    ],
+    related: [...(EXAM_PAGES_LIVE ? ["/exams/fmge-syllabus-and-pattern", "/exams/neet-pg-mcq-practice"] : []), "/for/neet-pg", "/features/question-bank", "/features/ai-flashcard-generator", "/learn"],
   },
   {
     slug: "mbbs-students",
@@ -183,7 +194,13 @@ export const audiences: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Ask anything", notes: "" },
     ],
-    related: ["/features/ai-tutor", "/features/guided-lessons", "/how-to-use/students"],
+    faqs: [
+      { q: "Which MBBS years does GalenAI cover?", a: "GalenAI covers all MBBS phases, from Phase 1 (anatomy, physiology, biochemistry) and Phase 2 (pathology, pharmacology, microbiology) to Phase 3 clinical subjects and PG entrance prep." },
+      { q: "Is GalenAI mapped to the NMC CBME curriculum?", a: "Yes. Lessons, question banks, clinical cases, and dashboard analytics are mapped to NMC CBME competencies." },
+      { q: "What if my medical college uses GalenAI?", a: "Your faculty's published lessons, slides, and assessments appear on your calendar in the same app, and the AI tutor answers from your college's approved content." },
+      { q: "Is GalenAI free for MBBS students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+    ],
+    related: ["/features/ai-tutor", "/features/guided-lessons", "/features/ai-quiz-generator", "/features/ai-flashcard-generator", "/learn", "/vs/chatgpt", "/how-to-use/students"],
   },
 ];
 
@@ -228,7 +245,13 @@ export const comparisons: PageSpec[] = [
       { id: "demo", kind: "demo", heading: "The same question, the GalenAI way", notes: "", content: { demo: "tutor" } },
       { id: "cta", kind: "cta", heading: "Ask it your hardest doubt", notes: "" },
     ],
-    related: ["/features/ai-tutor", "/vs/lms", "/features/tutor-modes"],
+    faqs: [
+      { q: "How is GalenAI different from general AI chat for MBBS?", a: "General AI chat is not tied to the medical curriculum and often omits sources. GalenAI lists references on every reply, offers five medical tutor modes, and includes a question bank, clinical cases, and flashcards mapped to NMC competencies." },
+      { q: "Does GalenAI show where its medical answers come from?", a: "Yes. Every AI tutor reply includes References you can open, along with related figures, tables, and teaching videos where helpful." },
+      { q: "Can I attach my own notes or PDFs like in general AI chat?", a: "Yes. Tap the paperclip to attach a PDF or an image of a diagram or your notes, and ask the tutor to explain it, quiz you, or make flashcards." },
+      { q: "Is GalenAI free to try?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+    ],
+    related: ["/features/ai-tutor", "/features/tutor-modes", "/for/mbbs-students", "/vs/lms", "/learn"],
   },
   {
     slug: "lms",
@@ -279,6 +302,11 @@ export const comparisons: PageSpec[] = [
       },
       { id: "cta", kind: "cta", heading: "Try it", notes: "" },
     ],
-    related: ["/institutions/vs-lms", "/features/ai-tutor"],
+    faqs: [
+      { q: "Can I use GalenAI alongside my college's existing LMS?", a: "Yes. Your college LMS holds administrative files and notices, while GalenAI gives you an AI tutor, question bank, clinical cases, and flashcards for daily study." },
+      { q: "What happens if my college adopts GalenAI?", a: "Faculty lessons and assessments appear directly on your calendar mapped to CBME competencies, and the AI tutor answers from your college's approved references." },
+      { q: "Is GalenAI free for students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+    ],
+    related: ["/institutions/vs-lms", "/features/ai-tutor", "/for/mbbs-students", "/vs/chatgpt"],
   },
 ];

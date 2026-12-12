@@ -31,6 +31,6 @@ export const INSTITUTION_VIDEO = {
   name: "How GalenAI Brings AI to Medical Colleges (CBME Ready)",
   description:
     "A CBME timetable uploaded and validated, competency-mapped lessons and assessments drafted with AI from faculty references, published to the class, and results by competency.",
-  uploadDate: "2026-11-09",
+  uploadDate: "2026-11-09T00:00:00+05:30",
   durationIso: "PT1M56S",
 };

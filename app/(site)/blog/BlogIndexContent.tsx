@@ -36,22 +36,19 @@ export default function BlogIndexContent({
       result = [...result].reverse();
     }
 
-    return result.filter((post) => !post.isEditorsChoice);
-  }, [posts, selectedCategory, sortOrder, searchQuery]);
+    if (editorsChoice.length > 0 && !searchQuery && selectedCategory === "All") {
+      return result.filter((post) => !post.isEditorsChoice);
+    }
 
+    return result;
+  }, [posts, editorsChoice.length, selectedCategory, sortOrder, searchQuery]);
+
+  const activeCategories = [...new Set(posts.map((p) => p.category).filter(Boolean))];
   const filteredPosts = getFilteredPosts();
-  const paginatedData = paginatePosts(filteredPosts, currentPage, 12);
+  const paginatedData = paginatePosts(filteredPosts, currentPage, 24);
 
   // True once the reader has filtered, searched, sorted or paged: from then on the grid eases in on each change.
   const [moved, setMoved] = useState(false);
-
-  const handleCategoryChange = (category: string) => {
-    setMoved(true);
-    trackEvent("content_filter", { where: "articles", choice: category });
-    setSelectedCategory(category);
-    setCurrentPage(1);
-    setSearchQuery("");
-  };
 
   const handleSortChange = (order: string) => {
     setMoved(true);
@@ -85,7 +82,7 @@ export default function BlogIndexContent({
             <span className="acc">{selectedCategory}.</span>
           ) : (
             <>
-              Articles<span className="acc">.</span>
+              Articles on exams, CBME and <span className="acc">AI in medicine.</span>
             </>
           )}
         </h1>
@@ -95,7 +92,12 @@ export default function BlogIndexContent({
       <div className="wrap">
         <div className="post-bar">
           <SearchBar onSearch={handleSearch} />
-          <FilterBar selectedCategory={selectedCategory} onCategoryChange={handleCategoryChange} sortOrder={sortOrder} onSortChange={handleSortChange} />
+          <FilterBar
+            categories={activeCategories}
+            selectedCategory={selectedCategory}
+            sortOrder={sortOrder}
+            onSortChange={handleSortChange}
+          />
         </div>
       </div>
 

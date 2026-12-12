@@ -48,20 +48,31 @@ export default function BlogPostClient({
       });
     }
 
-    const handleScroll = () => {
-      const headings = document.querySelectorAll(".blog-content h2, .blog-content h3");
+    let rafId: number | null = null;
+    const headings = Array.from(document.querySelectorAll(".blog-content h2, .blog-content h3"));
+
+    const updateActiveHeading = () => {
+      rafId = null;
       let current = "";
-      headings.forEach((heading) => {
+      for (const heading of headings) {
         const rect = heading.getBoundingClientRect();
         if (rect.top <= 120) {
           current = heading.id;
         }
-      });
+      }
       setActiveHeading(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveHeading);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, [contentHtml]);
 
   const handleShare = (platform: string) => {
@@ -111,6 +122,10 @@ export default function BlogPostClient({
         <nav aria-label="Breadcrumb" className="text-sm font-semibold opacity-70">
           <ol className="flex flex-wrap gap-x-2">
             <li>
+              <Link href="/">Home</Link>
+            </li>
+            <li className="flex gap-x-2">
+              <span aria-hidden>/</span>
               <Link href="/blog">Articles</Link>
             </li>
             <li className="flex gap-x-2">

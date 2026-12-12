@@ -1,26 +1,32 @@
 "use client";
 
+import Link from "next/link";
 import { BLOG_CATEGORIES } from "@/content/categories";
+import { getCategorySlug } from "@/lib/blogFilters";
 
 interface FilterBarProps {
+  categories?: readonly string[];
   selectedCategory: string;
-  onCategoryChange: (category: string) => void;
   sortOrder: string;
   onSortChange: (order: string) => void;
 }
 
-/** Categories as a row of text tabs (scrolls sideways on phones), with the sort order at the end. */
-export default function FilterBar({ selectedCategory, onCategoryChange, sortOrder, onSortChange }: FilterBarProps) {
-  const categories = ["All", ...BLOG_CATEGORIES];
+/** Categories as crawlable links (scrolls sideways on phones), with the sort order at the end. */
+export default function FilterBar({ categories = BLOG_CATEGORIES, selectedCategory, sortOrder, onSortChange }: FilterBarProps) {
+  const all = ["All", ...categories];
   return (
     <div className="post-filter">
-      <div className="post-tabs" role="group" aria-label="Category">
-        {categories.map((c) => (
-          <button key={c} type="button" aria-pressed={selectedCategory === c} onClick={() => onCategoryChange(c)}>
+      <nav className="post-tabs" aria-label="Article categories">
+        {all.map((c) => (
+          <Link
+            key={c}
+            href={c === "All" ? "/blog" : `/blog/category/${getCategorySlug(c)}`}
+            aria-current={selectedCategory === c ? "page" : undefined}
+          >
             {c}
-          </button>
+          </Link>
         ))}
-      </div>
+      </nav>
       <button type="button" className="post-sort" onClick={() => onSortChange(sortOrder === "oldest" ? "latest" : "oldest")}>
         <span>Sort</span>
         {sortOrder === "oldest" ? "Oldest first" : "Latest first"}

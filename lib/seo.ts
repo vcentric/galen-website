@@ -54,7 +54,18 @@ export const organizationLd = () => ({
   name: SITE.name,
   legalName: SITE.legalName,
   url: SITE.url,
-  logo: absoluteUrl("/brand/lockup.svg"),
+  logo: {
+    "@type": "ImageObject",
+    url: absoluteUrl("/galenai-logo.webp"),
+    width: 1024,
+    height: 280,
+  },
+  image: absoluteUrl("/brand/lockup.svg"),
+  foundingDate: "2025",
+  founder: [
+    { "@id": `${SITE.url}/#dr-arun-biju-oommen` },
+    { "@id": `${SITE.url}/#varun-jagannathan` },
+  ],
   description: SITE.defaultDescription,
   email: CONTACT.corporate,
   telephone: CONTACT.phone,
@@ -105,6 +116,32 @@ export const softwareAppLd = (opts?: { name?: string; description?: string; path
   publisher: { "@id": ORG_ID },
   // Do NOT add aggregateRating or offers.price until Varun supplies real, current values.
 });
+
+export const webAppLd = (opts?: { name?: string; description?: string; path?: string; url?: string }) => ({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: opts?.name ?? SITE.name,
+  description: opts?.description ?? SITE.defaultDescription,
+  url: opts?.url ?? absoluteUrl(opts?.path ?? "/institutions"),
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web",
+  publisher: { "@id": ORG_ID },
+});
+
+export const teamPeopleLd = (
+  people: { id: string; name: string; jobTitle: string; description: string; image: string; sameAs: string[] }[],
+) =>
+  people.map((p) => ({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE.url}/#${p.id}`,
+    name: p.name,
+    jobTitle: p.jobTitle,
+    description: p.description,
+    image: absoluteUrl(p.image),
+    worksFor: { "@id": ORG_ID },
+    sameAs: p.sameAs,
+  }));
 
 export const faqLd = (faqs: { q: string; a: string }[]) => ({
   "@context": "https://schema.org",
@@ -188,10 +225,11 @@ export const learningResourceLd = (l: {
   keywords?: string[];
 }) => ({
   "@context": "https://schema.org",
-  "@type": ["LearningResource", "Article"],
+  "@type": ["LearningResource", "Article", "MedicalWebPage"],
   mainEntityOfPage: absoluteUrl(l.path),
   isAccessibleForFree: true,
   audience: { "@type": "EducationalAudience", educationalRole: "student", audienceType: "Medical students" },
+  medicalAudience: { "@type": "MedicalAudience", audienceType: "MedicalStudent" },
   ...(l.image ? { image: absoluteUrl(l.image) } : {}),
   ...(l.minutes ? { timeRequired: `PT${l.minutes}M` } : {}),
   ...(l.keywords?.length ? { keywords: l.keywords.join(", ") } : {}),
