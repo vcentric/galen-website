@@ -154,7 +154,11 @@ const textOf = (n: RenderableTreeNode): string =>
   typeof n === "string"
     ? n
     : n && typeof n === "object" && "children" in n
-      ? ((n as { children: RenderableTreeNode[] }).children ?? []).map(textOf).join("")
+      ? ((n as { children: RenderableTreeNode[] }).children ?? [])
+          .map(textOf)
+          .join(" ")
+          .replace(/\s+/g, " ")
+          .trim()
       : "";
 
 const RELATED_ALIASES: Record<string, string> = {
