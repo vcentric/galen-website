@@ -51,11 +51,13 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
     { href: "/blog/high-yield-biochemistry-and-physiology-for-mbbs-and-neet-pg", label: "High-Yield Biochemistry and Physiology for MBBS and NEET PG" },
     { href: "/blog/cardiac-output-and-cardiac-cycle-physiology-notes-for-mbbs", label: "Cardiac Output & Cardiac Cycle Physiology Notes for MBBS" },
+    { href: "/blog/coagulation-cascade-and-bleeding-disorders-notes-for-mbbs", label: "Coagulation Cascade & Bleeding Disorders Notes for MBBS" },
   ],
   microbiology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
     { href: "/blog/who-zoliflodacin-gonorrhoea-guideline-mbbs-exam-notes", label: "WHO's New Gonorrhoea Pill: What Changed, What Didn't, Exam and Viva Notes" },
     { href: "/blog/complement-system-and-pentose-phosphate-pathway-notes-for-mbbs", label: "Complement System & Pentose Phosphate Pathway Notes for MBBS" },
+    { href: "/blog/antigen-antibody-reactions-and-culture-media-microbiology-notes", label: "Antigen-Antibody Reactions & Culture Media Microbiology Notes" },
   ],
 };
 

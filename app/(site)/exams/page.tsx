@@ -22,7 +22,7 @@ const WHAT: Record<string, string> = {
   "/exams/neet-pg-preparation-guide": "Build your preparation plan",
   "/exams/neet-pg-mcq-practice": "Practise questions and learn from the explanations",
   "/exams/neet-pg-test-day-guide": "Know what happens on test day",
-  "/exams/neet-pg-result-and-counselling": "Understand result, percentile and counselling",
+  "/exams/neet-pg-result-and-counselling": "Interactive NEET PG Percentile Calculator, cut-offs and counselling",
 };
 
 /** From the NEET PG 2026 bulletin, as shown on the exam pattern page. */
