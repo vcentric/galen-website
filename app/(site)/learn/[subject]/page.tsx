@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Params) {
     description: `Study ${lessons.length} free ${name.toLowerCase()} lessons for MBBS, mapped to NMC CBME competencies, with ${subjectMcqs.length} practice MCQs, viva questions, diagrams, and flashcards on GalenAI.`,
     path: `/learn/${subject}`,
     noindex: !lessons.some((l) => l.isPublished) || lessons.length < 5,
+    image: "/og/learn.png",
   });
 }
 

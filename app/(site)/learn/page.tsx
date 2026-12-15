@@ -30,6 +30,7 @@ export const metadata = buildMetadata({
     "Free MBBS lessons in anatomy, physiology, biochemistry, pathology, pharmacology and microbiology, with diagrams, MCQs, viva questions and flashcards.",
   path: "/learn",
   noindex: !lessons.some((l) => l.isPublished),
+  image: "/og/learn.png",
 });
 
 /** /learn hub: every subject that has lessons, with its lesson cards. */

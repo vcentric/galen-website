@@ -17,7 +17,7 @@ const EXAM_GUIDES: [string, string, string][] = [
   ["NEET PG exam pattern and syllabus", "/exams/neet-pg-exam-pattern-and-syllabus", "180 MCQs, 3 hours 30 minutes, +4 and -1 marking, five timed sections, and how the syllabus is set."],
   ["NEET PG preparation guide", "/exams/neet-pg-preparation-guide", "A plan by months left, a study loop per topic, a sample week and a mock test routine."],
   ["NEET PG test day guide", "/exams/neet-pg-test-day-guide", "Reporting time, documents, what is not allowed, and how to use each timed section."],
-  ["NEET PG result and counselling", "/exams/neet-pg-result-and-counselling", "Rank, percentile, qualifying cut-offs, tie-breakers and who runs counselling."],
+  ["NEET PG result and counselling", "/exams/neet-pg-result-and-counselling", "Interactive NEET PG Percentile Calculator, rank and percentile conversion, qualifying cut-offs, tie-breakers, and counselling authorities (MCC and state quotas)."],
   ["Free NEET PG MCQ practice", "/exams/neet-pg-mcq-practice", "Free MCQs with explanations, mapped to NMC competencies."],
   ["FMGE syllabus and pattern", "/exams/fmge-syllabus-and-pattern", "300 MCQs in two parts, no negative marking, 150 to pass, and the subject-wise marks."],
 ];
