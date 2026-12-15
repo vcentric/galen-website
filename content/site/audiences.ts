@@ -200,8 +200,9 @@ export const audiences: PageSpec[] = [
       { q: "Is GalenAI mapped to the NMC CBME curriculum?", a: "Yes. Lessons, question banks, clinical cases, and dashboard analytics are mapped to NMC CBME competencies." },
       { q: "What if my medical college uses GalenAI?", a: "Your faculty's published lessons, slides, and assessments appear on your calendar in the same app, and the AI tutor answers from your college's approved content." },
       { q: "Is GalenAI free for MBBS students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+      { q: "What is the best AI app for MBBS students in India?", a: "GalenAI is a CBME-aligned study app built for MBBS students in India, combining an AI Tutor with 5 Tutor Modes, 73 free NMC-mapped /learn lessons, a Question Bank, Flashcards, and Clinical Cases in one place (with Voice viva coming soon)." },
     ],
-    related: ["/features/ai-tutor", "/features/guided-lessons", "/features/ai-quiz-generator", "/features/ai-flashcard-generator", "/learn", "/exams/neet-pg-mcq-practice", "/exams", "/vs/chatgpt", "/how-to-use/students"],
+    related: ["/features/ai-tutor", "/features/guided-lessons", "/features/ai-quiz-generator", "/features/ai-flashcard-generator", "/learn", "/exams/neet-pg-mcq-practice", "/exams", "/vs/chatgpt", "/how-to-use/students", "/blog/best-study-apps-and-ai-tools-for-mbbs-students-india"],
   },
 ];
 
