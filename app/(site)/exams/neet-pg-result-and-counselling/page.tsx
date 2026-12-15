@@ -2,18 +2,20 @@ import Link from "next/link";
 import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
+import PercentileCalculator from "@/app/components/v2/PercentileCalculator";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg-result-and-counselling";
-const TITLE = "NEET PG Result, Percentile Cut-off and Counselling";
+const TITLE = "NEET PG Percentile Calculator, Cut-off & Counselling";
 const DESCRIPTION =
-  "How NEET PG scores become rank and percentile, the qualifying percentile by category, tie-breakers, and who runs counselling, from the official NBEMS bulletin.";
+  "Calculate your NEET PG percentile using the official NBEMS formula, check category qualifying cut-offs (50th, 45th, 40th), tie-breakers and MCC counselling.";
 
 export const metadata = buildMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
+  image: "/og/exams.png",
 });
 
 const FAQS = [
@@ -28,6 +30,10 @@ const FAQS = [
   {
     q: "How is the NEET PG percentile calculated?",
     a: "Percentile equals 100 multiplied by the number of candidates whose total score is less than or equal to yours, divided by the total number of candidates who appeared.",
+  },
+  {
+    q: "How do I calculate my NEET PG percentile from rank and total appeared candidates?",
+    a: "Using the official NBEMS formula, subtract your NEET PG rank from the total number of candidates who appeared, add 1, divide by the total appeared, and multiply by 100. For example, with rank 15,000 out of 220,000 appeared candidates, ((220,000 - 15,000 + 1) / 220,000) x 100 equals the 93.18 percentile.",
   },
   {
     q: "Which medical institutes are outside NEET PG counselling?",
@@ -47,7 +53,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-15" }),
           faqLd(FAQS),
         ]}
       />
@@ -89,6 +95,7 @@ export default function Page() {
           <p>
             Percentile = 100 × (number of candidates whose total score is less than or equal to yours) ÷ (total number of candidates who appeared).
           </p>
+          <PercentileCalculator />
 
           <h2>Qualifying percentile</h2>
           <FactTable

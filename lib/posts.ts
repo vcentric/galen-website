@@ -96,6 +96,52 @@ const markdocConfig: Config = {
 const stripHtml = (html: string): string =>
   html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
+const cleanFaqText = (raw: string): string =>
+  raw
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/**
+ * Extracts visible FAQ pairs from a rendered article's HTML body.
+ * Matches an H2 "Frequently Asked Questions" section through the next H2 (or EOF),
+ * pairing each H3 question with its following answer text for 100% visible-to-schema parity.
+ */
+export function extractFaqsFromHtml(html: string): { q: string; a: string }[] {
+  const faqHeadingMatch = html.match(/<h2[^>]*>[\s\S]*?frequently asked questions[\s\S]*?<\/h2>/i);
+  if (!faqHeadingMatch || faqHeadingMatch.index === undefined) return [];
+
+  const afterFaqHeading = html.slice(faqHeadingMatch.index + faqHeadingMatch[0].length);
+  const nextH2Match = afterFaqHeading.match(/<h2\b[^>]*>/i);
+  const faqSection =
+    nextH2Match && nextH2Match.index !== undefined
+      ? afterFaqHeading.slice(0, nextH2Match.index)
+      : afterFaqHeading;
+
+  const faqs: { q: string; a: string }[] = [];
+  const matches = [...faqSection.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)];
+  for (let i = 0; i < matches.length; i++) {
+    const match = matches[i];
+    const q = cleanFaqText(match[1]);
+    const answerStart = (match.index ?? 0) + match[0].length;
+    const answerEnd =
+      i + 1 < matches.length && matches[i + 1].index !== undefined
+        ? matches[i + 1].index
+        : faqSection.length;
+    const a = cleanFaqText(faqSection.slice(answerStart, answerEnd));
+    if (q && a) {
+      faqs.push({ q, a });
+    }
+  }
+  return faqs;
+}
+
 const computeReadingTime = (html: string): number => {
   const words = stripHtml(html).split(" ").filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
@@ -159,11 +205,12 @@ export async function getAllPostsMeta(): Promise<PostMeta[]> {
 
 export async function getPostBySlug(
   slug: string
-): Promise<{ meta: PostMeta; html: string } | null> {
+): Promise<{ meta: PostMeta; html: string; faqs: { q: string; a: string }[] } | null> {
   const entry = await reader.collections.posts.read(slug);
   if (!entry || !entry.is_published) return null;
   const html = await renderContentHtml(entry.content);
-  return { meta: toMeta(slug, entry, html), html };
+  const faqs = extractFaqsFromHtml(html);
+  return { meta: toMeta(slug, entry, html), html, faqs };
 }
 
 export function getRelatedPosts(

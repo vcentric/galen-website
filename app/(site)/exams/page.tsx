@@ -11,6 +11,7 @@ export const metadata = buildMetadata({
     "Plain guides to NEET PG and FMGE: exam pattern, eligibility, application, preparation, test day and results, with every exam fact taken from the official NBEMS bulletin.",
   path,
   noindex: !EXAM_PAGES_LIVE,
+  image: "/og/exams.png",
 });
 
 /** What each page of the NEET PG guide answers. Same wording as the "Your path, step by step" list on /exams/neet-pg. */

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params) {
     path: m.path,
     type: "article",
     noindex: !m.isPublished,
-    image: firstImage(lesson.html),
+    image: firstImage(lesson.html) ?? "/og/learn.png",
   });
 }
 
