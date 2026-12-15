@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllLessons, subjectName, SUBJECTS } from "@/lib/learn";
-import { buildMetadata, breadcrumbLd, itemListLd } from "@/lib/seo";
+import { getAllLessons, getAllMcqs, subjectName, SUBJECTS } from "@/lib/learn";
+import { buildMetadata, breadcrumbLd, faqLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
-import { Breadcrumbs } from "@/app/components/v2/ui";
+import { Breadcrumbs, FaqBlock } from "@/app/components/v2/ui";
+import CtaLink from "@/app/components/v2/CtaLink";
 import LessonCard from "@/app/components/v2/LessonCard";
 
 export const dynamicParams = false;
@@ -17,35 +18,66 @@ type Params = { params: Promise<{ subject: string }> };
 export async function generateMetadata({ params }: Params) {
   const { subject } = await params;
   const lessons = getAllLessons().filter((l) => l.subject === subject);
+  const subjectMcqs = getAllMcqs(true).filter((q) => q.subject === subject);
+  const name = subjectName(subject);
   return buildMetadata({
-    title: `${subjectName(subject)} for MBBS: Free Lessons, MCQs and Viva`,
-    description: `Free ${subjectName(subject).toLowerCase()} lessons for MBBS students: one topic per page, mapped to NMC competencies, with diagrams, MCQs, viva questions and flashcards.`,
+    title: `${name} for MBBS: ${lessons.length} Lessons, MCQs & Viva`,
+    description: `Study ${lessons.length} free ${name.toLowerCase()} lessons for MBBS, mapped to NMC CBME competencies, with ${subjectMcqs.length} practice MCQs, viva questions, diagrams, and flashcards on GalenAI.`,
     path: `/learn/${subject}`,
     noindex: !lessons.some((l) => l.isPublished) || lessons.length < 5,
   });
+}
+
+function buildSubjectFaqs(subject: string, lessonCount: number, mcqCount: number) {
+  const name = subjectName(subject);
+  const lower = name.toLowerCase();
+  const blurb = (SUBJECTS[subject]?.blurb ?? `${name} topics for MBBS.`).replace(/\.$/, "").toLowerCase();
+  return [
+    {
+      q: `What topics and NMC competencies does the ${name} hub cover?`,
+      a: `The ${name} hub includes ${lessonCount} free MBBS lessons covering ${blurb}. Every lesson maps directly to its NMC CBME competency codes and pairs concise explanations with diagrams where available.`,
+    },
+    {
+      q: `How do the ${mcqCount} free ${name} MCQs and viva questions work?`,
+      a: `Across the ${lessonCount} ${lower} lessons, you get ${mcqCount} practice MCQs with step-by-step explanations, plus viva questions and flashcards inside every lesson. You can also practise mixed sets on our free NEET PG MCQ practice page.`,
+    },
+    {
+      q: `How can I use the AI tutor and flashcards for ${name}?`,
+      a: `Open any ${lower} lesson to review high-yield concepts and viva prompts, or continue in the GalenAI app to ask follow-up doubts with the AI tutor, drill competency-tagged questions in the question bank, and revise with spaced flashcards.`,
+    },
+  ];
 }
 
 export default async function SubjectHub({ params }: Params) {
   const { subject } = await params;
   const lessons = getAllLessons().filter((l) => l.subject === subject);
   if (!lessons.length) notFound();
+  const name = subjectName(subject);
+  const subjectMcqs = getAllMcqs(true).filter((q) => q.subject === subject);
+  const faqs = buildSubjectFaqs(subject, lessons.length, subjectMcqs.length);
   const trail = [
     { name: "Home", path: "/" },
     { name: "Learn", path: "/learn" },
-    { name: subjectName(subject), path: `/learn/${subject}` },
+    { name, path: `/learn/${subject}` },
   ];
   return (
     <div className="v2 lesson">
-      <JsonLd data={[breadcrumbLd(trail), itemListLd(`${subjectName(subject)} lessons for MBBS`, lessons.map((l) => ({ name: l.title, path: l.path })))]} />
+      <JsonLd
+        data={[
+          breadcrumbLd(trail),
+          itemListLd(`${name} lessons for MBBS`, lessons.map((l) => ({ name: l.title, path: l.path }))),
+          faqLd(faqs),
+        ]}
+      />
       <header className="wrap pt-24 pb-10 md:pt-28">
         <Breadcrumbs trail={trail} />
         <p className="kick">Learn</p>
         <h1 className="h1 mt-5">
-          {subjectName(subject)} <span className="acc">lessons.</span>
+          {name} <span className="acc">lessons.</span>
         </h1>
         <p className="lead mt-6">
-          {SUBJECTS[subject]?.blurb} {lessons.length} free lessons for MBBS students, each mapped to its NMC competency, with MCQs, viva
-          questions and flashcards.
+          {SUBJECTS[subject]?.blurb} {lessons.length} free lessons for MBBS students and {subjectMcqs.length} practice MCQs, each mapped to its NMC
+          competency, with viva questions and flashcards.
         </p>
       </header>
       <section className="wrap pb-24">
@@ -54,29 +86,42 @@ export default async function SubjectHub({ params }: Params) {
             <LessonCard key={l.path} lesson={l} />
           ))}
         </div>
-        <p className="mt-10 font-semibold leading-relaxed" style={{ color: "var(--body)" }}>
-          Want more practice? Explore{" "}
-          <Link href="/for/mbbs-students" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
-            GalenAI for MBBS students
-          </Link>
-          , ask doubts with the{" "}
-          <Link href="/features/ai-tutor" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
-            AI tutor
-          </Link>
-          , drill the{" "}
-          <Link href="/features/question-bank" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
-            question bank
-          </Link>
-          , or try{" "}
-          <Link href="/exams/neet-pg-mcq-practice" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
-            free NEET PG MCQs
-          </Link>{" "}
-          and the{" "}
-          <Link href="/exams/neet-pg" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
-            NEET PG guide
-          </Link>
-          .
-        </p>
+
+        <div className="lesson-appcard tone-dark mt-12">
+          <p className="h3">
+            Practise {name} MCQs &amp; viva prep <span className="acc">on GalenAI.</span>
+          </p>
+          <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: "var(--body)" }}>
+            Pair these {lessons.length} {name.toLowerCase()} lessons and {subjectMcqs.length} practice MCQs with{" "}
+            <Link href="/exams/neet-pg-mcq-practice" className="text-white underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              free NEET PG MCQ practice
+            </Link>
+            ,{" "}
+            <Link href="/for/mbbs-students" className="text-white underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              GalenAI for MBBS students
+            </Link>
+            , the{" "}
+            <Link href="/features/question-bank" className="text-white underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              question bank
+            </Link>
+            , and the{" "}
+            <Link href="/features/ai-tutor" className="text-white underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              AI tutor
+            </Link>
+            .
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <CtaLink intent="download" source={`learn_${subject}`} />
+            <CtaLink intent="try-web" source={`learn_${subject}`} variant="ghost" label="Try it on web" />
+          </div>
+        </div>
+
+        <section className="mt-14" aria-labelledby="subject-faqs">
+          <h2 id="subject-faqs" className="h2 !text-[clamp(1.5rem,3vw,2.1rem)] mb-4">
+            Common <span className="acc">questions.</span>
+          </h2>
+          <FaqBlock faqs={faqs} />
+        </section>
       </section>
     </div>
   );

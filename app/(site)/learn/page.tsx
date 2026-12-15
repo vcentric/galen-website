@@ -1,10 +1,28 @@
 import Link from "next/link";
-import { getAllLessons, subjectName, SUBJECTS } from "@/lib/learn";
-import { buildMetadata, breadcrumbLd, itemListLd } from "@/lib/seo";
+import { getAllLessons, getAllMcqs, subjectName, SUBJECTS } from "@/lib/learn";
+import { buildMetadata, breadcrumbLd, faqLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
+import { FaqBlock } from "@/app/components/v2/ui";
 import LessonIndex from "@/app/components/v2/LessonIndex";
 
 const lessons = getAllLessons();
+const publishedLessons = lessons.filter((l) => l.isPublished);
+const totalMcqs = getAllMcqs(true).length;
+
+const FAQS = [
+  {
+    q: "What subjects and how many lessons are included on GalenAI Learn?",
+    a: `GalenAI Learn currently includes ${publishedLessons.length} published MBBS lessons across 6 core subjects: Anatomy, Physiology, Biochemistry, Pathology, Microbiology, and Pharmacology. Each lesson focuses on one syllabus topic with diagrams where available, viva questions, and flashcards.`,
+  },
+  {
+    q: "Are the lessons mapped to NMC CBME competencies and do they include MCQs?",
+    a: `Yes. Every lesson maps directly to its NMC CBME competency codes and includes ${totalMcqs} total practice MCQs across the ${publishedLessons.length} published lessons, each with an explanation. Lessons are reviewed by medical faculty before publishing.`,
+  },
+  {
+    q: "Is GalenAI free to use for MBBS and NEET PG preparation?",
+    a: `All ${publishedLessons.length} lessons, viva questions, and ${totalMcqs} practice MCQs on the website are free to read and practise. Full access to the GalenAI mobile and web app, including the AI tutor, question bank, and flashcards, is currently free for a limited time.`,
+  },
+];
 
 export const metadata = buildMetadata({
   title: "Learn: Free MBBS Lessons Mapped to NMC Competencies",
@@ -23,6 +41,7 @@ export default function LearnHub() {
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Learn", path: "/learn" }]),
           itemListLd("Free MBBS lessons", lessons.map((l) => ({ name: l.title, path: l.path }))),
+          faqLd(FAQS),
         ]}
       />
       <header className="wrap pt-28 pb-10 md:pt-36">
@@ -68,6 +87,12 @@ export default function LearnHub() {
             .map((l) => ({ path: l.path, title: l.title, subtitle: l.subtitle, code: l.cbmeCodes[0], draft: !l.isPublished })),
         }))}
       />
+      <section className="wrap pb-24" aria-labelledby="learn-faqs">
+        <h2 id="learn-faqs" className="h2 !text-[clamp(1.5rem,3vw,2.1rem)] mb-4">
+          Common <span className="acc">questions.</span>
+        </h2>
+        <FaqBlock faqs={FAQS} />
+      </section>
     </div>
   );
 }
