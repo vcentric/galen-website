@@ -29,12 +29,16 @@ const STEPS: [string, string, string][] = [
 
 const FAQS = [
   {
-    q: "Has NBEMS published NEET PG 2027 exam dates?",
-    a: `No. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not published an information bulletin or exam date for NEET PG 2027. Check natboard.edu.in for official announcements.`,
+    q: "When is NEET PG 2027 exam date announced?",
+    a: `NBEMS publishes official exam dates and information bulletins on natboard.edu.in. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not released an official exam date or bulletin for NEET PG 2027.`,
   },
   {
     q: "What courses does NEET PG cover?",
     a: "According to the 2026 NBEMS bulletin, NEET PG is the single eligibility-cum-ranking exam for MD, MS and PG Diploma seats, Post MBBS DNB, direct 6-year DrNB and NBEMS Post MBBS Diploma courses.",
+  },
+  {
+    q: "Is the NEET PG syllabus the same as MBBS?",
+    a: "Yes. Per the 2026 NBEMS bulletin, the NEET PG syllabus comprises the subjects and knowledge areas in the MBBS curriculum issued by the National Medical Commission (NMC), and the Medical Council of India before it, with no separate topic list.",
   },
   {
     q: "Who conducts the NEET PG exam and counselling?",
@@ -57,7 +61,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-15" }),
           faqLd(FAQS),
         ]}
       />
@@ -83,7 +87,16 @@ export default function Page() {
           />
         }
       >
-          <h2>What NEET PG is</h2>
+          <nav aria-label="On this page" className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--hair)] pb-4 text-sm font-semibold">
+            <span className="text-[var(--muted)]">On this page:</span>
+            <a href="#what-is-neet-pg">What NEET PG is</a>
+            <a href="#cycle-dates">Cycle dates</a>
+            <a href="#step-by-step">Step-by-step path</a>
+            <a href="#how-galenai-helps">How GalenAI helps</a>
+            <a href="#exam-faqs">FAQs</a>
+          </nav>
+
+          <h2 id="what-is-neet-pg">What NEET PG is</h2>
           <p>
             NEET PG is the National Eligibility cum Entrance Test for postgraduate medical courses. According to the 2026 bulletin it is a single
             eligibility-cum-ranking exam for MD, MS and PG Diploma seats, Post MBBS DNB, direct 6-year DrNB and NBEMS Post MBBS Diploma courses.
@@ -91,10 +104,12 @@ export default function Page() {
           </p>
           <p>
             NBEMS only conducts the exam and declares the result. It has no role in counselling or seat allotment, which are run by the Medical
-            Counselling Committee (MCC) and by state authorities.
+            Counselling Committee (MCC) and by state authorities. See our{" "}
+            <Link href="/exams/neet-pg-result-and-counselling">result, percentile calculator and counselling guide</Link> for how scores and
+            allotment work.
           </p>
 
-          <h2>A cycle at a glance (2026 dates as the example)</h2>
+          <h2 id="cycle-dates">A cycle at a glance (2026 dates as the example)</h2>
           <FactTable
             rows={[
               ["Application window", "1 July 2026 (5:00 PM) to 21 July 2026 (11:55 PM)"],
@@ -112,7 +127,7 @@ export default function Page() {
             until NBEMS publishes it.
           </p>
 
-          <h2>Your path, step by step</h2>
+          <h2 id="step-by-step">Your path, step by step</h2>
           <ol>
             {STEPS.map(([, label, href]) => (
               <li key={href}>
@@ -121,7 +136,7 @@ export default function Page() {
             ))}
           </ol>
 
-          <h2>Where GalenAI helps</h2>
+          <h2 id="how-galenai-helps">Where GalenAI helps</h2>
           <ul>
             <li><Link href="/for/neet-pg">GalenAI for NEET PG</Link>: how the app organises your preparation around NMC competencies.</li>
             <li><Link href="/learn">Lessons</Link> mapped to NMC competencies, each with MCQs, viva questions and flashcards.</li>

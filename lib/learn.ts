@@ -28,6 +28,34 @@ export const SUBJECTS: Record<string, { name: string; blurb: string }> = {
   pharmacology: { name: "Pharmacology", blurb: "How drugs act, and how they are used safely." },
 };
 
+export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> = {
+  anatomy: [
+    { href: "/blog/anatomy-viva-questions-and-table-viva-guide-for-first-year-mbbs", label: "Anatomy Viva Questions and Table Viva Guide for 1st Year MBBS" },
+    { href: "/blog/anatomy-paper-cbme-style-seven-university-study", label: "Is Your Anatomy Paper Really CBME-Style? A Seven-University Study" },
+  ],
+  biochemistry: [
+    { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
+    { href: "/blog/gluconeogenesis-and-urea-cycle-high-yield-notes-for-mbbs", label: "Gluconeogenesis and Urea Cycle High-Yield Notes for MBBS" },
+    { href: "/blog/ketone-bodies-and-oxidative-phosphorylation-biochemistry-notes", label: "Ketone Bodies, Thiophorase & Electron Transport Chain Notes for MBBS" },
+  ],
+  pathology: [
+    { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
+    { href: "/blog/cell-injury-adaptation-and-granuloma-pathology-notes", label: "Cell Injury, Adaptation & Granuloma Pathology Notes for MBBS" },
+  ],
+  pharmacology: [
+    { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
+    { href: "/blog/antibiotics-classification-and-mechanism-notes-for-mbbs", label: "Classification of Antibiotics & Mechanism of Action Notes for MBBS" },
+  ],
+  physiology: [
+    { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
+    { href: "/blog/high-yield-biochemistry-and-physiology-for-mbbs-and-neet-pg", label: "High-Yield Biochemistry and Physiology for MBBS and NEET PG" },
+  ],
+  microbiology: [
+    { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
+    { href: "/blog/who-zoliflodacin-gonorrhoea-guideline-mbbs-exam-notes", label: "WHO's New Gonorrhoea Pill: What Changed, What Didn't, Exam and Viva Notes" },
+  ],
+};
+
 export type LessonMeta = {
   subject: string;
   topic: string;

@@ -44,6 +44,7 @@ const examModulesSoon = (exam: string): SectionSpec => ({
     paragraphs: [
       `We are building AI modules made specifically for ${exam}. Until they launch, you can already prepare with everything in GalenAI today: the AI tutor for any doubt, the question bank with reasoning, flashcards and clinical cases.`,
     ],
+    items: [{ t: "Browse free MBBS lessons", href: "/learn" }],
   },
 });
 
@@ -78,7 +79,7 @@ export const audiences: PageSpec[] = [
       { q: "Are dedicated NEET PG modules available yet?", a: "Dedicated NEET PG modules are coming soon. Until they launch, you can prepare with the AI tutor, clinical question bank, flashcards, and free NBEMS-sourced NEET PG guides." },
       { q: "Is GalenAI free?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
     ],
-    related: [...(EXAM_PAGES_LIVE ? ["/exams/neet-pg", "/exams/neet-pg-mcq-practice"] : []), "/features/question-bank", "/features/ai-tutor", "/features/ai-quiz-generator", "/for/inicet", "/for/fmge"],
+    related: [...(EXAM_PAGES_LIVE ? ["/exams/neet-pg", "/exams/neet-pg-mcq-practice"] : []), "/features/question-bank", "/features/ai-tutor", "/features/ai-quiz-generator", "/learn", "/for/inicet", "/for/fmge"],
   },
   {
     slug: "inicet",
@@ -107,7 +108,7 @@ export const audiences: PageSpec[] = [
       { q: "Are dedicated INI-CET modules live?", a: "Dedicated INI-CET modules are coming soon. Today you can prepare with the AI tutor, tutor modes, clinical question bank, and flashcards." },
       { q: "Is GalenAI free for INI-CET aspirants?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
     ],
-    related: ["/for/neet-pg", "/features/tutor-modes", "/features/clinical-cases", "/exams/neet-pg-mcq-practice", "/vs/chatgpt"],
+    related: ["/for/neet-pg", "/features/tutor-modes", "/features/clinical-cases", "/exams/neet-pg-mcq-practice", "/learn", "/vs/chatgpt"],
   },
   {
     slug: "fmge",
@@ -200,7 +201,7 @@ export const audiences: PageSpec[] = [
       { q: "What if my medical college uses GalenAI?", a: "Your faculty's published lessons, slides, and assessments appear on your calendar in the same app, and the AI tutor answers from your college's approved content." },
       { q: "Is GalenAI free for MBBS students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
     ],
-    related: ["/features/ai-tutor", "/features/guided-lessons", "/features/ai-quiz-generator", "/features/ai-flashcard-generator", "/learn", "/vs/chatgpt", "/how-to-use/students"],
+    related: ["/features/ai-tutor", "/features/guided-lessons", "/features/ai-quiz-generator", "/features/ai-flashcard-generator", "/learn", "/exams/neet-pg-mcq-practice", "/exams", "/vs/chatgpt", "/how-to-use/students"],
   },
 ];
 
@@ -251,7 +252,7 @@ export const comparisons: PageSpec[] = [
       { q: "Can I attach my own notes or PDFs like in general AI chat?", a: "Yes. Tap the paperclip to attach a PDF or an image of a diagram or your notes, and ask the tutor to explain it, quiz you, or make flashcards." },
       { q: "Is GalenAI free to try?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
     ],
-    related: ["/features/ai-tutor", "/features/tutor-modes", "/for/mbbs-students", "/vs/lms", "/learn"],
+    related: ["/features/ai-tutor", "/features/tutor-modes", "/for/mbbs-students", "/vs/lms", "/learn", "/exams/neet-pg-mcq-practice", "/exams"],
   },
   {
     slug: "lms",
