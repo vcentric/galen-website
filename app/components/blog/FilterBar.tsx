@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { BLOG_CATEGORIES } from "@/content/categories";
 import { getCategorySlug } from "@/lib/blogFilters";
+import { trackEvent } from "@/lib/analytics";
 
 interface FilterBarProps {
   categories?: readonly string[];
@@ -22,6 +23,7 @@ export default function FilterBar({ categories = BLOG_CATEGORIES, selectedCatego
             key={c}
             href={c === "All" ? "/blog" : `/blog/category/${getCategorySlug(c)}`}
             aria-current={selectedCategory === c ? "page" : undefined}
+            onClick={() => trackEvent("content_filter", { where: "articles", choice: c })}
           >
             {c}
           </Link>
