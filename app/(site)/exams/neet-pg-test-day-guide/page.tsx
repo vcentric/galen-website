@@ -14,6 +14,7 @@ export const metadata = buildMetadata({
   description: DESCRIPTION,
   path,
   noindex: !EXAM_PAGES_LIVE,
+  image: "/og/exams.png",
 });
 
 const FAQS = [

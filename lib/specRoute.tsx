@@ -17,7 +17,7 @@ import { buildMetadata } from "./seo";
  * Skeleton pages are noindex. Flipping `status` to "live" in the registry makes the
  * page indexable and adds it to the sitemap in one move.
  */
-export function makeSpecRoute(list: PageSpec[], trail: { name: string; path: string }[]) {
+export function makeSpecRoute(list: PageSpec[], trail: { name: string; path: string }[], image?: string) {
   type Props = { params: Promise<{ slug: string }> };
   const get = async (params: Props["params"]) => {
     const { slug } = await params;
@@ -33,6 +33,7 @@ export function makeSpecRoute(list: PageSpec[], trail: { name: string; path: str
         description: spec.description,
         path: spec.path,
         noindex: spec.status !== "live",
+        image,
       });
     },
     Page: async ({ params }: Props) => {

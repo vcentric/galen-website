@@ -19,6 +19,7 @@ export const metadata = buildMetadata({
     "Free MCQ practice for NEET PG, INI-CET and FMGE, built from GalenAI lessons and mapped to NMC competencies, with an explanation for every answer.",
   path,
   noindex: !indexable, // stays hidden until faculty have reviewed the lesson MCQs
+  image: "/og/exams.png",
 });
 
 const FAQS = [

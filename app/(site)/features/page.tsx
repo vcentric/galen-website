@@ -18,6 +18,7 @@ export const metadata = buildMetadata({
   description:
     "Everything in GalenAI: an AI tutor with five teaching modes, question bank, flashcards, clinical cases, guided lessons and a dashboard for your weak topics.",
   path: "/features",
+  image: "/og/features.png",
 });
 
 const SPACE = "font-[family-name:var(--font-space-var)]";
