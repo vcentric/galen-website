@@ -8,6 +8,7 @@ const EXTRA_LABELS: Record<string, string> = {
   "/exams": "Exam guides",
   "/exams/neet-pg-mcq-practice": "Free NEET PG MCQ practice",
   "/blog/best-study-apps-and-ai-tools-for-mbbs-students-india": "Best Study Apps & AI Tools for MBBS",
+  "/blog/best-ai-tools-for-mbbs-and-neet-pg-students-2026-guide": "AI Tutor Workflows for NEET PG & Cases",
 };
 
 const relatedLabel = (path: string) => {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buildMetadata, breadcrumbLd, articleLd, faqLd } from "@/lib/seo";
+import { buildMetadata, breadcrumbLd, articleLd, faqLd, webAppLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/app/components/v2/ExamFacts";
 import PercentileCalculator from "@/app/components/v2/PercentileCalculator";
@@ -54,6 +54,12 @@ export default function Page() {
         data={[
           breadcrumbLd(trail),
           articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-15" }),
+          webAppLd({
+            name: "NEET PG Percentile Calculator",
+            description: DESCRIPTION,
+            url: "https://www.galenai.io/exams/neet-pg-result-and-counselling",
+            offers: { price: "0", priceCurrency: "INR" },
+          }),
           faqLd(FAQS),
         ]}
       />

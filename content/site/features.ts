@@ -466,15 +466,22 @@ export const features: PageSpec[] = [
     path: "/features/ai-quiz-generator",
     status: "live",
     audience: "all",
-    title: "AI Quiz Generator for Medical Topics and PDFs",
+    title: "AI Quiz Generator for Medical Students & PDF to MCQ",
     description:
-      "Turn any MBBS topic, note, or PDF into medical MCQs with answers and reasoning. Students quiz in chat; faculty draft CBME assessments from references.",
-    keywords: ["ai quiz generator 9,900", "ai mcq generator 390", "mcq generator from pdf 140", "ai assessment generator 110"],
+      "AI quiz generator for medical students: turn any MBBS topic, note, or PDF to MCQ practice with answers and reasoning. Faculty draft CBME assessments.",
+    keywords: [
+      "ai quiz generator for medical students",
+      "pdf to mcq",
+      "ai quiz generator 9,900",
+      "ai mcq generator 390",
+      "mcq generator from pdf 140",
+      "ai assessment generator 110",
+    ],
     kicker: "AI quiz generator",
     h1: "Any topic. Quizzed in",
     h1Accent: "seconds.",
     answer:
-      "GalenAI's AI quiz generator makes multiple-choice questions on a medical topic, with the correct answer and reasoning. Students ask the AI tutor to quiz them on any topic, their own notes or an attached PDF; faculty use the AI Workspace to draft competency-based assessments from their own references.",
+      "GalenAI is an AI quiz generator for medical students that turns any topic, note, or PDF to MCQ practice with the correct answer and reasoning. Students ask the AI tutor to quiz them on any topic or attached PDF; faculty use the AI Workspace to draft competency-based assessments from their own references.",
     primaryCta: "download",
     secondaryCta: "faculty-live",
     sections: [
@@ -504,9 +511,9 @@ export const features: PageSpec[] = [
       { id: "cta", kind: "cta", heading: "Make your first quiz", notes: "" },
     ],
     faqs: [
-      { q: "Can students generate quizzes from a PDF or notes?", a: "Yes. Attach a PDF or an image of your notes in the AI tutor chat and ask for practice questions, or tap Quiz me on this after any explanation." },
+      { q: "Can students use this AI quiz generator for PDF to MCQ practice?", a: "Yes. Attach a PDF or an image of your notes in the AI tutor chat and ask for practice questions, or tap Quiz me on this after any explanation to turn notes into MCQs with reasoning." },
       { q: "How do medical faculty use the AI quiz generator?", a: "In the AI Workspace Studio, faculty upload their own references and generate competency-based assessments with answers and rationales, then review and edit before scheduling." },
-      { q: "Is the AI quiz generator free for students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
+      { q: "Is the AI quiz generator for medical students free?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
     ],
     related: ["/features/question-bank", "/features/ai-flashcard-generator", "/exams/neet-pg-mcq-practice", "/institutions/faculty", "/learn"],
   },

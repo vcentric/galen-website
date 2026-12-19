@@ -32,6 +32,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
   anatomy: [
     { href: "/blog/anatomy-viva-questions-and-table-viva-guide-for-first-year-mbbs", label: "Anatomy Viva Questions and Table Viva Guide for 1st Year MBBS" },
     { href: "/blog/anatomy-paper-cbme-style-seven-university-study", label: "Is Your Anatomy Paper Really CBME-Style? A Seven-University Study" },
+    { href: "/blog/brachial-plexus-and-ankle-joint-anatomy-notes-for-mbbs", label: "Brachial Plexus & Ankle Joint Anatomy Notes for MBBS" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
@@ -42,6 +43,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
   pathology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
     { href: "/blog/cell-injury-adaptation-and-granuloma-pathology-notes", label: "Cell Injury, Adaptation & Granuloma Pathology Notes for MBBS" },
+    { href: "/blog/hemodynamics-thrombosis-and-embolism-pathology-notes", label: "Hemodynamics, Thrombosis & Embolism Pathology Notes for MBBS" },
   ],
   pharmacology: [
     { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
