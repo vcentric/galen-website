@@ -47,6 +47,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
     { href: "/blog/cell-injury-adaptation-and-granuloma-pathology-notes", label: "Cell Injury, Adaptation & Granuloma Pathology Notes for MBBS" },
     { href: "/blog/hemodynamics-thrombosis-and-embolism-pathology-notes", label: "Hemodynamics, Thrombosis & Embolism Pathology Notes for MBBS" },
+    { href: "/blog/amyloidosis-apoptosis-and-wound-healing-pathology-notes", label: "Amyloidosis, Apoptosis & Wound Healing Pathology Notes for MBBS" },
   ],
   pharmacology: [
     { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
@@ -59,6 +60,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/cardiac-output-and-cardiac-cycle-physiology-notes-for-mbbs", label: "Cardiac Output & Cardiac Cycle Physiology Notes for MBBS" },
     { href: "/blog/coagulation-cascade-and-bleeding-disorders-notes-for-mbbs", label: "Coagulation Cascade & Bleeding Disorders Notes for MBBS" },
     { href: "/blog/nephron-and-gfr-physiology-notes-for-mbbs", label: "Nephron & GFR Physiology Notes for MBBS" },
+    { href: "/blog/action-potential-and-neuromuscular-junction-physiology-notes", label: "Action Potential & Neuromuscular Junction Physiology Notes for MBBS" },
   ],
   microbiology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
