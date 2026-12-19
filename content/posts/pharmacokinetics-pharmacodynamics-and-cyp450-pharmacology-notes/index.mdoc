@@ -1,0 +1,115 @@
+---
+title: >-
+  Pharmacokinetics, Pharmacodynamics and CYP450 Notes for MBBS
+subtitle: "High-yield ADME parameters, potency vs efficacy, antagonism types, CYP450 enzyme location, and clinical inducers vs inhibitors for Phase 2 MBBS and NEET PG."
+excerpt: "Revise ADME pharmacokinetics, pharmacodynamics, CYP450 enzyme location, and clinical inducers vs inhibitors with structured MBBS exam tables and FAQs."
+category: Medicine × AI
+tags:
+  - Pharmacokinetics
+  - Pharmacodynamics
+  - Cytochrome P450
+  - Pharmacology notes
+  - NEET PG
+author_name: Team GalenAI
+author_type: galenai_team
+publish_date: 2026-12-20
+hero_image: /blog-images/pharmacokinetics-pharmacodynamics-and-cyp450-pharmacology-notes/hero_image.webp
+hero_image_caption: "Structured comparison of ADME pharmacokinetics, pharmacodynamics, and CYP450 drug interactions."
+hero_image_source: "Image: GalenAI"
+is_editors_choice: false
+is_press_release: false
+is_b2b: false
+is_published: true
+sources:
+  - "GalenAI Learn, Pharmacokinetics (ADME) Principles, https://www.galenai.io/learn/pharmacology/pharmacokinetics"
+  - "GalenAI Learn, Pharmacodynamics and Receptor Theory, https://www.galenai.io/learn/pharmacology/pharmacodynamics"
+  - "GalenAI Learn, Cytochrome P450 Enzymes and Drug Interactions, https://www.galenai.io/learn/pharmacology/cytochrome-p450"
+  - "National Medical Commission (NMC), Competency Based Medical Education (CBME) Curriculum, https://www.nmc.org.in"
+meta_title: "PK, PD & CYP450 Pharmacology Notes | GalenAI"
+meta_description: "High-yield MBBS pharmacology notes covering ADME pharmacokinetics, pharmacodynamics, CYP450 location, and clinical inducers vs inhibitors for NEET PG."
+---
+
+General pharmacology is the foundation under every drug chapter in Phase 2 MBBS. Once you truly understand **pharmacokinetics (what the body does to the drug)**, **pharmacodynamics (what the drug does to the body)**, and **cytochrome P450 (CYP450) interactions**, antibiotic dosing, warfarin toxicity, and dose-response curves stop feeling like random memorization.
+
+These topics also produce some of the highest-yield, fastest-scoring MCQs in university internals and NEET PG. Instead of re-reading scattered verified sources before an exam, use the three structured tables below to tie ADME parameters, receptor dynamics, and CYP450 inducers/inhibitors together in one sitting.
+
+For full mechanistic walkthroughs, pair this summary with our lessons on [pharmacokinetics](/learn/pharmacology/pharmacokinetics), [pharmacodynamics](/learn/pharmacology/pharmacodynamics), and [cytochrome P450](/learn/pharmacology/cytochrome-p450).
+
+## ADME pharmacokinetics parameters table
+
+Pharmacokinetics tracks a drug across four stages: **Absorption, Distribution, Metabolism, and Excretion (ADME)**. Exam questions almost always ask you to predict how a clinical change (such as renal failure, liver cirrhosis, or a missed dose) alters one of the core kinetic parameters below.
+
+| Parameter | Core Concept | Key Formula / Relationship | High-Yield Clinical Interpretation |
+| :--- | :--- | :--- | :--- |
+| **Bioavailability (F)** | Fraction of administered dose reaching systemic circulation unchanged | IV route has **F = 1 (100%)**; oral F is reduced by incomplete gut absorption and first-pass hepatic metabolism | Ratio of AUC (oral) to AUC (IV); nitroglycerin and propranolol have high first-pass extraction |
+| **Volume of Distribution (Vd)** | Theoretical fluid volume needed to contain the total drug amount at plasma concentration | **Vd = Amount of drug in body / Plasma concentration** | High Vd (>40 L): drug distributes widely into tissues (not easily dialyzed). Low Vd (~3 to 5 L): stays trapped in plasma (e.g., warfarin, heparin) |
+| **Half-life (t1/2)** | Time required for plasma drug concentration to decrease by 50% | **t1/2 = (0.693 × Vd) / CL** | Steady state is reached after roughly **4 to 5 half-lives** during constant infusion or repeated dosing |
+| **Clearance (CL)** | Volume of plasma completely cleared of drug per unit time | **CL = Rate of elimination / Plasma concentration** | Impaired renal or hepatic function lowers CL, prolongs t1/2, and requires a **lower maintenance dose** |
+| **Loading Dose vs Maintenance Dose** | Rapidly achieving vs sustaining target steady-state concentration (Css) | Loading dose depends mainly on **Vd**; Maintenance dose depends mainly on **CL** | In renal failure, give a normal loading dose but reduce the maintenance dose |
+| **Zero-Order Kinetics** | Constant **amount** of drug eliminated per unit time (capacity-limited, enzymes saturated) | Linear decline on a regular concentration-vs-time graph | Classic examples: **Phenytoin**, **Ethanol**, and high-dose **Aspirin** (PEA) |
+| **First-Order Kinetics** | Constant **fraction (%)** of drug eliminated per unit time | Exponential decay; half-life remains independent of dose | Applies to most therapeutic drugs at standard doses |
+
+{% callout type="tip" %}
+**Fastest way to spot zero-order vs first-order kinetics in an MCQ:** Ask whether doubling the dose doubles the elimination rate. If the rate stays flat because hepatic enzymes are saturated (as with phenytoin, ethanol, or toxic aspirin), it is **zero-order kinetics**.
+{% /callout %}
+
+To explore absorption barriers, plasma protein binding, and phase I vs phase II biotransformation in full detail, visit the complete [pharmacokinetics study guide](/learn/pharmacology/pharmacokinetics).
+
+## Pharmacodynamics comparison table
+
+Where pharmacokinetics explains *how much drug reaches the site*, pharmacodynamics explains *what happens once it binds*. Most viva and NEET PG traps come from confusing **potency** with **efficacy**, or mixing up how competitive and non-competitive antagonists shift the log dose-response curve (DRC).
+
+| Concept / Pair | Definition | Effect on Log Dose-Response Curve (DRC) | High-Yield Clinical Example |
+| :--- | :--- | :--- | :--- |
+| **Potency (EC50)** | Dose or concentration required to produce **50% of maximal effect** | Lower EC50 shifts the curve to the **left** (more potent) | Morphine is more potent than pethidine; both can achieve full analgesia |
+| **Efficacy (Emax)** | **Maximal effect** a drug can produce regardless of dose | Higher Emax means a **taller** curve peak | Loop diuretics (furosemide) have higher ceiling efficacy than thiazides |
+| **Competitive Antagonist (Reversible)** | Competes directly with the agonist for the **same orthosteric binding site** | Shifts curve to the **right**; increases EC50 (apparent potency drops); **Emax unchanged** (surmountable by high agonist dose) | Naloxone reversing morphine; atropine reversing acetylcholine |
+| **Non-Competitive Antagonist (Irreversible)** | Binds covalently or to an **allosteric site** so excess agonist cannot displace it | **Lowers Emax** (flattens peak); EC50 stays unchanged (insurmountable) | Phenoxybenzamine at alpha-receptors; aspirin irreversibly blocking COX |
+| **Partial Agonist** | Binds the receptor but produces a **submaximal response** even at 100% occupancy | Lower Emax than a full agonist; acts as an **antagonist** when given alongside a full agonist | Buprenorphine at mu-opioid receptors; pindolol at beta-receptors |
+| **Therapeutic Index (TI)** | Ratio of median toxic dose to median effective dose (**TD50 / ED50**) | Measures **margin of safety** (larger TI = safer drug) | Low TI (narrow safety window, needs monitoring): **Lithium, Digoxin, Warfarin, Theophylline, Phenytoin** |
+
+For graded vs quantal curves, spare receptors, and G-protein second-messenger pathways, read the full [pharmacodynamics lesson](/learn/pharmacology/pharmacodynamics).
+
+## Cytochrome P450 (CYP450): location, mechanism, and drug interactions
+
+One of the most common one-liner exam questions in both biochemistry and pharmacology is **cytochrome P450 location**.
+
+### Where is cytochrome P450 located?
+Cytochrome P450 enzymes are a superfamily of **heme-containing monooxygenases** located primarily in the **smooth endoplasmic reticulum (microsomal fraction) of hepatocytes (liver cells)**. Smaller amounts are also found in the intestinal mucosa, lungs, kidneys, and adrenal cortex (where mitochondrial CYP enzymes participate in steroid hormone synthesis).
+
+In hepatic drug metabolism (Phase I reactions), CYP450 catalyzes oxidation, reduction, and hydrolysis reactions to make lipophilic drugs more polar and easier to excrete. The **CYP3A4** isoform metabolizes the largest share of clinically used drugs, followed by **CYP2D6**, **CYP2C9**, and **CYP2C19**.
+
+### CYP450 inducers vs inhibitors: clinical comparison
+
+Induction is a *slow* process (days to weeks) because it requires new protein synthesis, whereas inhibition is usually *rapid* (minutes to hours) because the inhibitor directly blocks existing enzyme activity.
+
+| Feature | CYP450 Inducers | CYP450 Inhibitors |
+| :--- | :--- | :--- |
+| **Mechanism** | Increase transcription and synthesis of CYP450 enzymes | Directly bind and block existing CYP450 active sites |
+| **Onset of Action** | **Slow** (days to weeks) | **Fast** (immediate to hours) |
+| **Effect on Co-administered Drug Level** | **Decreases** plasma concentration (risk of treatment failure) | **Increases** plasma concentration (risk of toxicity) |
+| **Classic High-Yield Examples** | **Rifampicin**, **Phenytoin**, **Carbamazepine**, **Phenobarbital**, **Griseofulvin**, **St. John's wort**, chronic **ethanol** use | **Ketoconazole** / itraconazole, **Ritonavir**, **Clarithromycin** / erythromycin, **Ciprofloxacin**, **Amiodarone**, **Valproate**, **Grapefruit juice**, acute **ethanol** |
+| **Classic Exam Interaction** | Rifampicin decreases oral contraceptive pill (OCP) efficacy and reduces warfarin INR | Clarithromycin or ketoconazole raises statin levels (rhabdomyolysis risk) and warfarin INR (bleeding risk) |
+| **Clinical Mnemonic** | **CRAP GPS** induces me to rage (Carbamazepine, Rifampicin, Alcohol chronic, Phenytoin, Griseofulvin, Phenobarbital, St. John's wort / Smoking) | **SICKFACES.COM** (Sodium valproate, Isoniazid, Cimetidine, Ketoconazole, Fluconazole, Alcohol acute, Ciprofloxacin, Erythromycin, Sulfonamides, C-O-M including Omeprazole / Metronidazole) |
+
+Review full isoform specificities and prodrug activation pathways (such as clopidogrel requiring CYP2C19 and codeine requiring CYP2D6) inside our [cytochrome P450 lesson](/learn/pharmacology/cytochrome-p450) and the broader [Pharmacology hub](/learn/pharmacology).
+
+## How to revise general pharmacology before internals and NEET PG
+
+1. **Draw the curves from memory:** Sketch a competitive vs non-competitive antagonism DRC side by side, labeling EC50 and Emax on the axes. If you can draw it in 30 seconds, you will not miss graph-based MCQs.
+2. **Pair every narrow-TI drug with one CYP450 interaction:** Link *warfarin + rifampicin* (clotting risk) and *warfarin + ketoconazole* (bleeding risk) so you learn clinical consequences instead of bare drug lists.
+3. **Drill timed vignettes immediately after reading:** Test your speed with calculation stems (t1/2, Vd, loading dose) and interaction cases in our [NEET PG MCQ practice hub](/exams/neet-pg-mcq-practice).
+
+## Frequently asked questions
+
+### Where are cytochrome P450 enzymes located in the body?
+Hepatic cytochrome P450 enzymes are located primarily in the **smooth endoplasmic reticulum (microsomal fraction) of hepatocytes**. Smaller quantities exist in the intestinal epithelium, kidneys, and lungs. In steroidogenic tissues such as the adrenal cortex, specialized CYP enzymes are also found in mitochondria.
+
+### What is the key difference between potency and efficacy in pharmacology?
+**Potency** (measured by EC50) describes *how much* drug is needed to produce half of the maximal effect; a drug with a lower EC50 is more potent. **Efficacy** (measured by Emax) describes the *maximum possible* clinical effect a drug can achieve regardless of dose. In clinical prescribing, efficacy is usually more important than potency.
+
+### Why is the loading dose unaffected by renal failure while the maintenance dose drops?
+A **loading dose** is calculated to fill the drug's Volume of Distribution (Vd) rapidly to reach the target plasma concentration, and Vd rarely changes dramatically in acute renal failure. A **maintenance dose**, however, replaces the drug eliminated each dosing interval and depends directly on Clearance (CL). When kidney clearance falls, the maintenance dose must be reduced or the interval extended to avoid toxicity.
+
+### Why do CYP450 inhibitors cause drug interactions faster than inducers?
+CYP450 **inhibitors** directly bind to and block enzyme molecules that are already present in hepatocytes, so drug levels can spike within hours. CYP450 **inducers** work by upregulating gene transcription and increasing new enzyme protein synthesis, which takes several days to weeks to reach full effect.

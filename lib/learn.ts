@@ -33,6 +33,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/anatomy-viva-questions-and-table-viva-guide-for-first-year-mbbs", label: "Anatomy Viva Questions and Table Viva Guide for 1st Year MBBS" },
     { href: "/blog/anatomy-paper-cbme-style-seven-university-study", label: "Is Your Anatomy Paper Really CBME-Style? A Seven-University Study" },
     { href: "/blog/brachial-plexus-and-ankle-joint-anatomy-notes-for-mbbs", label: "Brachial Plexus & Ankle Joint Anatomy Notes for MBBS" },
+    { href: "/blog/cranial-nerves-and-facial-nerve-anatomy-notes-for-mbbs", label: "Cranial Nerves & Facial Nerve Anatomy Notes for MBBS" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
@@ -48,6 +49,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
   pharmacology: [
     { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
     { href: "/blog/antibiotics-classification-and-mechanism-notes-for-mbbs", label: "Classification of Antibiotics & Mechanism of Action Notes for MBBS" },
+    { href: "/blog/pharmacokinetics-pharmacodynamics-and-cyp450-pharmacology-notes", label: "Pharmacokinetics, Pharmacodynamics & CYP450 Notes for MBBS" },
   ],
   physiology: [
     { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
