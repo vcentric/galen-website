@@ -41,6 +41,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/gluconeogenesis-and-urea-cycle-high-yield-notes-for-mbbs", label: "Gluconeogenesis and Urea Cycle High-Yield Notes for MBBS" },
     { href: "/blog/ketone-bodies-and-oxidative-phosphorylation-biochemistry-notes", label: "Ketone Bodies, Thiophorase & Electron Transport Chain Notes for MBBS" },
     { href: "/blog/complement-system-and-pentose-phosphate-pathway-notes-for-mbbs", label: "Complement System & Pentose Phosphate Pathway Notes for MBBS" },
+    { href: "/blog/glycolysis-and-lipoproteins-high-yield-biochemistry-notes", label: "Glycolysis & Lipoproteins High-Yield Biochemistry Notes for MBBS" },
   ],
   pathology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
@@ -64,6 +65,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/who-zoliflodacin-gonorrhoea-guideline-mbbs-exam-notes", label: "WHO's New Gonorrhoea Pill: What Changed, What Didn't, Exam and Viva Notes" },
     { href: "/blog/complement-system-and-pentose-phosphate-pathway-notes-for-mbbs", label: "Complement System & Pentose Phosphate Pathway Notes for MBBS" },
     { href: "/blog/antigen-antibody-reactions-and-culture-media-microbiology-notes", label: "Antigen-Antibody Reactions & Culture Media Microbiology Notes" },
+    { href: "/blog/gram-staining-and-sterilization-microbiology-notes-for-mbbs", label: "Gram Staining & Sterilization Microbiology Notes for MBBS" },
   ],
 };
 
