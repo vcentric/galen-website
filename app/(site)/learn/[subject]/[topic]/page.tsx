@@ -81,7 +81,7 @@ export default async function LessonPage({ params }: Params) {
         <Breadcrumbs trail={trail} />
         {!m.isPublished && (
           <p className="exam-status !mt-0 mb-6" role="note">
-            <b>Draft preview.</b> Generated from the GalenAI textbook library and waiting for faculty review. Not
+            <b>Draft preview.</b> Generated from verified sources and waiting for faculty review. Not
             indexed by search engines.
           </p>
         )}
