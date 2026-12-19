@@ -34,6 +34,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/anatomy-paper-cbme-style-seven-university-study", label: "Is Your Anatomy Paper Really CBME-Style? A Seven-University Study" },
     { href: "/blog/brachial-plexus-and-ankle-joint-anatomy-notes-for-mbbs", label: "Brachial Plexus & Ankle Joint Anatomy Notes for MBBS" },
     { href: "/blog/cranial-nerves-and-facial-nerve-anatomy-notes-for-mbbs", label: "Cranial Nerves & Facial Nerve Anatomy Notes for MBBS" },
+    { href: "/blog/hip-joint-anatomy-ligaments-and-clinical-notes-for-mbbs", label: "Hip Joint Anatomy, Ligaments & Clinical Notes for MBBS" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
@@ -56,6 +57,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/high-yield-biochemistry-and-physiology-for-mbbs-and-neet-pg", label: "High-Yield Biochemistry and Physiology for MBBS and NEET PG" },
     { href: "/blog/cardiac-output-and-cardiac-cycle-physiology-notes-for-mbbs", label: "Cardiac Output & Cardiac Cycle Physiology Notes for MBBS" },
     { href: "/blog/coagulation-cascade-and-bleeding-disorders-notes-for-mbbs", label: "Coagulation Cascade & Bleeding Disorders Notes for MBBS" },
+    { href: "/blog/nephron-and-gfr-physiology-notes-for-mbbs", label: "Nephron & GFR Physiology Notes for MBBS" },
   ],
   microbiology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
