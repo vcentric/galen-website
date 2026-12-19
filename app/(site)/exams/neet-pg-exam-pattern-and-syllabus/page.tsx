@@ -29,12 +29,20 @@ const SUBJECTS: [string, string][] = [
 
 const FAQS = [
   {
+    q: "When is NEET PG 2027 exam date announced?",
+    a: `NBEMS publishes official exam dates and information bulletins on natboard.edu.in. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not released an official exam date or bulletin for NEET PG 2027.`,
+  },
+  {
     q: "How many questions and marks are in the NEET PG exam?",
     a: "Per the NEET PG 2026 bulletin, the exam has 180 multiple choice questions with 4 options each, in English only, over 3 hours 30 minutes. Each right answer earns 4 marks and each wrong answer deducts 1 mark (0 for unattempted), for a maximum of 720 marks.",
   },
   {
     q: "How do the five timed sections in NEET PG work?",
     a: "The paper is divided into five time-bound sections, A to E, each with 36 questions and 42 minutes. You cannot move to the next section early, and once a section's 42 minutes end, you cannot review or change answers in it.",
+  },
+  {
+    q: "Is the NEET PG syllabus the same as MBBS?",
+    a: "Yes. Per the 2026 NBEMS bulletin, the syllabus comprises the subjects and knowledge areas in the NMC CBME MBBS curriculum (and the MCI curriculum before it), without a separate topic list or official subject-wise weightage.",
   },
   {
     q: "Does the NBEMS bulletin publish subject-wise weightage for NEET PG?",
@@ -58,7 +66,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-11-15" }),
           faqLd(FAQS),
         ]}
       />
@@ -84,7 +92,16 @@ export default function Page() {
           />
         }
       >
-          <h2>Exam pattern at a glance</h2>
+          <nav aria-label="On this page" className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--hair)] pb-4 text-sm font-semibold">
+            <span className="text-[var(--muted)]">On this page:</span>
+            <a href="#exam-pattern">Exam pattern</a>
+            <a href="#timed-sections">Timed sections</a>
+            <a href="#tie-breaker">Tie-breaker rules</a>
+            <a href="#syllabus">Syllabus</a>
+            <a href="#exam-faqs">FAQs</a>
+          </nav>
+
+          <h2 id="exam-pattern">Exam pattern at a glance</h2>
           <FactTable
             rows={[
               ["Exam date (2026 session)", "30 August 2026, in a single shift"],
@@ -104,7 +121,7 @@ export default function Page() {
             marking scheme but does not print the total.
           </p>
 
-          <h2>How the timed sections work</h2>
+          <h2 id="timed-sections">How the timed sections work</h2>
           <ul>
             <li>The paper is split into five sections, A to E. Each has 36 questions and 42 minutes.</li>
             <li>You cannot move to the next section until the time for the current section is over.</li>
@@ -114,7 +131,7 @@ export default function Page() {
             <li>The bulletin notes that the actual number of timed sections may vary with the total number of questions and practical arrangements.</li>
           </ul>
 
-          <h2>How ties are broken</h2>
+          <h2 id="tie-breaker">How ties are broken</h2>
           <p>If two or more candidates score the same, the bulletin applies these in order, with fewer wrong answers ranking higher each time:</p>
           <ol>
             <li>Fewer wrong answers across the whole paper.</li>
@@ -122,7 +139,7 @@ export default function Page() {
             <li>After that, the bulletin goes on to marks in the MBBS professional examinations. Read that clause in the bulletin before relying on it.</li>
           </ol>
 
-          <h2>Syllabus</h2>
+          <h2 id="syllabus">Syllabus</h2>
           <p>
             The bulletin defines the syllabus in one line: the syllabus for the exam comprises the subjects and knowledge areas in the
             MBBS curriculum issued by the National Medical Commission (and the Medical Council of India before it). There is no separate
@@ -141,7 +158,8 @@ export default function Page() {
             ))}
           </ul>
           <p>
-            Want to test yourself? <Link href="/exams/neet-pg-mcq-practice">Try the practice questions</Link>, explore the{" "}
+            Want to test yourself? <Link href="/exams/neet-pg-mcq-practice">Try the practice questions</Link>, check how scores translate in the{" "}
+            <Link href="/exams/neet-pg-result-and-counselling">NEET PG percentile and counselling guide</Link>, explore the{" "}
             <Link href="/features/question-bank">competency-tagged question bank</Link>, see{" "}
             <Link href="/for/neet-pg">GalenAI for NEET PG</Link>, or{" "}
             <AppLink intent="download" source="exam_neet_pg_exam_pattern_and_syllabus_inline">get the app</AppLink>.

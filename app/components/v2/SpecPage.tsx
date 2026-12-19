@@ -7,6 +7,7 @@ const EXTRA_LABELS: Record<string, string> = {
   "/learn": "Free MBBS lessons",
   "/exams": "Exam guides",
   "/exams/neet-pg-mcq-practice": "Free NEET PG MCQ practice",
+  "/blog/best-study-apps-and-ai-tools-for-mbbs-students-india": "Best Study Apps & AI Tools for MBBS",
 };
 
 const relatedLabel = (path: string) => {

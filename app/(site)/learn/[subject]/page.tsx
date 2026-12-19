@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllLessons, getAllMcqs, subjectName, SUBJECTS } from "@/lib/learn";
+import { getAllLessons, getAllMcqs, subjectName, SUBJECTS, SUBJECT_GUIDES } from "@/lib/learn";
 import { buildMetadata, breadcrumbLd, faqLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { Breadcrumbs, FaqBlock } from "@/app/components/v2/ui";
@@ -55,6 +55,7 @@ export default async function SubjectHub({ params }: Params) {
   if (!lessons.length) notFound();
   const name = subjectName(subject);
   const subjectMcqs = getAllMcqs(true).filter((q) => q.subject === subject);
+  const guides = SUBJECT_GUIDES[subject] ?? [];
   const faqs = buildSubjectFaqs(subject, lessons.length, subjectMcqs.length);
   const trail = [
     { name: "Home", path: "/" },
@@ -116,6 +117,23 @@ export default async function SubjectHub({ params }: Params) {
             <CtaLink intent="try-web" source={`learn_${subject}`} variant="ghost" label="Try it on web" />
           </div>
         </div>
+
+        {guides.length > 0 && (
+          <section className="mt-12" aria-labelledby="subject-guides">
+            <h2 id="subject-guides" className="h2 !text-[clamp(1.5rem,3vw,2.1rem)] mb-4">
+              {name} <span className="acc">study guides.</span>
+            </h2>
+            <ul className="space-y-2.5 text-[0.98rem]">
+              {guides.map((g) => (
+                <li key={g.href}>
+                  <Link href={g.href} className="font-semibold text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4 hover:text-[#c94d20]">
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-14" aria-labelledby="subject-faqs">
           <h2 id="subject-faqs" className="h2 !text-[clamp(1.5rem,3vw,2.1rem)] mb-4">

@@ -2,7 +2,7 @@ import CtaLink from "@/app/components/v2/CtaLink";
 import Link from "next/link";
 import TrackedLink from "@/app/components/v2/TrackedLink";
 import { notFound } from "next/navigation";
-import { getAllLessons, getLesson, subjectName } from "@/lib/learn";
+import { getAllLessons, getLesson, subjectName, SUBJECT_GUIDES } from "@/lib/learn";
 import { buildMetadata, breadcrumbLd, faqLd, learningResourceLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { Breadcrumbs } from "@/app/components/v2/ui";
@@ -147,13 +147,16 @@ export default async function LessonPage({ params }: Params) {
           <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: "var(--body)" }}>
             GalenAI explains {m.title.toLowerCase()} step by step, then tests you on it.
           </p>
-          {m.appPracticeUrl ? (
-            <TrackedLink href={m.appPracticeUrl} source={`learn_${subject}_${topic}_mobile`} label={`Practise ${m.cbmeCodes[0] ?? "this topic"}`} className="btn btn-primary mt-5 w-full">
-              Practise {m.cbmeCodes[0] ?? "this topic"}
-            </TrackedLink>
-          ) : (
-            <CtaLink intent="download" source={`learn_${subject}_${topic}_mobile`} label="Get the app" className="mt-5 w-full" />
-          )}
+          <div className="mt-5 flex flex-col gap-2.5">
+            {m.appPracticeUrl ? (
+              <TrackedLink href={m.appPracticeUrl} source={`learn_${subject}_${topic}_mobile`} label={`Practise ${m.cbmeCodes[0] ?? "this topic"}`} className="btn btn-primary w-full">
+                Practise {m.cbmeCodes[0] ?? "this topic"}
+              </TrackedLink>
+            ) : (
+              <CtaLink intent="download" source={`learn_${subject}_${topic}_mobile`} label="Get the app" className="w-full" />
+            )}
+            <CtaLink intent="try-web" source={`learn_${subject}_${topic}_mobile`} variant="ghost" label="Try it on web" className="w-full" />
+          </div>
         </div>
 
         <aside className="lesson-side">
@@ -177,13 +180,16 @@ export default async function LessonPage({ params }: Params) {
               <p className="mt-3 text-[0.95rem] leading-relaxed" style={{ color: "var(--body)" }}>
                 GalenAI explains {m.title.toLowerCase()} step by step, then tests you on it.
               </p>
-              {m.appPracticeUrl ? (
-                <TrackedLink href={m.appPracticeUrl} source={`learn_${subject}_${topic}_sidebar`} label={`Practise ${m.cbmeCodes[0] ?? "this topic"}`} className="btn btn-primary mt-5 w-full">
-                  Practise {m.cbmeCodes[0] ?? "this topic"}
-                </TrackedLink>
-              ) : (
-                <CtaLink intent="download" source={`learn_${subject}_${topic}_sidebar`} label="Get the app" className="mt-5 w-full" />
-              )}
+              <div className="mt-5 flex flex-col gap-2.5">
+                {m.appPracticeUrl ? (
+                  <TrackedLink href={m.appPracticeUrl} source={`learn_${subject}_${topic}_sidebar`} label={`Practise ${m.cbmeCodes[0] ?? "this topic"}`} className="btn btn-primary w-full">
+                    Practise {m.cbmeCodes[0] ?? "this topic"}
+                  </TrackedLink>
+                ) : (
+                  <CtaLink intent="download" source={`learn_${subject}_${topic}_sidebar`} label="Get the app" className="w-full" />
+                )}
+                <CtaLink intent="try-web" source={`learn_${subject}_${topic}_sidebar`} variant="ghost" label="Try it on web" className="w-full" />
+              </div>
             </div>
           </div>
         </aside>
@@ -222,6 +228,14 @@ export default async function LessonPage({ params }: Params) {
             <Link href="/exams/neet-pg" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
               NEET PG guide
             </Link>
+            , use the{" "}
+            <Link href="/exams/neet-pg-result-and-counselling" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              NEET PG Percentile Calculator
+            </Link>{" "}
+            or{" "}
+            <Link href="/exams/fmge-syllabus-and-pattern" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+              FMGE syllabus and pattern
+            </Link>
             , or explore the{" "}
             <Link href="/features/ai-tutor" className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
               AI tutor
@@ -236,6 +250,20 @@ export default async function LessonPage({ params }: Params) {
             </Link>
             .
           </p>
+          {(SUBJECT_GUIDES[subject]?.length ?? 0) > 0 && (
+            <p className="mt-4 font-semibold leading-relaxed" style={{ color: "var(--body)" }}>
+              Related {subjectName(subject).toLowerCase()} guides:{" "}
+              {SUBJECT_GUIDES[subject].map((g, i) => (
+                <span key={g.href}>
+                  {i > 0 && ", "}
+                  <Link href={g.href} className="text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4">
+                    {g.label}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
         </section>
       )}
 

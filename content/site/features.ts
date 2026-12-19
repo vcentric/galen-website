@@ -84,6 +84,7 @@ export const features: PageSpec[] = [
       "/features/question-bank",
       "/features/ai-quiz-generator",
       "/learn",
+      "/exams/neet-pg-mcq-practice",
       "/for/mbbs-students",
       "/vs/chatgpt",
       "/how-to-use/students/ai-tutor",
@@ -130,7 +131,10 @@ export const features: PageSpec[] = [
             "A Tutor Profile is a tutor you build yourself. In Manage profiles you write instructions for how it teaches, what it should refer to and how answers should be formatted.",
             "Use one profile for clinical reasoning and another for memorising, then switch between them. A profile and Tutor Mode are used one at a time.",
           ],
-          items: [{ t: "How to build a Tutor Profile", href: "/how-to-use/students/profiles-notes-sources" }],
+          items: [
+            { t: "How to build a Tutor Profile", href: "/how-to-use/students/profiles-notes-sources" },
+            { t: "Free MBBS lessons", href: "/learn" },
+          ],
         },
       },
       { id: "cta", kind: "cta", heading: "Pick a mode and ask", notes: "" },
@@ -140,7 +144,7 @@ export const features: PageSpec[] = [
       { q: "When should I use Socratic mode?", a: "Use Socratic mode when preparing for vivas or concept-heavy exams like INI-CET. Instead of giving the answer straight away, the tutor asks guiding questions and offers hints if you get stuck." },
       { q: "What is a Tutor Profile?", a: "A Tutor Profile lets you write your own instructions for how the tutor teaches, what references it should focus on, and how replies should be formatted. You can switch between profiles anytime." },
     ],
-    related: ["/features/ai-tutor", "/features/clinical-cases", "/for/inicet", "/vs/chatgpt", "/how-to-use/students/tutor-modes"],
+    related: ["/features/ai-tutor", "/features/clinical-cases", "/for/inicet", "/learn", "/exams/neet-pg-mcq-practice", "/vs/chatgpt", "/how-to-use/students/tutor-modes"],
   },
   {
     slug: "question-bank",
@@ -236,6 +240,10 @@ export const features: PageSpec[] = [
             "After each card you say how well you knew it. Cards you knew well come back later; cards you struggled with come back sooner. Over a few days, your revision time goes to the facts you actually forget.",
             "Faculty in colleges that use GalenAI can also publish their own decks to the class.",
           ],
+          items: [
+            { t: "Free MBBS lessons", href: "/learn" },
+            { t: "Free NEET PG MCQ practice", href: "/exams/neet-pg-mcq-practice" },
+          ],
         },
       },
       { id: "cta", kind: "cta", heading: "Start your first deck", notes: "" },
@@ -245,7 +253,7 @@ export const features: PageSpec[] = [
       { q: "Can I generate flashcards from my own notes?", a: "Yes. You can ask the AI tutor to turn any topic, PDF, or image of your notes into flashcards directly inside the chat." },
       { q: "Can college faculty publish flashcard decks?", a: "Yes. In colleges using GalenAI, faculty can generate and review flashcard decks in the AI Workspace and publish them to their class." },
     ],
-    related: ["/features/ai-flashcard-generator", "/features/question-bank", "/learn", "/for/mbbs-students", "/how-to-use/students/flashcards"],
+    related: ["/features/ai-flashcard-generator", "/features/question-bank", "/learn", "/exams/neet-pg-mcq-practice", "/for/mbbs-students", "/how-to-use/students/flashcards"],
   },
   {
     slug: "clinical-cases",
@@ -311,7 +319,7 @@ export const features: PageSpec[] = [
       { q: "Are clinical cases mapped to NMC competencies?", a: "Yes. Each case lists the competencies it assesses before you begin, helping you connect clinical postings with your CBME curriculum." },
       { q: "Can I practise quick clinical cases in chat?", a: "Yes. Switch the AI tutor to Case-based mode and ask for a case on any presentation, such as chest pain or painless jaundice, to work through one decision at a time." },
     ],
-    related: ["/features/ai-tutor", "/features/tutor-modes", "/for/mbbs-students", "/learn", "/how-to-use/students/clinical-cases"],
+    related: ["/features/ai-tutor", "/features/tutor-modes", "/for/mbbs-students", "/learn", "/exams/neet-pg-mcq-practice", "/how-to-use/students/clinical-cases"],
   },
   {
     slug: "dashboard",
@@ -393,7 +401,10 @@ export const features: PageSpec[] = [
           paragraphs: [
             "When your college uses GalenAI, the lessons and materials your faculty publish arrive on your calendar, mapped to the competency, with slides, questions and files attached.",
           ],
-          items: [{ t: "GalenAI for colleges", href: "/institutions" }],
+          items: [
+            { t: "GalenAI for colleges", href: "/institutions" },
+            { t: "Browse free MBBS lessons", href: "/learn" },
+          ],
         },
       },
       { id: "cta", kind: "cta", heading: "Start a guided lesson", notes: "" },
@@ -403,7 +414,7 @@ export const features: PageSpec[] = [
       { q: "How do faculty-published lessons appear in the app?", a: "If your medical college uses GalenAI, lessons, slides, and materials published by your faculty appear automatically on your college calendar inside the app." },
       { q: "Can I read free MBBS lessons on the website?", a: "Yes. You can browse free MBBS topic lessons mapped to NMC competency codes on the GalenAI website, complete with MCQs, viva questions, and flashcards." },
     ],
-    related: ["/learn", "/for/mbbs-students", "/institutions", "/features/ai-lesson-plan-generator", "/how-to-use/students/guided-lessons"],
+    related: ["/learn", "/exams/neet-pg-mcq-practice", "/for/mbbs-students", "/institutions", "/features/ai-lesson-plan-generator", "/how-to-use/students/guided-lessons"],
   },
   {
     slug: "voice-viva",
