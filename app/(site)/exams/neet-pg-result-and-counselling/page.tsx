@@ -70,6 +70,7 @@ export default function Page() {
         lead="Your score becomes a rank and a percentile. Then a different body takes over. This page explains both, using only what the NBEMS bulletin says."
       >
         <StatusBanner checked={NEET_PG_LAST_CHECKED} />
+        <p className="text-xs opacity-75">Interactive percentile calculator updated 15 December 2026.</p>
       </ExamHeader>
 
       <ExamBody

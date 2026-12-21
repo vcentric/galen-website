@@ -79,7 +79,7 @@ export const audiences: PageSpec[] = [
       { q: "Are dedicated NEET PG modules available yet?", a: "Dedicated NEET PG modules are coming soon. Until they launch, you can prepare with the AI tutor, clinical question bank, flashcards, and free NBEMS-sourced NEET PG guides." },
       { q: "Is GalenAI free?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
     ],
-    related: [...(EXAM_PAGES_LIVE ? ["/exams/neet-pg", "/exams/neet-pg-mcq-practice"] : []), "/features/question-bank", "/features/ai-tutor", "/features/ai-quiz-generator", "/learn", "/for/inicet", "/for/fmge"],
+    related: [...(EXAM_PAGES_LIVE ? ["/exams/neet-pg", "/exams/neet-pg-mcq-practice"] : []), "/blog/best-ai-tools-for-mbbs-and-neet-pg-students-2026-guide", "/features/question-bank", "/features/ai-tutor", "/features/ai-quiz-generator", "/learn", "/for/inicet", "/for/fmge"],
   },
   {
     slug: "inicet",
