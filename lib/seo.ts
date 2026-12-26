@@ -117,7 +117,13 @@ export const softwareAppLd = (opts?: { name?: string; description?: string; path
   // Do NOT add aggregateRating or offers.price until Varun supplies real, current values.
 });
 
-export const webAppLd = (opts?: { name?: string; description?: string; path?: string; url?: string }) => ({
+export const webAppLd = (opts?: {
+  name?: string;
+  description?: string;
+  path?: string;
+  url?: string;
+  offers?: { price: string; priceCurrency: string };
+}) => ({
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: opts?.name ?? SITE.name,
@@ -125,6 +131,15 @@ export const webAppLd = (opts?: { name?: string; description?: string; path?: st
   url: opts?.url ?? absoluteUrl(opts?.path ?? "/institutions"),
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
+  ...(opts?.offers
+    ? {
+        offers: {
+          "@type": "Offer",
+          price: opts.offers.price,
+          priceCurrency: opts.offers.priceCurrency,
+        },
+      }
+    : {}),
   publisher: { "@id": ORG_ID },
 });
 

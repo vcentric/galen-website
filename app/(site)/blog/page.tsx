@@ -8,6 +8,7 @@ export const metadata = buildMetadata({
   description:
     "Articles for medical students and faculty: NEET PG and exam preparation, competency-based medical education (CBME) explained, and how AI is changing medicine.",
   path: "/blog",
+  image: "/og/blog.png",
 });
 
 export default async function BlogPage() {

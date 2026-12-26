@@ -32,32 +32,45 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
   anatomy: [
     { href: "/blog/anatomy-viva-questions-and-table-viva-guide-for-first-year-mbbs", label: "Anatomy Viva Questions and Table Viva Guide for 1st Year MBBS" },
     { href: "/blog/anatomy-paper-cbme-style-seven-university-study", label: "Is Your Anatomy Paper Really CBME-Style? A Seven-University Study" },
+    { href: "/blog/brachial-plexus-and-ankle-joint-anatomy-notes-for-mbbs", label: "Brachial Plexus & Ankle Joint Anatomy Notes for MBBS" },
+    { href: "/blog/cranial-nerves-and-facial-nerve-anatomy-notes-for-mbbs", label: "Cranial Nerves & Facial Nerve Anatomy Notes for MBBS" },
+    { href: "/blog/hip-joint-anatomy-ligaments-and-clinical-notes-for-mbbs", label: "Hip Joint Anatomy, Ligaments & Clinical Notes for MBBS" },
+    { href: "/blog/adductor-canal-cubital-popliteal-fossa-and-circle-of-willis-anatomy-notes", label: "Adductor Canal, Cubital & Popliteal Fossa & Circle of Willis Notes" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
     { href: "/blog/gluconeogenesis-and-urea-cycle-high-yield-notes-for-mbbs", label: "Gluconeogenesis and Urea Cycle High-Yield Notes for MBBS" },
     { href: "/blog/ketone-bodies-and-oxidative-phosphorylation-biochemistry-notes", label: "Ketone Bodies, Thiophorase & Electron Transport Chain Notes for MBBS" },
     { href: "/blog/complement-system-and-pentose-phosphate-pathway-notes-for-mbbs", label: "Complement System & Pentose Phosphate Pathway Notes for MBBS" },
+    { href: "/blog/glycolysis-and-lipoproteins-high-yield-biochemistry-notes", label: "Glycolysis & Lipoproteins High-Yield Biochemistry Notes for MBBS" },
+    { href: "/blog/dna-replication-protein-synthesis-and-lac-operon-biochemistry-notes", label: "DNA Replication, Protein Synthesis & Lac Operon Biochemistry Notes" },
   ],
   pathology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
     { href: "/blog/cell-injury-adaptation-and-granuloma-pathology-notes", label: "Cell Injury, Adaptation & Granuloma Pathology Notes for MBBS" },
+    { href: "/blog/hemodynamics-thrombosis-and-embolism-pathology-notes", label: "Hemodynamics, Thrombosis & Embolism Pathology Notes for MBBS" },
+    { href: "/blog/amyloidosis-apoptosis-and-wound-healing-pathology-notes", label: "Amyloidosis, Apoptosis & Wound Healing Pathology Notes for MBBS" },
   ],
   pharmacology: [
     { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
     { href: "/blog/antibiotics-classification-and-mechanism-notes-for-mbbs", label: "Classification of Antibiotics & Mechanism of Action Notes for MBBS" },
+    { href: "/blog/pharmacokinetics-pharmacodynamics-and-cyp450-pharmacology-notes", label: "Pharmacokinetics, Pharmacodynamics & CYP450 Notes for MBBS" },
   ],
   physiology: [
     { href: "/blog/physiology-and-pharmacology-mcqs-guide-for-mbbs", label: "Physiology and Pharmacology MCQs Guide for MBBS: High-Yield Tables and Active Recall" },
     { href: "/blog/high-yield-biochemistry-and-physiology-for-mbbs-and-neet-pg", label: "High-Yield Biochemistry and Physiology for MBBS and NEET PG" },
     { href: "/blog/cardiac-output-and-cardiac-cycle-physiology-notes-for-mbbs", label: "Cardiac Output & Cardiac Cycle Physiology Notes for MBBS" },
     { href: "/blog/coagulation-cascade-and-bleeding-disorders-notes-for-mbbs", label: "Coagulation Cascade & Bleeding Disorders Notes for MBBS" },
+    { href: "/blog/nephron-and-gfr-physiology-notes-for-mbbs", label: "Nephron & GFR Physiology Notes for MBBS" },
+    { href: "/blog/action-potential-and-neuromuscular-junction-physiology-notes", label: "Action Potential & Neuromuscular Junction Physiology Notes for MBBS" },
+    { href: "/blog/acid-base-balance-and-lung-volumes-physiology-notes", label: "Acid-Base Balance & Lung Volumes Physiology Notes for MBBS" },
   ],
   microbiology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
     { href: "/blog/who-zoliflodacin-gonorrhoea-guideline-mbbs-exam-notes", label: "WHO's New Gonorrhoea Pill: What Changed, What Didn't, Exam and Viva Notes" },
     { href: "/blog/complement-system-and-pentose-phosphate-pathway-notes-for-mbbs", label: "Complement System & Pentose Phosphate Pathway Notes for MBBS" },
     { href: "/blog/antigen-antibody-reactions-and-culture-media-microbiology-notes", label: "Antigen-Antibody Reactions & Culture Media Microbiology Notes" },
+    { href: "/blog/gram-staining-and-sterilization-microbiology-notes-for-mbbs", label: "Gram Staining & Sterilization Microbiology Notes for MBBS" },
   ],
 };
 

@@ -8,7 +8,7 @@ import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 const path = "/exams/neet-pg-exam-pattern-and-syllabus";
 const TITLE = "NEET PG Pattern & Syllabus: 180 MCQs, +4/-1 Rules";
 const DESCRIPTION =
-  "NEET PG exam pattern and syllabus from the NBEMS bulletin: 180 MCQs, 3 hours 30 minutes, +4 and -1 marking, five timed sections, and how the syllabus is set.";
+  "NEET PG pattern and syllabus from the NBEMS bulletin: 180 MCQs, 720 total marks (+4/-1), 3 h 30 min across five timed sections, and NMC syllabus rules.";
 
 export const metadata = buildMetadata({
   title: TITLE,
@@ -31,6 +31,10 @@ const FAQS = [
   {
     q: "When is NEET PG 2027 exam date announced?",
     a: `NBEMS publishes official exam dates and information bulletins on natboard.edu.in. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not released an official exam date or bulletin for NEET PG 2027.`,
+  },
+  {
+    q: "What are the total marks in NEET PG?",
+    a: "Based on the NEET PG 2026 NBEMS bulletin's 180 multiple choice questions and +4 marks per correct answer (-1 for wrong, 0 for unattempted), NEET PG total marks are 720. The bulletin states the marking scheme rather than printing the total figure.",
   },
   {
     q: "How many questions and marks are in the NEET PG exam?",
@@ -117,8 +121,8 @@ export default function Page() {
             ]}
           />
           <p>
-            Maximum marks are worked out here from the bulletin&apos;s question count and marks per question; the bulletin states the
-            marking scheme but does not print the total.
+            <strong>NEET PG total marks: 720</strong> (180 questions at 4 marks each). This total is worked out from the bulletin&apos;s
+            question count and marking scheme; the bulletin states the marking scheme but does not print the total.
           </p>
 
           <h2 id="timed-sections">How the timed sections work</h2>

@@ -124,7 +124,11 @@ export default function Page() {
           <p>
             These are the 2026 dates. NBEMS has not published 2027 dates as of {NEET_PG_LAST_CHECKED}. If the 2027 cycle follows a similar order,
             you would apply first, then edit, get a test city, get an admit card, sit the exam and wait for the result. Do not plan around a date
-            until NBEMS publishes it.
+            until NBEMS publishes it. For the latest cycle watch and study schedule, read our{" "}
+            <Link href="/blog/neet-pg-2027-exam-date-pattern-and-preparation-timeline">
+              NEET PG 2027 exam date, pattern, and preparation timeline
+            </Link>
+            .
           </p>
 
           <h2 id="step-by-step">Your path, step by step</h2>
@@ -139,6 +143,7 @@ export default function Page() {
           <h2 id="how-galenai-helps">Where GalenAI helps</h2>
           <ul>
             <li><Link href="/for/neet-pg">GalenAI for NEET PG</Link>: how the app organises your preparation around NMC competencies.</li>
+            <li><Link href="/blog/neet-pg-2027-exam-date-pattern-and-preparation-timeline">NEET PG 2027 exam date, pattern, and preparation timeline</Link>: cycle watch and phased preparation milestones.</li>
             <li><Link href="/learn">Lessons</Link> mapped to NMC competencies, each with MCQs, viva questions and flashcards.</li>
             <li><Link href="/exams/neet-pg-mcq-practice">Free practice questions</Link> with an explanation for every answer.</li>
             <li><Link href="/features/question-bank">Competency-tagged question bank</Link> and the <Link href="/features/ai-tutor">AI tutor</Link> inside <AppLink intent="download" source="exam_neet_pg_inline">the GalenAI app</AppLink>.</li>

@@ -210,7 +210,7 @@ export default function Navbar() {
       <nav className="wrap nav-bar" aria-label="Main">
         <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-4">
           <Link href={inst ? "/institutions" : "/"} aria-label="GalenAI home" className="nav-home shrink-0">
-            <Image src="/brand/lockup.svg" alt="GalenAI" width={127} height={28} priority className="nav-logo h-auto w-[98px] sm:w-[116px]" />
+            <Image src="/brand/lockup.svg" alt="GalenAI" width={127} height={28} loading="eager" className="nav-logo h-auto w-[98px] sm:w-[116px]" />
           </Link>
           <AudienceToggle inst={inst} />
         </div>

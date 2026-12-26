@@ -4,6 +4,7 @@ import { SITE, LINKS, CONTACT } from "@/lib/site";
 import { EXAM_PAGES_LIVE } from "@/lib/exams";
 import { getAllLessons, subjectName, SUBJECTS } from "@/lib/learn";
 import { getAllPostsMeta } from "@/lib/posts";
+import { getCategorySlug } from "@/lib/blogFilters";
 
 /**
  * Builders for /llms.txt (a short map of the site) and /llms-full.txt (the same map with the
@@ -28,6 +29,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   const live = specPages.filter((p) => p.status === "live");
   const lessons = getAllLessons().filter((l) => l.isPublished);
   const posts = await getAllPostsMeta();
+  const activeCategories = Array.from(new Set(posts.map((p) => p.category)));
 
   const group = (heading: string, prefix: string) => {
     const rows = live.filter((p) => p.path.startsWith(prefix));
@@ -80,6 +82,7 @@ export async function buildLlms(full: boolean): Promise<string> {
     line("Features", "/features", "Every feature of the student app and the faculty workspace."),
     line("Free MBBS lessons", "/learn", "Topic lessons with MCQs, viva questions and flashcards."),
     line("Exam guides", "/exams", "Official NBEMS-sourced guides for NEET PG and FMGE."),
+    line("How to use GalenAI", "/how-to-use", "Step-by-step guides with screenshots for students, faculty and college administration."),
     line("Articles", "/blog", "Articles on exam preparation, CBME and AI in medicine."),
     line("Team", "/team", "Founders and advisors."),
     line("Contact", "/contact", "Student support, college enquiries and demos."),
@@ -91,13 +94,24 @@ export async function buildLlms(full: boolean): Promise<string> {
     ...group("For institutions", "/institutions/"),
     ...(EXAM_PAGES_LIVE ? ["## Exam guides (facts from the official NBEMS information bulletins)", ...EXAM_GUIDES.map(([t, p, d]) => line(t, p, d)), ""] : []),
     ...learn,
+    ...(activeCategories.length
+      ? [
+          "## Article categories",
+          ...activeCategories.map((cat) => {
+            const count = posts.filter((p) => p.category === cat).length;
+            return line(cat, `/blog/category/${getCategorySlug(cat)}`, `${count} published ${count === 1 ? "article" : "articles"} in ${cat}.`);
+          }),
+          "",
+        ]
+      : []),
     ...(posts.length ? ["## Articles", ...posts.map((p) => line(p.title, `/blog/${p.slug}`, p.metaDescription || p.excerpt || p.category)), ""] : []),
     ...(HOW_TO_LIVE
       ? [
           "## How to use",
+          line("How to use GalenAI", "/how-to-use", "All step-by-step guides for students, faculty and college administration."),
           ...howToRoleKeys.flatMap((r) => [
             line(howToRoles[r].title, `/how-to-use/${r}`, howToRoles[r].description),
-            ...(full ? howToRoles[r].guides.map((g) => line(g.title, `/how-to-use/${r}/${g.slug}`, g.description)) : []),
+            ...howToRoles[r].guides.map((g) => line(g.title, `/how-to-use/${r}/${g.slug}`, g.description)),
           ]),
           "",
         ]

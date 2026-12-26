@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
-import { CONTACT, LINKS } from "@/lib/site";
+import { CONTACT, LINKS, SITE } from "@/lib/site";
 import CtaLink from "@/app/components/v2/CtaLink";
 import JsonLd from "@/app/components/v2/JsonLd";
 import { Headline, Kicker } from "@/app/components/v2/ui";
@@ -10,6 +10,7 @@ export const metadata = buildMetadata({
   description:
     "Get in touch with GalenAI: student support, medical college and faculty enquiries, demos and partnerships. Email, phone and WhatsApp. Bengaluru, India.",
   path: "/contact",
+  image: "/og/contact.png",
 });
 
 type Way = { label: string; value: string; href: string; external?: boolean };
@@ -42,11 +43,52 @@ function Ways({ ways }: { ways: Way[] }) {
   );
 }
 
+const contactPageLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": `${SITE.url}/contact#webpage`,
+  url: `${SITE.url}/contact`,
+  name: `Contact ${SITE.name}`,
+  description:
+    "Get in touch with GalenAI: student support, medical college and faculty enquiries, demos and partnerships. Email, phone and WhatsApp. Bengaluru, India.",
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  mainEntity: {
+    "@id": `${SITE.url}/#organization`,
+    "@type": "Organization",
+    name: SITE.name,
+    email: CONTACT.corporate,
+    telephone: CONTACT.phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CONTACT.address,
+      addressLocality: "Bengaluru",
+      postalCode: "560078",
+      addressCountry: "IN",
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: CONTACT.corporate,
+        telephone: CONTACT.phone,
+        areaServed: "IN",
+        availableLanguage: "en",
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: CONTACT.support,
+        availableLanguage: "en",
+      },
+    ],
+  },
+};
+
 /** Contact details must match lib/site.ts exactly (design system section 8). */
 export default function ContactPage() {
   return (
     <div className="v2 contact-page">
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]), contactPageLd]} />
       <header className="wrap exam-head">
         <Kicker>Contact</Kicker>
         <div className="mt-5">

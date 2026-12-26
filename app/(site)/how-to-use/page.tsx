@@ -12,6 +12,7 @@ export const metadata = buildMetadata({
     "Step-by-step guides to GalenAI for students, faculty and college administration, with screenshots for every feature, from the AI tutor to CBME analytics.",
   path: "/how-to-use",
   noindex: !HOW_TO_LIVE,
+  image: "/og/how-to-use.png",
 });
 
 const BLURB: Record<string, string> = {
