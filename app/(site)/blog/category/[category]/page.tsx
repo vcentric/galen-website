@@ -18,6 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   });
 }
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return BLOG_CATEGORIES.map((cat) => ({ category: getCategorySlug(cat) }));
 }

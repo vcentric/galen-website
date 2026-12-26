@@ -69,6 +69,12 @@ export default function ExamsHub() {
             ))}
           </dl>
           <p className="exam-hub-note">From the NEET PG 2026 bulletin. Last checked {NEET_PG_LAST_CHECKED}.</p>
+          <p className="exam-hub-note">
+            Latest timeline:{" "}
+            <Link href="/blog/neet-pg-2027-exam-date-pattern-and-preparation-timeline" className="underline">
+              NEET PG 2027 exam date, pattern, and preparation timeline
+            </Link>
+          </p>
         </div>
         <ol className="exam-hub-list">
           {neet.pages.map((p, i) => (

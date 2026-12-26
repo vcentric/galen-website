@@ -35,6 +35,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/brachial-plexus-and-ankle-joint-anatomy-notes-for-mbbs", label: "Brachial Plexus & Ankle Joint Anatomy Notes for MBBS" },
     { href: "/blog/cranial-nerves-and-facial-nerve-anatomy-notes-for-mbbs", label: "Cranial Nerves & Facial Nerve Anatomy Notes for MBBS" },
     { href: "/blog/hip-joint-anatomy-ligaments-and-clinical-notes-for-mbbs", label: "Hip Joint Anatomy, Ligaments & Clinical Notes for MBBS" },
+    { href: "/blog/adductor-canal-cubital-popliteal-fossa-and-circle-of-willis-anatomy-notes", label: "Adductor Canal, Cubital & Popliteal Fossa & Circle of Willis Notes" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
@@ -42,6 +43,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/ketone-bodies-and-oxidative-phosphorylation-biochemistry-notes", label: "Ketone Bodies, Thiophorase & Electron Transport Chain Notes for MBBS" },
     { href: "/blog/complement-system-and-pentose-phosphate-pathway-notes-for-mbbs", label: "Complement System & Pentose Phosphate Pathway Notes for MBBS" },
     { href: "/blog/glycolysis-and-lipoproteins-high-yield-biochemistry-notes", label: "Glycolysis & Lipoproteins High-Yield Biochemistry Notes for MBBS" },
+    { href: "/blog/dna-replication-protein-synthesis-and-lac-operon-biochemistry-notes", label: "DNA Replication, Protein Synthesis & Lac Operon Biochemistry Notes" },
   ],
   pathology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
@@ -61,6 +63,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/coagulation-cascade-and-bleeding-disorders-notes-for-mbbs", label: "Coagulation Cascade & Bleeding Disorders Notes for MBBS" },
     { href: "/blog/nephron-and-gfr-physiology-notes-for-mbbs", label: "Nephron & GFR Physiology Notes for MBBS" },
     { href: "/blog/action-potential-and-neuromuscular-junction-physiology-notes", label: "Action Potential & Neuromuscular Junction Physiology Notes for MBBS" },
+    { href: "/blog/acid-base-balance-and-lung-volumes-physiology-notes", label: "Acid-Base Balance & Lung Volumes Physiology Notes for MBBS" },
   ],
   microbiology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },

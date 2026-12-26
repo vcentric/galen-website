@@ -2,19 +2,6 @@ import Link from "next/link";
 import type { PageSpec } from "@/content/site/types";
 import { pageLabel } from "@/content/site";
 import { breadcrumbLd, faqLd, softwareAppLd, webAppLd } from "@/lib/seo";
-
-const EXTRA_LABELS: Record<string, string> = {
-  "/learn": "Free MBBS lessons",
-  "/exams": "Exam guides",
-  "/exams/neet-pg-mcq-practice": "Free NEET PG MCQ practice",
-  "/blog/best-study-apps-and-ai-tools-for-mbbs-students-india": "Best Study Apps & AI Tools for MBBS",
-  "/blog/best-ai-tools-for-mbbs-and-neet-pg-students-2026-guide": "AI Tutor Workflows for NEET PG & Cases",
-};
-
-const relatedLabel = (path: string) => {
-  const label = pageLabel(path);
-  return label === path ? EXTRA_LABELS[path] ?? path : label;
-};
 import JsonLd from "./JsonLd";
 import CtaLink from "./CtaLink";
 import StickyMobileCta from "./StickyMobileCta";
@@ -111,7 +98,7 @@ export default function SpecPage({
               {spec.related.map((p) => (
                 <li key={p}>
                   <Link href={p} className="vs-link">
-                    {relatedLabel(p)} <span aria-hidden>→</span>
+                    {pageLabel(p)} <span aria-hidden>→</span>
                   </Link>
                 </li>
               ))}
