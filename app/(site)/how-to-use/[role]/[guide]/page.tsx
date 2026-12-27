@@ -64,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `${hit.g.description} A step-by-step GalenAI guide for ${hit.r.label.toLowerCase()}, with screenshots of every screen.`.slice(0, 160),
     path: `/how-to-use/${role}/${guide}`,
     noindex: !HOW_TO_LIVE,
+    image: "/og/how-to-use.png",
   });
 }
 

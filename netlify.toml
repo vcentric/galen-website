@@ -41,6 +41,10 @@
   for = "/qr/*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400"
 
 # The download page lives in the app: app.galenai.io/download sends each phone to its store.
 # Old links to galenai.io/download keep any UTM the link already carries (Netlify passes the query string through).
@@ -55,9 +59,24 @@
   to = "https://app.galenai.io/download?utm_source=website&utm_medium=qr_print&utm_campaign=galenweb"
   status = 301
   force = true
-# GSC Soft 404 fix: multiplication sign URL to ASCII 'x'.
+# GSC Soft 404 fix: raw Unicode, percent-encoded, and legacy medicine-x-ai slugs to the live getCategorySlug() route (/blog/category/medicine-ai).
 [[redirects]]
   from = "/blog/category/medicine-×-ai"
-  to = "/blog/category/medicine-x-ai"
+  to = "/blog/category/medicine-ai"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/category/medicine-%C3%97-ai"
+  to = "/blog/category/medicine-ai"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/category/medicine-%c3%97-ai"
+  to = "/blog/category/medicine-ai"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog/category/medicine-x-ai"
+  to = "/blog/category/medicine-ai"
   status = 301
   force = true

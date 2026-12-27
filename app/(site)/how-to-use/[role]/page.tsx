@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { role } = await params;
   const r = howToRoles[role as HowToRole];
   if (!r) return {};
-  return buildMetadata({ title: r.title, description: r.description, path: `/how-to-use/${role}`, noindex: !HOW_TO_LIVE });
+  return buildMetadata({ title: r.title, description: r.description, path: `/how-to-use/${role}`, noindex: !HOW_TO_LIVE, image: "/og/how-to-use.png" });
 }
 
 /** Role landing: the approved "Start here" flow, then every guide for the role. */

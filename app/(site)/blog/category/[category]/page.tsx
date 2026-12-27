@@ -14,8 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     description: `GalenAI articles in ${name}: clear, sourced writing for medical students and faculty on exams, the CBME curriculum and AI in medicine.`,
     path: `/blog/category/${category}`,
     noindex: posts.length === 0, // an empty category page is thin: keep it out of the index
+    image: "/og/blog.png",
   });
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return BLOG_CATEGORIES.map((cat) => ({ category: getCategorySlug(cat) }));

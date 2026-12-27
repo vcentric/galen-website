@@ -1,7 +1,7 @@
 import { comparisons } from "@/content/site";
 import { makeSpecRoute } from "@/lib/specRoute";
 
-const route = makeSpecRoute(comparisons, []);
+const route = makeSpecRoute(comparisons, [], "/og/vs.png");
 
 export const dynamicParams = false;
 export const generateStaticParams = route.generateStaticParams;

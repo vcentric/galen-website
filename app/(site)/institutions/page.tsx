@@ -114,7 +114,8 @@ export default function InstitutionsPage() {
           ]),
           webAppLd({
             name: "GalenAI for Medical Colleges",
-            description: SITE.defaultDescription,
+            description:
+              "GalenAI brings students, faculty and college administration onto one platform built around the NMC CBME framework. Students learn smarter. Faculty teach easier.",
             path: "/institutions",
           }),
           faqLd(FAQS),

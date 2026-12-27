@@ -23,6 +23,7 @@ export const metadata = buildMetadata({
   description:
     "Ask any MBBS doubt and get it explained in seconds. AI tutor, question bank, flashcards and clinical cases in one app, built around the NMC CBME curriculum.",
   path: "/",
+  image: "/og/home.png",
 });
 
 const BEATS: Beat[] = [
