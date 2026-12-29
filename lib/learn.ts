@@ -38,6 +38,9 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/adductor-canal-cubital-popliteal-fossa-and-circle-of-willis-anatomy-notes", label: "Adductor Canal, Cubital & Popliteal Fossa & Circle of Willis Notes" },
     { href: "/blog/inguinal-canal-peritoneum-and-portal-vein-anatomy-notes", label: "Inguinal Canal, Peritoneum & Portal Vein Anatomy Notes" },
     { href: "/blog/shoulder-joint-elbow-joint-and-blood-supply-of-heart-anatomy-notes", label: "Shoulder Joint, Elbow Joint & Blood Supply of Heart Notes" },
+    { href: "/blog/brain-stem-cerebellum-and-spinal-cord-neuroanatomy-notes", label: "Brain Stem, Cerebellum & Spinal Cord Neuroanatomy Notes" },
+    { href: "/blog/larynx-pharynx-and-thoracic-duct-anatomy-notes", label: "Larynx, Pharynx & Thoracic Duct Anatomy Notes" },
+    { href: "/blog/lumbar-plexus-and-sacral-plexus-anatomy-notes", label: "Lumbar & Sacral Plexus Anatomy Notes" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
