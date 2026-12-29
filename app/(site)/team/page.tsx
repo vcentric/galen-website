@@ -5,7 +5,7 @@ import { SiLinkedin } from "react-icons/si";
 import { founders, advisors, timelineItems } from "@/app/data/team";
 import { breadcrumbLd, teamPeopleLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
-import { Kicker, Section } from "@/app/components/v2/ui";
+import { Breadcrumbs, Kicker, Section } from "@/app/components/v2/ui";
 
 /**
  * Team page. Metadata comes from team/layout.tsx; people and story are data in app/data/team.ts.
@@ -57,6 +57,7 @@ export default function TeamPage() {
       <JsonLd data={[breadcrumbLd(trail), ...teamPeopleLd(people)]} />
 
       <header className="wrap exam-head">
+        <Breadcrumbs trail={trail} />
         <Kicker>The people</Kicker>
         <h1 className="h1 mt-5 max-w-[14ch]">
           Meet the minds behind <span className="acc">GalenAI.</span>

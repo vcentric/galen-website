@@ -3,7 +3,7 @@ import { breadcrumbLd, buildMetadata } from "@/lib/seo";
 import { CONTACT, LINKS, SITE } from "@/lib/site";
 import CtaLink from "@/app/components/v2/CtaLink";
 import JsonLd from "@/app/components/v2/JsonLd";
-import { Headline, Kicker } from "@/app/components/v2/ui";
+import { Breadcrumbs, Headline, Kicker } from "@/app/components/v2/ui";
 
 export const metadata = buildMetadata({
   title: "Contact: Student Support and College Demos",
@@ -86,10 +86,15 @@ const contactPageLd = {
 
 /** Contact details must match lib/site.ts exactly (design system section 8). */
 export default function ContactPage() {
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ];
   return (
     <div className="v2 contact-page">
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]), contactPageLd]} />
+      <JsonLd data={[breadcrumbLd(trail), contactPageLd]} />
       <header className="wrap exam-head">
+        <Breadcrumbs trail={trail} />
         <Kicker>Contact</Kicker>
         <div className="mt-5">
           <Headline text="Talk to" accent="us." />

@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPostsMeta, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { formatDate, getCategorySlug, type PostMeta } from "@/lib/blogFilters";
@@ -15,6 +14,7 @@ import {
 import { buildMetadata, breadcrumbLd, faqLd } from "@/lib/seo";
 import { publicImageSize } from "@/lib/imageSize";
 import JsonLd from "@/app/components/v2/JsonLd";
+import { Breadcrumbs } from "@/app/components/v2/ui";
 import BlogCard from "@/app/components/blog/BlogCard";
 import { AppLink } from "@/app/components/v2/CtaLink";
 
@@ -136,12 +136,13 @@ export default async function BlogPostPage({
   const toc = buildToc(contentHtml);
 
   const jsonLd = buildArticleJsonLd(meta, slug);
-  const breadcrumb = breadcrumbLd([
+  const trail = [
     { name: "Home", path: "/" },
     { name: "Articles", path: "/blog" },
     { name: meta.category, path: `/blog/category/${getCategorySlug(meta.category)}` },
     { name: meta.title, path: `/blog/${slug}` },
-  ]);
+  ];
+  const breadcrumb = breadcrumbLd(trail);
   const ldData = [jsonLd, breadcrumb, ...(faqs.length > 0 ? [faqLd(faqs)] : [])];
 
   return (
@@ -151,21 +152,7 @@ export default async function BlogPostPage({
       <div className="v2 min-h-screen blog-article-root">
         {/* Breadcrumb */}
         <div className="no-print wrap pt-28 md:pt-32">
-          <nav aria-label="Breadcrumb" className="text-sm font-semibold opacity-70">
-            <ol className="flex flex-wrap gap-x-2">
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              <li className="flex gap-x-2">
-                <span aria-hidden>/</span>
-                <Link href="/blog">Articles</Link>
-              </li>
-              <li className="flex gap-x-2">
-                <span aria-hidden>/</span>
-                <Link href={`/blog/category/${getCategorySlug(meta.category)}`}>{meta.category}</Link>
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs trail={trail} />
         </div>
 
         <div className="exam-band post-band">

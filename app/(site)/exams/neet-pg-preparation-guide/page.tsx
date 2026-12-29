@@ -32,6 +32,14 @@ const FAQS = [
     a: `No. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not published 2027 dates. The 2026 exam was held on 30 August, with applications in July.`,
   },
   {
+    q: "What is a good study plan for NEET PG 2027?",
+    a: "Start by anchoring your NEET PG 2027 preparation strategy to the 2026 NBEMS baseline (180 MCQs, 3 hours 30 minutes, five 42-minute time-locked sections, +4/-1 marking) and the NMC MBBS curriculum, since there is no separate topic list or official subject-wise weightage. Complete one structured pass across every subject with daily practice questions, then shift to spaced revision, an error log, and full-length timed mock tests while checking natboard.edu.in for 2027 dates.",
+  },
+  {
+    q: "Is 7 months enough for NEET PG preparation?",
+    a: "Seven months sits between the 9-month and 6-month tracks in the timeline table on this page. If you already have a baseline pass of MBBS subjects from classes or internship, use the remaining months to move quickly into mixed practice questions, keep an error log, and sit full 180-question mocks respecting the five 42-minute timed sections so pacing and recall sharpen before exam day.",
+  },
+  {
     q: "How should I practise mock tests for NEET PG?",
     a: "Sit the full 180-question paper in 3.5 hours following the five 42-minute timed sections, then sort every wrong or skipped question into did not know, forgot, misread, or ran out of time.",
   },
@@ -49,7 +57,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-29" }),
           faqLd(FAQS),
         ]}
       />
@@ -60,6 +68,7 @@ export default function Page() {
         lead="A practical plan for where to begin, what to do at each stage, and how to study each topic. The exam facts come from the NBEMS bulletin. The study advice is general guidance, not an official recommendation."
       >
         <StatusBanner checked={NEET_PG_LAST_CHECKED} />
+        <p className="mt-2 text-xs opacity-75">Study guide updated 29 December 2026.</p>
       </ExamHeader>
 
       <ExamBody
@@ -75,7 +84,18 @@ export default function Page() {
           />
         }
       >
-          <h2>Step 0: set up around the real exam</h2>
+          <nav aria-label="On this page" className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--hair)] pb-4 text-sm font-semibold">
+            <span className="text-[var(--muted)]">On this page:</span>
+            <a href="#exam-baseline">Exam baseline</a>
+            <a href="#timeline">Monthly timeline</a>
+            <a href="#study-loop">Study loop</a>
+            <a href="#sample-week">Sample week</a>
+            <a href="#mock-tests">Mock tests</a>
+            <a href="#mistakes">Mistakes to avoid</a>
+            <a href="#exam-faqs">FAQs</a>
+          </nav>
+
+          <h2 id="exam-baseline">Step 0: set up around the real exam</h2>
           <p>Plan your preparation around what the exam actually is. The 2026 bulletin sets these rules:</p>
           <FactTable
             rows={[
@@ -97,10 +117,15 @@ export default function Page() {
             the application month.
           </p>
 
-          <h2>Step 1: pick your timeline</h2>
+          <h2 id="timeline">Step 1: pick your timeline</h2>
           <p>
-            NBEMS has not announced the 2027 exam date. Plan backwards from the month you think is most likely, and keep a few weeks of slack. The
-            2026 exam was on 30 August, with applications in July.
+            NBEMS has not announced the 2027 exam date. Build your NEET PG 2027 preparation strategy backwards from the month you think is most
+            likely, and keep a few weeks of slack. The 2026 exam was on 30 August, with applications in July. For the latest cycle watch and
+            time-locked section pacing advice, see our{" "}
+            <Link href="/blog/neet-pg-2027-exam-date-pattern-and-preparation-timeline">
+              NEET PG 2027 exam date, pattern, and preparation timeline
+            </Link>
+            .
           </p>
           <div className="ltable">
             <table>
@@ -132,7 +157,7 @@ export default function Page() {
             </table>
           </div>
 
-          <h2>Step 2: use a study loop for every topic</h2>
+          <h2 id="study-loop">Step 2: use a study loop for every topic</h2>
           <ol>
             <li><b>Learn it once</b> from a single good source. For basic subjects, a GalenAI <Link href="/learn">lesson</Link> gives you the topic, its NMC competency and a clear explanation.</li>
             <li><b>Close it and recall.</b> Say or write the key points from memory. Flashcards are for this.</li>
@@ -141,7 +166,7 @@ export default function Page() {
             <li><b>Come back</b> after about a day, a week and a month. Repeated recall spaced over time holds up better than rereading the same text.</li>
           </ol>
 
-          <h2>A sample week</h2>
+          <h2 id="sample-week">A sample week</h2>
           <p>A starting template for a day of 8 to 9 study hours. Adjust it around your duty hours if you are still an intern.</p>
           <div className="ltable">
             <table>
@@ -156,23 +181,23 @@ export default function Page() {
             </table>
           </div>
 
-          <h2>Step 3: mock tests that teach you something</h2>
+          <h2 id="mock-tests">Step 3: mock tests that teach you something</h2>
           <ul>
             <li>Sit the whole paper in one go: 180 questions, 3.5 hours, no phone, no breaks except as the exam allows.</li>
             <li>Respect the section timing. When 42 minutes are up, move on, as you will on exam day.</li>
             <li>Afterwards sort every wrong or skipped question into one of four groups: did not know, forgot, misread, ran out of time. The fix for each is different.</li>
             <li>Track the guesses too. A guess that was right is still a gap.</li>
-            <li>Do not judge yourself by one score. Look at the trend over four or five mocks.</li>
+            <li>Do not judge yourself by one score. Look at the trend over four or five mocks. You can also check how scores map to percentiles in our <Link href="/exams/neet-pg-result-and-counselling">result, percentile calculator and counselling guide</Link>.</li>
           </ul>
 
-          <h2>Using GalenAI with this plan</h2>
+          <h2 id="using-galenai">Using GalenAI with this plan</h2>
           <ul>
             <li>Browse <Link href="/learn">lessons</Link> by subject. Each one maps to an NMC competency and ends with 6 MCQs, viva questions and flashcards. More subjects are being added.</li>
             <li>Use the <Link href="/exams/neet-pg-mcq-practice">free practice questions</Link> for quick sets by subject.</li>
             <li>In the <AppLink intent="download" source="exam_neet_pg_preparation_guide_inline">GalenAI app</AppLink>, practise the full question bank by competency, and use the AI tutor to go through the questions you got wrong.</li>
           </ul>
 
-          <h2>Mistakes to avoid</h2>
+          <h2 id="mistakes">Mistakes to avoid</h2>
           <ul>
             <li><b>Too many resources.</b> Pick one main source per subject and finish it before adding another.</li>
             <li><b>Only reading.</b> If you have not tested yourself on a topic, you do not know whether you know it.</li>
@@ -182,7 +207,7 @@ export default function Page() {
             <li><b>Ignoring sleep and breaks.</b> Memory depends on both. A plan you can sustain beats a heroic one you drop in week three.</li>
           </ul>
 
-          <h2>What to do this week</h2>
+          <h2 id="this-week">What to do this week</h2>
           <ol>
             <li>Read the <Link href="/exams/neet-pg-exam-pattern-and-syllabus">exam pattern</Link> and write your own month-by-month plan from the table above.</li>
             <li>Choose your first subject and do one lesson from <Link href="/learn">the lesson hub</Link> with the loop above.</li>

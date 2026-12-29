@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getAllLessons, getAllMcqs, subjectName, SUBJECTS } from "@/lib/learn";
 import { buildMetadata, breadcrumbLd, faqLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
-import { FaqBlock } from "@/app/components/v2/ui";
+import { Breadcrumbs, FaqBlock } from "@/app/components/v2/ui";
 import LessonIndex from "@/app/components/v2/LessonIndex";
 
 const lessons = getAllLessons();
@@ -36,16 +36,21 @@ export const metadata = buildMetadata({
 /** /learn hub: every subject that has lessons, with its lesson cards. */
 export default function LearnHub() {
   const subjects = Object.keys(SUBJECTS).filter((s) => lessons.some((l) => l.subject === s));
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Learn", path: "/learn" },
+  ];
   return (
     <div className="v2 lesson">
       <JsonLd
         data={[
-          breadcrumbLd([{ name: "Home", path: "/" }, { name: "Learn", path: "/learn" }]),
+          breadcrumbLd(trail),
           itemListLd("Free MBBS lessons", lessons.map((l) => ({ name: l.title, path: l.path }))),
           faqLd(FAQS),
         ]}
       />
       <header className="wrap pt-28 pb-10 md:pt-36">
+        <Breadcrumbs trail={trail} />
         <p className="kick">Free MBBS lessons</p>
         <h1 className="h1 mt-5 max-w-[16ch]">
           Learn the topic, then <span className="acc">test yourself.</span>

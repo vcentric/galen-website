@@ -36,6 +36,8 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/cranial-nerves-and-facial-nerve-anatomy-notes-for-mbbs", label: "Cranial Nerves & Facial Nerve Anatomy Notes for MBBS" },
     { href: "/blog/hip-joint-anatomy-ligaments-and-clinical-notes-for-mbbs", label: "Hip Joint Anatomy, Ligaments & Clinical Notes for MBBS" },
     { href: "/blog/adductor-canal-cubital-popliteal-fossa-and-circle-of-willis-anatomy-notes", label: "Adductor Canal, Cubital & Popliteal Fossa & Circle of Willis Notes" },
+    { href: "/blog/inguinal-canal-peritoneum-and-portal-vein-anatomy-notes", label: "Inguinal Canal, Peritoneum & Portal Vein Anatomy Notes" },
+    { href: "/blog/shoulder-joint-elbow-joint-and-blood-supply-of-heart-anatomy-notes", label: "Shoulder Joint, Elbow Joint & Blood Supply of Heart Notes" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },
@@ -64,6 +66,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/nephron-and-gfr-physiology-notes-for-mbbs", label: "Nephron & GFR Physiology Notes for MBBS" },
     { href: "/blog/action-potential-and-neuromuscular-junction-physiology-notes", label: "Action Potential & Neuromuscular Junction Physiology Notes for MBBS" },
     { href: "/blog/acid-base-balance-and-lung-volumes-physiology-notes", label: "Acid-Base Balance & Lung Volumes Physiology Notes for MBBS" },
+    { href: "/blog/blood-groups-muscle-contraction-and-reflex-arc-physiology-notes", label: "Blood Groups, Muscle Contraction & Reflex Arc Notes for MBBS" },
   ],
   microbiology: [
     { href: "/blog/pathology-and-microbiology-mcqs-guide-for-mbbs-and-neet-pg", label: "Pathology and Microbiology MCQs Guide for MBBS and NEET PG" },
