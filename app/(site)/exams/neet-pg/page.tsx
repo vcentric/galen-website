@@ -29,16 +29,12 @@ const STEPS: [string, string, string][] = [
 
 const FAQS = [
   {
-    q: "When is NEET PG 2027 exam date announced?",
-    a: `NBEMS publishes official exam dates and information bulletins on natboard.edu.in. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not released an official exam date or bulletin for NEET PG 2027.`,
+    q: "When will the NEET PG 2027 exam date be announced?",
+    a: `NBEMS publishes official exam dates and information bulletins on natboard.edu.in. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not announced the NEET PG 2027 exam date or bulletin release date. For reference, the 2026 exam was held on 30 August with applications in July; avoid planning around unofficial dates.`,
   },
   {
     q: "Will there be NEET PG in 2027?",
     a: `As of ${NEET_PG_LAST_CHECKED}, NBEMS has not published the NEET PG 2027 notification or information bulletin on natboard.edu.in. Wait for official announcements directly from NBEMS on natboard.edu.in for confirmation and schedule details.`,
-  },
-  {
-    q: "When will the NEET PG 2027 exam date be announced?",
-    a: `As of ${NEET_PG_LAST_CHECKED}, NBEMS has not announced the NEET PG 2027 exam date or bulletin release date on natboard.edu.in. For reference, the 2026 exam was held on 30 August with applications in July; avoid planning around unofficial dates.`,
   },
   {
     q: "What courses does NEET PG cover?",
@@ -80,6 +76,7 @@ export default function Page() {
         lead="One exam decides most MD, MS and PG Diploma seats in India. This guide covers what it is, how a cycle runs, and how to start preparing, with every exam fact taken from the official NBEMS bulletin."
       >
         <StatusBanner checked={NEET_PG_LAST_CHECKED} />
+        <p className="mt-2 text-xs opacity-75">FAQs updated 30 December 2026.</p>
       </ExamHeader>
 
       <ExamBody

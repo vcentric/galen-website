@@ -40,12 +40,8 @@ const FAQS = [
     a: "Centralised MD and MS admission through NEET PG does not cover AIIMS New Delhi and other AIIMS, PGIMER Chandigarh, JIPMER Puducherry, NIMHANS Bengaluru, and Sree Chitra Tirunal Institute, which admit through their own entrance exam.",
   },
   {
-    q: "Is 42,000 a good rank in NEET PG?",
-    a: "Whether a rank of 42,000 is good in NEET PG depends on your category, whether you are open to para-clinical or pre-clinical branches alongside clinical options, and which counselling pools you qualify for (50% All India Quota, deemed and central universities, state quota, in-service seats, or open DNB). Because the seat matrix, candidate pool, and round-by-round closing ranks change every cycle, check the current MCC (mcc.nic.in) and state counselling bulletins for official allotment data.",
-  },
-  {
-    q: "Is 35,000 a good rank in NEET PG?",
-    a: "A rank of 35,000 cannot be judged in isolation because allotment depends on your category, clinical versus para-clinical branch preferences, and eligibility across 50% All India Quota, deemed and central universities, state quota, in-service seats, and open DNB pools. Since the seat matrix and closing ranks shift each year, review the official MCC (mcc.nic.in) and state counselling bulletins for the current cycle.",
+    q: "Is a rank around 35,000 to 42,000 good in NEET PG?",
+    a: "Whether a rank in the 35,000 to 42,000 range is good in NEET PG depends on your category, whether you are open to para-clinical or pre-clinical branches alongside clinical options, and which counselling pools you qualify for (50% All India Quota, deemed and central universities, state quota, in-service seats, or open DNB). Because the seat matrix, candidate pool, and round-by-round closing ranks change every cycle, check the current MCC (mcc.nic.in) and state counselling bulletins for official allotment data.",
   },
   {
     q: "What does the 50th percentile mean in NEET PG?",

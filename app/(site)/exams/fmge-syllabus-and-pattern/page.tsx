@@ -55,7 +55,7 @@ const FAQS = [
   },
   {
     q: "Where can I practise free FMGE MCQs?",
-    a: "You can start with GalenAI's free practice questions at /exams/neet-pg-mcq-practice, which cover NMC MBBS subjects shared with the FMGE syllabus, with an explanation for every answer. Dedicated FMGE modules coming soon.",
+    a: "You can start with GalenAI's free NEET PG and FMGE MCQ practice page, which covers NMC MBBS subjects shared with the FMGE syllabus, with an explanation for every answer. Dedicated FMGE modules coming soon.",
   },
 ];
 
@@ -81,6 +81,7 @@ export default function Page() {
         title={<>FMGE syllabus, marks <span className="acc">and pattern.</span></>}
         lead="The FMGE bulletin publishes a subject-wise marks blueprint, so this page can show real numbers. Everything below is from the official NBEMS bulletin."
       >
+        <p className="mt-4 text-xs opacity-75">FAQs updated 30 December 2026.</p>
       </ExamHeader>
 
       <ExamBody
