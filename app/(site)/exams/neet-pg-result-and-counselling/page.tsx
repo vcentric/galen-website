@@ -168,6 +168,13 @@ export default function Page() {
             <li>The full All India Quota reservation policy is in the MCC bulletin, not the NBEMS one.</li>
             <li>The bulletin does not give a seat matrix. Look for it on the MCC and state websites.</li>
           </ul>
+
+          <h2>Planning your next attempt or mock cycle?</h2>
+          <p>
+            If you are preparing for the next exam window rather than entering counselling this cycle, build timed section stamina with{" "}
+            <Link href="/exams/neet-pg-mcq-practice">NEET PG MCQ practice</Link> and evaluate study platforms using our checklist on{" "}
+            <Link href="/blog/how-to-choose-a-neet-pg-preparation-app">how to choose a NEET PG preparation app</Link>.
+          </p>
       </ExamBody>
     </div>
   );
