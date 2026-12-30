@@ -56,6 +56,11 @@ export default async function LessonPage({ params }: Params) {
   const siblings = getAllLessons().filter((l) => l.subject === subject && l.isPublished);
   const at = siblings.findIndex((l) => l.topic === topic);
   const related = siblings.length > 1 ? Array.from({ length: Math.min(6, siblings.length - 1) }, (_, i) => siblings[(at + 1 + i) % siblings.length]) : [];
+  const jumpTargets = [
+    { id: "practice-mcqs", label: "MCQs" },
+    { id: "viva-questions", label: "Viva" },
+    { id: "flashcards", label: "Flashcards" },
+  ].filter((j) => lesson.toc.some((t) => t.id === j.id));
 
   return (
     <div className="v2 lesson exam lesson-page">
@@ -113,6 +118,20 @@ export default async function LessonPage({ params }: Params) {
             <dd>6 MCQs · viva · flashcards</dd>
           </div>
         </dl>
+        {jumpTargets.length > 0 && (
+          <nav className="mt-5 flex flex-wrap items-center gap-2 lg:hidden no-print" aria-label="Jump to practice">
+            <span className="mr-1 text-xs font-bold uppercase tracking-wider opacity-70">Jump to:</span>
+            {jumpTargets.map((j) => (
+              <a
+                key={j.id}
+                href={`#${j.id}`}
+                className="inline-flex min-h-9 items-center rounded-full border border-[rgba(46,46,46,0.22)] bg-white px-3.5 py-1.5 text-sm font-bold text-[#2e2e2e] transition-colors hover:border-[#eb602d] hover:text-[#c94d20]"
+              >
+                {j.label}
+              </a>
+            ))}
+          </nav>
+        )}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <p className="lesson-byline">
             {m.authorName}

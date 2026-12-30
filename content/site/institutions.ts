@@ -188,7 +188,7 @@ export const institutionPages: PageSpec[] = [
       { q: "How do we add students and faculty?", a: "Invite them individually or import them by CSV. The required columns are listed in the administration guide." },
       { q: "What is the difference between Super Admin and Secretary roles?", a: "The Super Admin sets up the institute structure, people, settings, and timezone, and views all analytics. The Secretary manages the CBME timetable so class dates and batches stay consistent." },
     ],
-    related: ["/institutions/faculty", "/institutions/vs-lms", "/how-to-use/administration"],
+    related: ["/institutions/faculty", "/institutions/vs-lms", "/blog/ai-for-medical-colleges-india-cbme-implementation-guide", "/how-to-use/administration"],
   },
   {
     slug: "students",

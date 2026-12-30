@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getAllLessons, getAllMcqs, subjectName, SUBJECTS } from "@/lib/learn";
 import { buildMetadata, breadcrumbLd, faqLd, itemListLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
-import { FaqBlock } from "@/app/components/v2/ui";
+import { Breadcrumbs, FaqBlock } from "@/app/components/v2/ui";
 import LessonIndex from "@/app/components/v2/LessonIndex";
 
 const lessons = getAllLessons();
@@ -12,7 +12,7 @@ const totalMcqs = getAllMcqs(true).length;
 const FAQS = [
   {
     q: "What subjects and how many lessons are included on GalenAI Learn?",
-    a: `GalenAI Learn currently includes ${publishedLessons.length} published MBBS lessons across 6 core subjects: Anatomy, Physiology, Biochemistry, Pathology, Microbiology, and Pharmacology. Each lesson focuses on one syllabus topic with diagrams where available, viva questions, and flashcards.`,
+    a: `GalenAI Learn currently includes ${publishedLessons.length} published MBBS notes and lessons across 6 core subjects: Anatomy, Physiology, Biochemistry, Pathology, Microbiology, and Pharmacology. Each lesson focuses on one syllabus topic with diagrams where available, viva questions, and flashcards.`,
   },
   {
     q: "Are the lessons mapped to NMC CBME competencies and do they include MCQs?",
@@ -25,9 +25,9 @@ const FAQS = [
 ];
 
 export const metadata = buildMetadata({
-  title: "Learn: Free MBBS Lessons Mapped to NMC Competencies",
+  title: "Learn: Free MBBS Notes & Lessons Mapped to NMC CBME",
   description:
-    "Free MBBS lessons in anatomy, physiology, biochemistry, pathology, pharmacology and microbiology, with diagrams, MCQs, viva questions and flashcards.",
+    "Free MBBS notes and lessons for Anatomy, Physiology, Biochemistry, Pathology, Microbiology, and Pharmacology, with NMC CBME codes, MCQs, viva, and flashcards.",
   path: "/learn",
   noindex: !lessons.some((l) => l.isPublished),
   image: "/og/learn.png",
@@ -36,23 +36,29 @@ export const metadata = buildMetadata({
 /** /learn hub: every subject that has lessons, with its lesson cards. */
 export default function LearnHub() {
   const subjects = Object.keys(SUBJECTS).filter((s) => lessons.some((l) => l.subject === s));
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Learn", path: "/learn" },
+  ];
   return (
     <div className="v2 lesson">
       <JsonLd
         data={[
-          breadcrumbLd([{ name: "Home", path: "/" }, { name: "Learn", path: "/learn" }]),
-          itemListLd("Free MBBS lessons", lessons.map((l) => ({ name: l.title, path: l.path }))),
+          breadcrumbLd(trail),
+          itemListLd("Free MBBS notes and lessons", lessons.map((l) => ({ name: l.title, path: l.path }))),
           faqLd(FAQS),
         ]}
       />
       <header className="wrap pt-28 pb-10 md:pt-36">
-        <p className="kick">Free MBBS lessons</p>
+        <Breadcrumbs trail={trail} />
+        <p className="kick">Free MBBS notes &amp; lessons</p>
         <h1 className="h1 mt-5 max-w-[16ch]">
           Learn the topic, then <span className="acc">test yourself.</span>
         </h1>
         <p className="lead mt-6">
-          Each lesson covers one topic from the MBBS syllabus, with diagrams where we have a good open one, six MCQs,
-          viva questions and flashcards.{lessons.some((l) => l.reviewedBy) ? " Reviewed by faculty." : ""}
+          {publishedLessons.length} free MBBS notes and lessons across Anatomy, Physiology, Biochemistry, Pathology, Microbiology, and
+          Pharmacology, mapped to NMC CBME competencies with diagrams where available, {totalMcqs} practice MCQs, viva questions, and flashcards.
+          {lessons.some((l) => l.reviewedBy) ? " Reviewed by faculty." : ""}
         </p>
         <p className="mt-4 text-sm font-semibold leading-relaxed" style={{ color: "var(--body)" }}>
           Built for{" "}

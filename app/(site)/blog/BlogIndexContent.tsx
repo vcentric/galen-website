@@ -6,6 +6,7 @@ import BlogCard from "@/app/components/blog/BlogCard";
 import FilterBar from "@/app/components/blog/FilterBar";
 import SearchBar from "@/app/components/blog/SearchBar";
 import Pagination from "@/app/components/blog/Pagination";
+import { Breadcrumbs } from "@/app/components/v2/ui";
 import { searchPosts, paginatePosts, type PostMeta } from "@/lib/blogFilters";
 import { trackEvent } from "@/lib/analytics";
 
@@ -13,12 +14,14 @@ interface BlogIndexContentProps {
   posts: PostMeta[];
   editorsChoice?: PostMeta[];
   initialCategory?: string;
+  trail?: { name: string; path: string }[];
 }
 
 export default function BlogIndexContent({
   posts,
   editorsChoice = [],
   initialCategory = "All",
+  trail,
 }: BlogIndexContentProps) {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [sortOrder, setSortOrder] = useState("latest");
@@ -76,6 +79,7 @@ export default function BlogIndexContent({
   return (
     <div className="v2 lesson">
       <header className="wrap exam-head !pb-8">
+        {trail && <Breadcrumbs trail={trail} />}
         <p className="kick">Articles</p>
         <h1 className="h1 mt-5">
           {selectedCategory !== "All" ? (

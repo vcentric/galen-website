@@ -10,7 +10,7 @@ import { FACULTY_STEPS } from "@/content/site/faculty-steps";
 import { INSTITUTION_PARTS, INSTITUTION_VIDEO } from "@/content/site/institution-parts";
 import VideoLite from "@/app/components/v2/VideoLite";
 import AppScreen from "@/app/components/v2/AppScreen";
-import { FaqBlock, Kicker, Section } from "@/app/components/v2/ui";
+import { Breadcrumbs, FaqBlock, Kicker, Section } from "@/app/components/v2/ui";
 
 /**
  * Institutions home. Blueprint: docs/v2/PAGE_BLUEPRINTS.md section 2.
@@ -104,14 +104,15 @@ const FAQS = [
 ];
 
 export default function InstitutionsPage() {
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "For medical colleges", path: "/institutions" },
+  ];
   return (
     <div className="v2">
       <JsonLd
         data={[
-          breadcrumbLd([
-            { name: "Home", path: "/" },
-            { name: "For medical colleges", path: "/institutions" },
-          ]),
+          breadcrumbLd(trail),
           webAppLd({
             name: "GalenAI for Medical Colleges",
             description:
@@ -128,6 +129,7 @@ export default function InstitutionsPage() {
         <div className="wrap pt-28 pb-16 md:pt-36 md:pb-24">
           <div className="grid items-center gap-14 xl:grid-cols-[32rem_minmax(0,1fr)] xl:gap-12">
             <div>
+              <Breadcrumbs trail={trail} />
               <Kicker>For medical colleges</Kicker>
               <h1 className="h1 mt-5 lg:!text-[clamp(3.5rem,5vw,4.4rem)]">
                 AI for medical

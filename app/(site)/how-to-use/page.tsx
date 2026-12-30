@@ -3,7 +3,7 @@ import { searchIndex } from "@/content/howto";
 import { buildMetadata, breadcrumbLd } from "@/lib/seo";
 import JsonLd from "@/app/components/v2/JsonLd";
 import HowToIndex from "@/app/components/v2/HowToIndex";
-import { Headline, Kicker } from "@/app/components/v2/ui";
+import { Breadcrumbs, Headline, Kicker } from "@/app/components/v2/ui";
 import { CONTACT, LINKS } from "@/lib/site";
 
 export const metadata = buildMetadata({
@@ -25,10 +25,15 @@ const BLURB: Record<string, string> = {
 export default function HowToHub() {
   const index = searchIndex();
   const textOf = (href: string) => index.find((r) => r.href === href)?.text ?? "";
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "How to use", path: "/how-to-use" },
+  ];
   return (
     <div className="v2 lesson">
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "How to use", path: "/how-to-use" }])} />
+      <JsonLd data={breadcrumbLd(trail)} />
       <header className="wrap exam-head !pb-8">
+        <Breadcrumbs trail={trail} />
         <Kicker>Help centre</Kicker>
         <div className="mt-5">
           <Headline text="How to use" accent="GalenAI." />

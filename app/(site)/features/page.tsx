@@ -11,7 +11,7 @@ import type { AppScreenName } from "@/app/components/v2/AppScreen";
 import QrBlock from "@/app/components/v2/QrBlock";
 import StickyMobileCta from "@/app/components/v2/StickyMobileCta";
 import StoreBadges from "@/app/components/v2/StoreBadges";
-import { Kicker } from "@/app/components/v2/ui";
+import { Breadcrumbs, Kicker } from "@/app/components/v2/ui";
 
 export const metadata = buildMetadata({
   title: "Features: AI Tutor, Question Bank, Flashcards",
@@ -89,6 +89,7 @@ export default function FeaturesHub() {
 
       <FeatureIndex groups={groups}>
         <header className="pb-[clamp(3.5rem,9vw,7rem)] pt-28 md:pt-36">
+          <Breadcrumbs trail={trail} />
           {/* The approved line as the headline. Each word jumps to its part of the index. */}
           <h1 className={`${SPACE} text-[clamp(3.75rem,17vw,7rem)] font-bold leading-[0.86] tracking-[-0.055em] xl:text-[8.5rem]`}>
             {CHAPTERS.map((c, i) => (

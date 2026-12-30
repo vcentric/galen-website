@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import TrackedLink from "@/app/components/v2/TrackedLink";
@@ -9,14 +10,18 @@ import JsonLd from "@/app/components/v2/JsonLd";
 import CtaLink from "@/app/components/v2/CtaLink";
 import StickyMobileCta from "@/app/components/v2/StickyMobileCta";
 import StoreBadges from "@/app/components/v2/StoreBadges";
-import TutorDemo from "@/app/components/v2/TutorDemo";
 import HomeHero from "@/app/components/v2/HomeHero";
-import BeatStage, { type Beat } from "@/app/components/v2/BeatStage";
-import LibraryShelf, { type ShelfBook } from "@/app/components/v2/LibraryShelf";
-import ModeExplorer from "@/app/components/v2/ModeExplorer";
+import type { Beat } from "@/app/components/v2/BeatStage";
+import type { ShelfBook } from "@/app/components/v2/LibraryShelf";
 import { FaqBlock, Kicker, Section } from "@/app/components/v2/ui";
 import { getAllLessons, subjectName, SUBJECTS } from "@/lib/learn";
 import { EXAM_PAGES_LIVE } from "@/lib/exams";
+
+// Lazy-load below-the-fold client sections while keeping SSR HTML enabled.
+const TutorDemo = dynamic(() => import("@/app/components/v2/TutorDemo"));
+const BeatStage = dynamic(() => import("@/app/components/v2/BeatStage"));
+const LibraryShelf = dynamic(() => import("@/app/components/v2/LibraryShelf"));
+const ModeExplorer = dynamic(() => import("@/app/components/v2/ModeExplorer"));
 
 export const metadata = buildMetadata({
   title: "GalenAI: AI Tutor and Study App for MBBS Students",

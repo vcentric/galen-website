@@ -54,6 +54,7 @@ export default async function BlogCategoryPage({
         posts={posts}
         editorsChoice={editorsChoice}
         initialCategory={categoryName || "All"}
+        trail={trail}
       />
     </>
   );

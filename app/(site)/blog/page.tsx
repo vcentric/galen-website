@@ -25,7 +25,7 @@ export default async function BlogPage() {
   return (
     <>
       <JsonLd data={[breadcrumbLd(trail), list]} />
-      <BlogIndexContent posts={posts} editorsChoice={editorsChoice} />
+      <BlogIndexContent posts={posts} editorsChoice={editorsChoice} trail={trail} />
     </>
   );
 }

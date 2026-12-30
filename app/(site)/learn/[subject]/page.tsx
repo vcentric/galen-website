@@ -55,6 +55,14 @@ export default async function SubjectHub({ params }: Params) {
   if (!lessons.length) notFound();
   const name = subjectName(subject);
   const subjectMcqs = getAllMcqs(true).filter((q) => q.subject === subject);
+  const mcqCountByPath = new Map<string, number>();
+  for (const q of subjectMcqs) {
+    mcqCountByPath.set(q.lessonPath, (mcqCountByPath.get(q.lessonPath) ?? 0) + 1);
+  }
+  const cbmeRows = lessons
+    .filter((l) => l.isPublished && l.cbmeCodes.length > 0)
+    .slice()
+    .sort((a, b) => (a.cbmeCodes[0] ?? "").localeCompare(b.cbmeCodes[0] ?? "", undefined, { numeric: true }));
   const guides = SUBJECT_GUIDES[subject] ?? [];
   const faqs = buildSubjectFaqs(subject, lessons.length, subjectMcqs.length);
   const trail = [
@@ -88,6 +96,52 @@ export default async function SubjectHub({ params }: Params) {
             <LessonCard key={l.path} lesson={l} />
           ))}
         </div>
+
+        {cbmeRows.length > 0 && (
+          <section className="mt-14" aria-labelledby="cbme-code-index">
+            <h2 id="cbme-code-index" className="h2 !text-[clamp(1.5rem,3vw,2.1rem)] mb-3">
+              NMC CBME competency code <span className="acc">index.</span>
+            </h2>
+            <p className="mb-5 text-[0.95rem] leading-relaxed" style={{ color: "var(--body)" }}>
+              Published {name} lessons mapped to their verbatim NMC CBME competency codes, unit or region, phase, and practice MCQ count.
+            </p>
+            <div className="ltable" tabIndex={0}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">CBME Code(s)</th>
+                    <th scope="col">Lesson</th>
+                    <th scope="col">Unit / Region</th>
+                    <th scope="col">Phase</th>
+                    <th scope="col">MCQs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cbmeRows.map((l) => (
+                    <tr key={l.path}>
+                      <td>
+                        <code className="font-mono text-[0.875rem] font-semibold text-[#2e2e2e] whitespace-nowrap">
+                          {l.cbmeCodes.join(", ")}
+                        </code>
+                      </td>
+                      <td>
+                        <Link
+                          href={l.path}
+                          className="font-semibold text-[#2e2e2e] underline decoration-[#eb602d] decoration-2 underline-offset-4 hover:text-[#c94d20]"
+                        >
+                          {l.title}
+                        </Link>
+                      </td>
+                      <td>{l.region || "-"}</td>
+                      <td className="whitespace-nowrap">{l.phase || "-"}</td>
+                      <td className="whitespace-nowrap">{mcqCountByPath.get(l.path) ?? 0}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         <div className="lesson-appcard tone-dark mt-12">
           <p className="h3">

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "./v2.css";
-@import "./how-to.css";
 
 /* ═══════════════════════════════════════════
    DESIGN SYSTEM TOKENS
@@ -48,7 +47,6 @@
   font-weight: 400;
   color: var(--color-text-primary);
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
@@ -89,6 +87,10 @@ body {
 /* ── Global Typography Hierarchy ── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-space-var), sans-serif;  /* Space Grotesk */
+}
+
+h1, h2, .h1, .h2 {
+  text-rendering: optimizeLegibility;
 }
 
 button,

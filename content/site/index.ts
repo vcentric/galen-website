@@ -67,6 +67,7 @@ const BESPOKE_LABELS: Record<string, string> = {
   "/blog/why-generic-chatbots-fall-short-in-medicine-and-what-a-curriculum-aligned-ai-companion-does-differently": "Why Generic Chatbots Fall Short in Medicine",
   "/blog/high-yield-biochemistry-and-physiology-for-mbbs-and-neet-pg": "High-Yield Biochemistry & Physiology Notes",
   "/blog/anatomy-paper-cbme-style-seven-university-study": "Seven-University Anatomy CBME Paper Study",
+  "/blog/ai-for-medical-colleges-india-cbme-implementation-guide": "AI for Medical Colleges in India: CBME Guide",
 };
 
 /** Human label for an internal path, for related-link lists. */
