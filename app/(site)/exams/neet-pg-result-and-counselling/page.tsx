@@ -39,6 +39,18 @@ const FAQS = [
     q: "Which medical institutes are outside NEET PG counselling?",
     a: "Centralised MD and MS admission through NEET PG does not cover AIIMS New Delhi and other AIIMS, PGIMER Chandigarh, JIPMER Puducherry, NIMHANS Bengaluru, and Sree Chitra Tirunal Institute, which admit through their own entrance exam.",
   },
+  {
+    q: "Is 42,000 a good rank in NEET PG?",
+    a: "Whether a rank of 42,000 is good in NEET PG depends on your category, whether you are open to para-clinical or pre-clinical branches alongside clinical options, and which counselling pools you qualify for (50% All India Quota, deemed and central universities, state quota, in-service seats, or open DNB). Because the seat matrix, candidate pool, and round-by-round closing ranks change every cycle, check the current MCC (mcc.nic.in) and state counselling bulletins for official allotment data.",
+  },
+  {
+    q: "Is 35,000 a good rank in NEET PG?",
+    a: "A rank of 35,000 cannot be judged in isolation because allotment depends on your category, clinical versus para-clinical branch preferences, and eligibility across 50% All India Quota, deemed and central universities, state quota, in-service seats, and open DNB pools. Since the seat matrix and closing ranks shift each year, review the official MCC (mcc.nic.in) and state counselling bulletins for the current cycle.",
+  },
+  {
+    q: "What does the 50th percentile mean in NEET PG?",
+    a: "In NEET PG, the 50th percentile means your total score is equal to or higher than that of 50% of all candidates who appeared, worked out using the NBEMS formula on this page. It is a relative standing, not 50% of the total raw marks. Per the 2026 NBEMS bulletin, the 50th percentile is the qualifying percentile for General and EWS candidates, and qualifying alone does not guarantee a seat.",
+  },
 ];
 
 export default function Page() {
@@ -53,7 +65,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-15" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-30" }),
           webAppLd({
             name: "NEET PG Percentile Calculator",
             description: DESCRIPTION,
@@ -70,7 +82,7 @@ export default function Page() {
         lead="Your score becomes a rank and a percentile. Then a different body takes over. This page explains both, using only what the NBEMS bulletin says."
       >
         <StatusBanner checked={NEET_PG_LAST_CHECKED} />
-        <p className="text-xs opacity-75">Interactive percentile calculator updated 15 December 2026.</p>
+        <p className="text-xs opacity-75">Interactive percentile calculator updated 30 December 2026.</p>
       </ExamHeader>
 
       <ExamBody

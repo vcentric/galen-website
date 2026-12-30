@@ -41,6 +41,7 @@ export const SUBJECT_GUIDES: Record<string, { href: string; label: string }[]> =
     { href: "/blog/brain-stem-cerebellum-and-spinal-cord-neuroanatomy-notes", label: "Brain Stem, Cerebellum & Spinal Cord Neuroanatomy Notes" },
     { href: "/blog/larynx-pharynx-and-thoracic-duct-anatomy-notes", label: "Larynx, Pharynx & Thoracic Duct Anatomy Notes" },
     { href: "/blog/lumbar-plexus-and-sacral-plexus-anatomy-notes", label: "Lumbar & Sacral Plexus Anatomy Notes" },
+    { href: "/blog/nmc-cbme-anatomy-competency-codes-revision-map", label: "NMC CBME Anatomy Competency Codes: Revision Map" },
   ],
   biochemistry: [
     { href: "/blog/beta-oxidation-and-cholesterol-synthesis-biochemistry-notes", label: "Beta-Oxidation and Cholesterol Synthesis: High-Yield Biochemistry Notes for MBBS" },

@@ -45,6 +45,18 @@ const FAQS = [
     q: "How are the 300 marks divided across FMGE subjects?",
     a: "The official NBEMS blueprint allocates 100 marks to pre-clinical and para-clinical subjects (Anatomy 17, Physiology 17, Biochemistry 17, Pathology 13, Microbiology 13, Pharmacology 13, Forensic Medicine 10) and 200 marks to clinical subjects.",
   },
+  {
+    q: "Is FMGE MCQ based?",
+    a: "Yes. Per the NBEMS FMGE June 2026 bulletin, FMGE is a computer-based exam of 300 multiple choice questions (MCQs), each with 4 options in English only. It is held on a single day in two parts of 150 questions and 150 minutes each, with no negative marking.",
+  },
+  {
+    q: "What is the difference between FMGE Part I and Part II?",
+    a: "Both parts belong to the same single-day 300-MCQ paper, with 150 questions and 150 minutes in each part separated by a scheduled break (for the June 2026 session, Part I ran from 9:00 AM to 11:30 AM and Part II from 2:00 PM to 4:30 PM). Each part is split into timed sections that lock once time ends, so you cannot return to an earlier section. NBEMS does not publish part-wise marks; only the combined pass or fail result is shown, with at least 150 out of 300 required to pass.",
+  },
+  {
+    q: "Where can I practise free FMGE MCQs?",
+    a: "You can start with GalenAI's free practice questions at /exams/neet-pg-mcq-practice, which cover NMC MBBS subjects shared with the FMGE syllabus, with an explanation for every answer. Dedicated FMGE modules coming soon.",
+  },
 ];
 
 export default function Page() {
@@ -59,7 +71,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-11" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-30" }),
           faqLd(FAQS),
         ]}
       />
@@ -142,7 +154,7 @@ export default function Page() {
           </ul>
           <p>
             See how <Link href="/for/fmge">GalenAI for FMGE</Link> fits your study plan, test yourself with the{" "}
-            <Link href="/exams/neet-pg-mcq-practice">practice questions</Link>, or{" "}
+            <Link href="/exams/neet-pg-mcq-practice">practice questions</Link> (dedicated FMGE modules coming soon), or{" "}
             <AppLink intent="download" source="exam_fmge_syllabus_and_pattern_inline">get the app</AppLink>.
           </p>
       </ExamBody>

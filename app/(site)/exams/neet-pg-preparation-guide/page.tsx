@@ -40,6 +40,14 @@ const FAQS = [
     a: "Seven months sits between the 9-month and 6-month tracks in the timeline table on this page. If you already have a baseline pass of MBBS subjects from classes or internship, use the remaining months to move quickly into mixed practice questions, keep an error log, and sit full 180-question mocks respecting the five 42-minute timed sections so pacing and recall sharpen before exam day.",
   },
   {
+    q: "Is 6 months enough for NEET PG preparation?",
+    a: "Six months matches the 6-month column of the timeline table on this page. Focus on a faster second pass across subjects, make practice questions most of your day, keep an error log, and start full-length mock tests every two weeks in the real format (five timed blocks of 36 questions and 42 minutes each).",
+  },
+  {
+    q: "Is 3 months enough to crack NEET PG?",
+    a: "Three months matches the 3-month revision track in the timeline table on this page, which is designed for revision rather than starting every subject from scratch. Sit full-length mocks every week, spend as long analysing each mock as on taking it, revise from your error log and flashcards, and stop starting new resources.",
+  },
+  {
     q: "How should I practise mock tests for NEET PG?",
     a: "Sit the full 180-question paper in 3.5 hours following the five 42-minute timed sections, then sort every wrong or skipped question into did not know, forgot, misread, or ran out of time.",
   },
@@ -57,7 +65,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-29" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-30" }),
           faqLd(FAQS),
         ]}
       />
@@ -68,7 +76,7 @@ export default function Page() {
         lead="A practical plan for where to begin, what to do at each stage, and how to study each topic. The exam facts come from the NBEMS bulletin. The study advice is general guidance, not an official recommendation."
       >
         <StatusBanner checked={NEET_PG_LAST_CHECKED} />
-        <p className="mt-2 text-xs opacity-75">Study guide updated 29 December 2026.</p>
+        <p className="mt-2 text-xs opacity-75">Study guide updated 30 December 2026.</p>
       </ExamHeader>
 
       <ExamBody

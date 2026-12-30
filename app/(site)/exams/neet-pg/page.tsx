@@ -33,6 +33,14 @@ const FAQS = [
     a: `NBEMS publishes official exam dates and information bulletins on natboard.edu.in. As of ${NEET_PG_LAST_CHECKED}, NBEMS has not released an official exam date or bulletin for NEET PG 2027.`,
   },
   {
+    q: "Will there be NEET PG in 2027?",
+    a: `As of ${NEET_PG_LAST_CHECKED}, NBEMS has not published the NEET PG 2027 notification or information bulletin on natboard.edu.in. Wait for official announcements directly from NBEMS on natboard.edu.in for confirmation and schedule details.`,
+  },
+  {
+    q: "When will the NEET PG 2027 exam date be announced?",
+    a: `As of ${NEET_PG_LAST_CHECKED}, NBEMS has not announced the NEET PG 2027 exam date or bulletin release date on natboard.edu.in. For reference, the 2026 exam was held on 30 August with applications in July; avoid planning around unofficial dates.`,
+  },
+  {
     q: "What courses does NEET PG cover?",
     a: "According to the 2026 NBEMS bulletin, NEET PG is the single eligibility-cum-ranking exam for MD, MS and PG Diploma seats, Post MBBS DNB, direct 6-year DrNB and NBEMS Post MBBS Diploma courses.",
   },
@@ -61,7 +69,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-11-15" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-30" }),
           faqLd(FAQS),
         ]}
       />
