@@ -8,7 +8,7 @@ import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 const path = "/exams/neet-pg-preparation-guide";
 const TITLE = "How to Start NEET PG Preparation: Monthly Plan";
 const DESCRIPTION =
-  "Where to start NEET PG preparation: a plan for 12, 9, 6, 3 and 1 months left, a study loop for each topic, a sample week, a mock test routine and common mistakes.";
+  "Start NEET PG preparation with a 12, 9, 6, 3, and 1-month plan, a per-topic study loop, a sample week, a mock test routine, and mistakes to avoid.";
 
 export const metadata = buildMetadata({
   title: TITLE,

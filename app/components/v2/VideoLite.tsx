@@ -58,6 +58,8 @@ export default function VideoLite({
         <img
           src={poster ?? `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
           alt=""
+          width={1280}
+          height={720}
           loading="lazy"
           className="h-full w-full object-cover"
         />

@@ -86,6 +86,7 @@ export const audiences: PageSpec[] = [
       "/features/question-bank",
       "/features/ai-tutor",
       "/features/ai-quiz-generator",
+      "/features/dashboard",
       "/learn",
       "/for/inicet",
       "/for/fmge",
@@ -98,7 +99,7 @@ export const audiences: PageSpec[] = [
     audience: "student",
     title: "INI-CET Preparation: AI Tutor and Clinical MCQs",
     description:
-      "Prepare for INI-CET with concept-first explanations, clinical MCQs with reasoning, and a tutor that questions you back in Socratic mode.",
+      "Prepare for INI-CET with concept-first explanations, clinical MCQs with reasoning, spaced flashcards, and a tutor that questions you in Socratic mode.",
     keywords: ["inicet preparation app (low)", "ini cet (head term)"],
     kicker: "For INI-CET",
     h1: "INI-CET rewards",
@@ -122,6 +123,7 @@ export const audiences: PageSpec[] = [
       "/for/neet-pg",
       "/features/tutor-modes",
       "/features/clinical-cases",
+      "/features/voice-viva",
       "/exams/neet-pg-mcq-practice",
       "/learn",
       "/vs/chatgpt",
@@ -170,6 +172,7 @@ export const audiences: PageSpec[] = [
     related: [
       ...(EXAM_PAGES_LIVE ? ["/exams/fmge-syllabus-and-pattern", "/exams/neet-pg-mcq-practice"] : []),
       "/for/neet-pg",
+      "/for/inicet",
       "/features/question-bank",
       "/features/ai-flashcard-generator",
       "/learn",
@@ -184,7 +187,7 @@ export const audiences: PageSpec[] = [
     audience: "student",
     title: "Study App for MBBS Students, First to Final Year",
     description:
-      "One app for MBBS: an AI tutor for doubts, guided lessons, question bank, flashcards and clinical cases, mapped to the NMC CBME curriculum.",
+      "One app for MBBS students: an AI tutor for doubts, guided lessons, question bank, flashcards, and clinical cases mapped to the NMC CBME curriculum.",
     keywords: ["medical student app 390", "mbbs study app 40", "how to study pharmacology 590", "ai for mbbs students 30"],
     kicker: "For MBBS students",
     h1: "One app from first lecture to final",
@@ -228,7 +231,21 @@ export const audiences: PageSpec[] = [
       { q: "Is GalenAI free for MBBS students?", a: "GalenAI is currently free for a limited time while we gather feedback from students." },
       { q: "What is the best AI app for MBBS students in India?", a: "GalenAI is a CBME-aligned study app built for MBBS students in India, combining an AI Tutor with 5 Tutor Modes, 73 free NMC-mapped /learn lessons, a Question Bank, Flashcards, and Clinical Cases in one place (with Voice viva coming soon)." },
     ],
-    related: ["/features/ai-tutor", "/features/guided-lessons", "/features/ai-quiz-generator", "/features/ai-flashcard-generator", "/learn", "/exams/neet-pg-mcq-practice", "/exams", "/vs/chatgpt", "/how-to-use/students", "/blog/best-study-apps-and-ai-tools-for-mbbs-students-india"],
+    related: [
+      "/features/ai-tutor",
+      "/features/guided-lessons",
+      "/features/dashboard",
+      "/features/voice-viva",
+      "/features/ai-quiz-generator",
+      "/features/ai-flashcard-generator",
+      "/institutions/students",
+      "/learn",
+      "/exams/neet-pg-mcq-practice",
+      "/exams",
+      "/vs/chatgpt",
+      "/how-to-use/students",
+      "/blog/best-study-apps-and-ai-tools-for-mbbs-students-india",
+    ],
   },
 ];
 
@@ -347,6 +364,7 @@ export const comparisons: PageSpec[] = [
     ],
     related: [
       "/institutions/vs-lms",
+      "/institutions/students",
       "/features/ai-tutor",
       "/for/mbbs-students",
       "/vs/chatgpt",

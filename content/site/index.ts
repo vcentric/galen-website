@@ -42,6 +42,8 @@ export const HOW_TO_LIVE = true;
 const BESPOKE_LABELS: Record<string, string> = {
   "/": "GalenAI for students",
   "/institutions": "GalenAI for medical colleges",
+  "/institutions/book-demo": "Book a college demo",
+  "/contact": "Contact GalenAI",
   "/features": "All features",
   "/how-to-use": "How to use GalenAI",
   "/learn": "Free MBBS lessons",

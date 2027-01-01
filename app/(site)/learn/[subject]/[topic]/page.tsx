@@ -24,14 +24,21 @@ export async function generateMetadata({ params }: Params) {
   const lesson = getLesson(subject, topic);
   if (!lesson) return {};
   const m = lesson.meta;
-  return buildMetadata({
-    title: (m.metaTitle || m.title).replace(/\s*\|\s*GalenAI\s*$/, ""),
+  // Long titles keep their full wording without the brand suffix (matching blog/[slug]), capped at 60 chars.
+  const rawBase = (m.metaTitle || m.title).replace(/\s*\|\s*GalenAI\s*$/, "").trim();
+  const base =
+    rawBase.length > 60
+      ? rawBase.slice(0, 60).replace(/\s+\S*$/, "").replace(/[,:;&-]+$/, "").trim()
+      : rawBase;
+  const md = buildMetadata({
+    title: base,
     description: m.metaDescription,
     path: m.path,
     type: "article",
     noindex: !m.isPublished,
     image: firstImage(lesson.html) ?? "/og/learn.png",
   });
+  return base.length > 50 ? { ...md, title: { absolute: base } } : md;
 }
 
 /** First figure in the lesson, used for the social preview and the structured data. */

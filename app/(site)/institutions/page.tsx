@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import TrackedLink from "@/app/components/v2/TrackedLink";
-import { breadcrumbLd, faqLd, videoLd, webAppLd } from "@/lib/seo";
+import { breadcrumbLd, buildMetadata, faqLd, itemListLd, videoLd, webAppLd } from "@/lib/seo";
 import { CONTACT, LINKS, SITE } from "@/lib/site";
 import JsonLd from "@/app/components/v2/JsonLd";
 import CtaLink from "@/app/components/v2/CtaLink";
@@ -14,9 +14,16 @@ import { Breadcrumbs, FaqBlock, Kicker, Section } from "@/app/components/v2/ui";
 
 /**
  * Institutions home. Blueprint: docs/v2/PAGE_BLUEPRINTS.md section 2.
- * Metadata comes from institutions/layout.tsx.
  * Wording: BMC briefing note, vs-LMS comparison, brochure, deck slides 2, 3, 6.
  */
+
+export const metadata = buildMetadata({
+  title: "AI Medical Education Platform India: NMC CBME",
+  description:
+    "AI medical education platform for Indian medical colleges delivering NMC CBME: faculty-reviewed lessons, slides, assessments, analytics, and student tutor.",
+  path: "/institutions",
+  image: "/og/institutions.png",
+});
 
 const VIDEO = INSTITUTION_VIDEO;
 
@@ -84,7 +91,51 @@ const PART_ART = [
   </div>,
 ];
 
+const PLATFORM_ROWS = [
+  {
+    role: "Faculty",
+    workflow: "Upload departmental references and notes to the AI Workspace, generate drafts, edit, and publish to the class calendar. AI drafts. Faculty review.",
+    outputs: "CBME lessons (Must, Good, Nice to know), PPTX lecture slides, SGD cases, mind maps, flashcards, competency-based assessments",
+    href: "/institutions/faculty",
+    label: "Faculty workspace",
+  },
+  {
+    role: "Students",
+    workflow: "Open faculty-published lessons on the college calendar and ask doubts in the AI tutor grounded in approved references with sources shown.",
+    outputs: "Referenced tutor answers (Explain, Socratic, Case-based, Quick Q&A, Auto), clinical cases, question bank, spaced flashcards, competency progress",
+    href: "/institutions/students",
+    label: "Student app",
+  },
+  {
+    role: "Administration & MEU",
+    workflow: "Set up courses, years, batches, and Super Admin or Secretary roles; validate and manage the CBME timetable in one place.",
+    outputs: "Cohort analytics, lessons delivered vs. plan, results per student and competency, CO and PO outcomes, audit-ready CBME reports",
+    href: "/institutions/administration",
+    label: "Administration & reports",
+  },
+  {
+    role: "Existing LMS & setup",
+    workflow: "Bring existing LMS content across on an agreed plan after deployment begins, so prior faculty materials keep working.",
+    outputs: "Imported lessons, materials, and videos serving as sources for the AI tutor and faculty workspace",
+    href: "/institutions/integrations",
+    label: "LMS integrations",
+  },
+];
+
+const INSTITUTION_LINKS = [
+  { name: "Faculty AI Workspace", path: "/institutions/faculty" },
+  { name: "Administration and CBME reports", path: "/institutions/administration" },
+  { name: "Student app for colleges", path: "/institutions/students" },
+  { name: "GalenAI vs medical college LMS", path: "/institutions/vs-lms" },
+  { name: "LMS content integrations", path: "/institutions/integrations" },
+  { name: "Book a college demo", path: "/institutions/book-demo" },
+];
+
 const FAQS = [
+  {
+    q: "What makes GalenAI an AI medical education platform for Indian medical colleges?",
+    a: "GalenAI connects three roles around the NMC CBME curriculum: a faculty AI Workspace (faculty.galenai.io) for drafting and reviewing lessons, slides, SGD cases, mind maps, flashcards, and competency-based assessments from faculty references; a student app grounded in approved references; and administration views for lesson delivery, results per student and competency, and CO/PO outcomes. GalenAI holds an MoU with St. John's Medical College, Bengaluru, and has 2,000+ students signed up.",
+  },
   {
     q: "Does AI-generated content reach students automatically?",
     a: "No. AI produces a draft from the faculty member's own references. It reaches students only after the faculty member reviews, edits and publishes it.",
@@ -114,11 +165,12 @@ export default function InstitutionsPage() {
         data={[
           breadcrumbLd(trail),
           webAppLd({
-            name: "GalenAI for Medical Colleges",
+            name: "GalenAI: AI Medical Education Platform for Indian Medical Colleges",
             description:
-              "GalenAI brings students, faculty and college administration onto one platform built around the NMC CBME framework. Students learn smarter. Faculty teach easier.",
+              "AI medical education platform for Indian medical colleges delivering NMC CBME: faculty-reviewed lessons, slides, assessments, analytics, and student tutor.",
             path: "/institutions",
           }),
+          itemListLd("GalenAI for Medical Colleges", INSTITUTION_LINKS),
           faqLd(FAQS),
           videoLd(VIDEO),
         ]}
@@ -130,13 +182,18 @@ export default function InstitutionsPage() {
           <div className="grid items-center gap-14 xl:grid-cols-[32rem_minmax(0,1fr)] xl:gap-12">
             <div>
               <Breadcrumbs trail={trail} />
-              <Kicker>For medical colleges</Kicker>
+              <Kicker>For medical colleges in India</Kicker>
               <h1 className="h1 mt-5 lg:!text-[clamp(3.5rem,5vw,4.4rem)]">
                 AI for medical
                 <br />
                 <span className="acc">colleges.</span>
               </h1>
               <p className="h3 mt-6 !text-[clamp(1.15rem,2vw,1.35rem)] opacity-90">{SITE.subTagline}</p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed opacity-85">
+                An AI medical education platform for Indian medical colleges delivering NMC CBME: faculty-reviewed
+                lessons, slides, SGD cases, mind maps, flashcards, and assessments, paired with a student tutor grounded
+                in approved references.
+              </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <CtaLink intent="faculty-live" source="inst_hero" />
                 <CtaLink intent="demo" source="inst_hero" variant="ghost" />
@@ -318,6 +375,55 @@ export default function InstitutionsPage() {
           <p className="mt-1" style={{ color: "var(--body)" }}>
             Every output stays with your faculty.
           </p>
+        </div>
+      </Section>
+
+      {/* 5b. Structured capability matrix for Indian medical colleges (sole-truth summary) */}
+      <Section id="platform">
+        <Kicker>Platform overview</Kicker>
+        <h2 className="h2 mt-5 max-w-4xl">
+          An AI medical education platform built for <span className="acc">NMC CBME.</span>
+        </h2>
+        <p className="lead mt-4 max-w-3xl">
+          One connected platform for Indian medical colleges: faculty review and publish every resource, students learn
+          from approved references, and administration tracks CBME delivery competency by competency.
+        </p>
+        <div className="mt-10 overflow-x-auto">
+          <table className="w-full min-w-[680px] border-collapse text-left text-[0.95rem]">
+            <thead>
+              <tr className="border-b-2" style={{ borderColor: "var(--rule)" }}>
+                <th scope="col" className="py-3 pr-6 font-semibold">Role</th>
+                <th scope="col" className="py-3 pr-6 font-semibold">How it works</th>
+                <th scope="col" className="py-3 pr-6 font-semibold">Live outputs</th>
+                <th scope="col" className="py-3 font-semibold">Explore</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PLATFORM_ROWS.map((row) => (
+                <tr key={row.role} className="border-b align-top" style={{ borderColor: "var(--rule)" }}>
+                  <th scope="row" className="py-4 pr-6 font-semibold whitespace-nowrap">{row.role}</th>
+                  <td className="py-4 pr-6" style={{ color: "var(--body)" }}>{row.workflow}</td>
+                  <td className="py-4 pr-6" style={{ color: "var(--body)" }}>{row.outputs}</td>
+                  <td className="py-4 whitespace-nowrap">
+                    <Link href={row.href} className="vs-link">
+                      {row.label} <span aria-hidden>→</span>
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm" style={{ color: "var(--body)" }}>
+          <Link href="/institutions/vs-lms" className="vs-link">
+            GalenAI vs medical college LMS <span aria-hidden>→</span>
+          </Link>
+          <Link href="/institutions/book-demo" className="vs-link">
+            Book a college demo <span aria-hidden>→</span>
+          </Link>
+          <a href={LINKS.faculty} rel="noopener" className="vs-link">
+            Open faculty.galenai.io <span aria-hidden>↗</span>
+          </a>
         </div>
       </Section>
 

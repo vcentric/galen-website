@@ -12,10 +12,10 @@ const BlogCard = ({ post }: BlogCardProps) => {
       <span className="post-cover">
         {post.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.coverImage} alt="" loading="lazy" />
+          <img src={post.coverImage} alt="" width={1200} height={630} loading="lazy" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/galenai-icon.webp" alt="" className="post-cover-blank" />
+          <img src="/galenai-icon.webp" alt="" width={1024} height={1024} className="post-cover-blank" />
         )}
       </span>
       <span className="post-cat">{post.category}</span>
