@@ -51,7 +51,7 @@ const EXAM_LAST_MOD: Record<string, string> = {
   "/exams/neet-pg-exam-pattern-and-syllabus": "2026-11-15",
   "/exams/neet-pg-test-day-guide": "2026-12-11",
   "/exams/neet-pg-result-and-counselling": "2026-12-30",
-  "/exams/neet-pg-preparation-guide": "2026-12-30",
+  "/exams/neet-pg-preparation-guide": "2027-01-01",
   "/exams/neet-pg-mcq-practice": "2027-01-01",
   "/exams/fmge-syllabus-and-pattern": "2027-01-01",
 };
