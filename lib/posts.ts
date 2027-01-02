@@ -187,6 +187,7 @@ function toMeta(slug: string, entry: PostEntry, html: string): PostMeta {
     authorRole: entry.author_role ?? "",
     authorType: entry.author_type,
     date: entry.publish_date ?? "",
+    updatedDate: entry.updated_date ?? "",
     readingTime: entry.read_time_minutes ?? computeReadingTime(html),
     isEditorsChoice: entry.is_editors_choice,
     isPublished: entry.is_published,

@@ -38,7 +38,14 @@ export async function generateMetadata({ params }: Params) {
     noindex: !m.isPublished,
     image: firstImage(lesson.html) ?? "/og/learn.png",
   });
-  return base.length > 50 ? { ...md, title: { absolute: base } } : md;
+  return base.length > 50
+    ? {
+        ...md,
+        title: { absolute: base },
+        openGraph: { ...md.openGraph, title: base },
+        twitter: { ...md.twitter, title: base },
+      }
+    : md;
 }
 
 /** First figure in the lesson, used for the social preview and the structured data. */

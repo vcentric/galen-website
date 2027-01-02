@@ -28,7 +28,7 @@ const STATIC_LAST_MOD: Record<string, string> = {
   "/terms": "2026-11-20",
   "/features": "2026-12-29",
   "/how-to-use": "2026-12-29",
-  "/contact": "2027-01-01",
+  "/contact": "2026-12-29",
 };
 
 const specLastMod = (path: string): Date => {
@@ -38,11 +38,6 @@ const specLastMod = (path: string): Date => {
   }
   return DEFAULT_CONTENT_UPDATED;
 };
-
-const HOW_TO_UPDATED_PHASE_10 = new Set([
-  "/how-to-use/students/ai-tutor",
-  "/how-to-use/students/question-bank",
-]);
 
 const EXAM_LAST_MOD: Record<string, string> = {
   "/exams": "2026-12-26",
@@ -65,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPostsMeta();
   const url = (path: string) => `${SITE.url}${path}`;
   const blogLastMod = maxDate(
-    posts.map((p) => p.date),
+    posts.map((p) => p.updatedDate || p.date),
     new Date("2026-12-30"),
   );
 
@@ -90,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const howToEntries: MetadataRoute.Sitemap = HOW_TO_LIVE
     ? howToPaths().map((p) => ({
         url: url(p),
-        lastModified: new Date(HOW_TO_UPDATED_PHASE_10.has(p) ? "2027-01-01" : "2026-12-26"),
+        lastModified: new Date("2026-12-26"),
         changeFrequency: "monthly",
         priority: 0.5,
       }))
@@ -135,7 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: url(`/blog/${post.slug}`),
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updatedDate || post.date),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -145,7 +140,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categoryEntries: MetadataRoute.Sitemap = activeCategories.map((category) => ({
     url: url(`/blog/category/${getCategorySlug(category)}`),
     lastModified: maxDate(
-      posts.filter((p) => p.category === category).map((p) => p.date),
+      posts.filter((p) => p.category === category).map((p) => p.updatedDate || p.date),
       blogLastMod,
     ),
     changeFrequency: "weekly",

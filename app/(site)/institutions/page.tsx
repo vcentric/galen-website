@@ -134,7 +134,7 @@ const INSTITUTION_LINKS = [
 const FAQS = [
   {
     q: "What makes GalenAI an AI medical education platform for Indian medical colleges?",
-    a: "GalenAI connects three roles around the NMC CBME curriculum: a faculty AI Workspace (faculty.galenai.io) for drafting and reviewing lessons, slides, SGD cases, mind maps, flashcards, and competency-based assessments from faculty references; a student app grounded in approved references; and administration views for lesson delivery, results per student and competency, and CO/PO outcomes. GalenAI holds an MoU with St. John's Medical College, Bengaluru, and has 2,000+ students signed up.",
+    a: "GalenAI connects three roles around the NMC CBME curriculum: a faculty AI Workspace (faculty.galenai.io) for drafting and reviewing lessons, slides, SGD cases, mind maps, flashcards, and competency-based assessments from faculty references; a student app grounded in approved references; and administration views for lesson delivery, results per student and competency, and CO/PO outcomes. GalenAI holds an MoU with St. John's Medical College, Bengaluru, and has 2,000+ students signed up at launch.",
   },
   {
     q: "Does AI-generated content reach students automatically?",

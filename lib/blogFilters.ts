@@ -17,6 +17,7 @@ export interface PostMeta {
   authorRole: string;
   authorType: string;
   date: string;
+  updatedDate: string;
   readingTime: number;
   isEditorsChoice: boolean;
   isPublished: boolean;
