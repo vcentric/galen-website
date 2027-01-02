@@ -8,7 +8,7 @@ import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 const path = "/exams/neet-pg-preparation-guide";
 const TITLE = "How to Start NEET PG Preparation: Monthly Plan";
 const DESCRIPTION =
-  "Where to start NEET PG preparation: a plan for 12, 9, 6, 3 and 1 months left, a study loop for each topic, a sample week, a mock test routine and common mistakes.";
+  "Start NEET PG preparation with a 12, 9, 6, 3, and 1-month plan, a per-topic study loop, a sample week, a mock test routine, and mistakes to avoid.";
 
 export const metadata = buildMetadata({
   title: TITLE,
@@ -65,7 +65,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-30" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2027-01-01" }),
           faqLd(FAQS),
         ]}
       />
@@ -76,7 +76,7 @@ export default function Page() {
         lead="A practical plan for where to begin, what to do at each stage, and how to study each topic. The exam facts come from the NBEMS bulletin. The study advice is general guidance, not an official recommendation."
       >
         <StatusBanner checked={NEET_PG_LAST_CHECKED} />
-        <p className="mt-2 text-xs opacity-75">Study guide updated 30 December 2026.</p>
+        <p className="mt-2 text-xs opacity-75">Study guide updated 1 January 2027.</p>
       </ExamHeader>
 
       <ExamBody
@@ -132,6 +132,10 @@ export default function Page() {
             time-locked section pacing advice, see our{" "}
             <Link href="/blog/neet-pg-2027-exam-date-pattern-and-preparation-timeline">
               NEET PG 2027 exam date, pattern, and preparation timeline
+            </Link>
+            . Preparing alongside hospital rotations? See our{" "}
+            <Link href="/blog/neet-pg-preparation-during-internship-schedule">
+              NEET PG preparation during internship schedule
             </Link>
             .
           </p>

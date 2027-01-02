@@ -25,7 +25,7 @@ const FAQS = [
 ];
 
 export const metadata = buildMetadata({
-  title: "Learn: Free MBBS Notes & Lessons Mapped to NMC CBME",
+  title: "Learn: Free MBBS Notes & NMC CBME Lessons",
   description:
     "Free MBBS notes and lessons for Anatomy, Physiology, Biochemistry, Pathology, Microbiology, and Pharmacology, with NMC CBME codes, MCQs, viva, and flashcards.",
   path: "/learn",

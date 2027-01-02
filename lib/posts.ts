@@ -4,6 +4,7 @@ import { createReader } from "@keystatic/core/reader";
 import Markdoc, { type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import keystaticConfig from "@/keystatic.config";
 import type { PostMeta } from "./blogFilters";
+import { publicImageSize } from "./imageSize";
 
 // Reads Keystatic content straight from the filesystem at build/request time.
 // Server-only — never import this from a client component.
@@ -77,8 +78,18 @@ const markdocConfig: Config = {
       },
       transform(node: Node, config: Config): RenderableTreeNode {
         const a = node.transformAttributes(config);
+        const size = typeof a.src === "string" ? publicImageSize(a.src) : null;
         const kids: RenderableTreeNode[] = [
-          new Markdoc.Tag("img", { src: a.src, alt: a.alt, loading: "lazy" }, []),
+          new Markdoc.Tag(
+            "img",
+            {
+              src: a.src,
+              alt: a.alt,
+              loading: "lazy",
+              ...(size ? { width: size.width, height: size.height } : {}),
+            },
+            []
+          ),
         ];
         if (a.caption || a.source) {
           const cap: RenderableTreeNode[] = [];
@@ -176,6 +187,7 @@ function toMeta(slug: string, entry: PostEntry, html: string): PostMeta {
     authorRole: entry.author_role ?? "",
     authorType: entry.author_type,
     date: entry.publish_date ?? "",
+    updatedDate: entry.updated_date ?? "",
     readingTime: entry.read_time_minutes ?? computeReadingTime(html),
     isEditorsChoice: entry.is_editors_choice,
     isPublished: entry.is_published,

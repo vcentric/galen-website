@@ -54,6 +54,10 @@ const FAQS = [
     a: "Both parts belong to the same single-day 300-MCQ paper, with 150 questions and 150 minutes in each part separated by a scheduled break (for the June 2026 session, Part I ran from 9:00 AM to 11:30 AM and Part II from 2:00 PM to 4:30 PM). Each part is split into timed sections that lock once time ends, so you cannot return to an earlier section. NBEMS does not publish part-wise marks; only the combined pass or fail result is shown, with at least 150 out of 300 required to pass.",
   },
   {
+    q: "When is the last date to apply for the NMC Eligibility Certificate for FMGE?",
+    a: "Under NMC Public Notice R.15015/(Gen.)(34)/2024-Regn (EMRB), the online Eligibility Certificate application window runs from 7 December 2026 (10:00 AM) to 6 January 2027 (6:00 PM) at application.nmc.org.in/register. Candidates who have already applied do not need to submit a repeat application. Check natboard.edu.in directly for the revised official FMGE January/February 2027 exam date and bulletin.",
+  },
+  {
     q: "Where can I practise free FMGE MCQs?",
     a: "You can start with GalenAI's free NEET PG and FMGE MCQ practice page, which covers NMC MBBS subjects shared with the FMGE syllabus, with an explanation for every answer. Dedicated FMGE modules coming soon.",
   },
@@ -71,7 +75,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-30" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2027-01-01" }),
           faqLd(FAQS),
         ]}
       />
@@ -81,7 +85,23 @@ export default function Page() {
         title={<>FMGE syllabus, marks <span className="acc">and pattern.</span></>}
         lead="The FMGE bulletin publishes a subject-wise marks blueprint, so this page can show real numbers. Everything below is from the official NBEMS bulletin."
       >
-        <p className="mt-4 text-xs opacity-75">FAQs updated 30 December 2026.</p>
+        <p className="exam-status" role="note">
+          <b>FMGE January/February 2027 status</b>
+          <strong className="font-semibold">NMC Eligibility Certificate window:</strong> Under NMC Public Notice{" "}
+          <code>R.15015/(Gen.)(34)/2024-Regn</code> (EMRB), online applications are open from{" "}
+          <strong className="font-semibold">7 December 2026 (10:00 AM) to 6 January 2027 (6:00 PM)</strong> at{" "}
+          <a href="https://application.nmc.org.in/register" rel="noopener noreferrer" className="underline">
+            application.nmc.org.in/register
+          </a>
+          . Candidates who have already applied do not need to submit a repeat application.{" "}
+          <strong className="font-semibold">Exam date and bulletin:</strong> The previously tentative 9 January 2027
+          slot was deferred/rescheduled; verify the revised official FMGE January/February 2027 date and bulletin directly on{" "}
+          <a href="https://natboard.edu.in/viewnbeexam?exam=fmge" rel="noopener noreferrer" className="underline">
+            natboard.edu.in
+          </a>
+          .
+        </p>
+        <p className="mt-4 text-xs opacity-75">Updated 1 January 2027.</p>
       </ExamHeader>
 
       <ExamBody

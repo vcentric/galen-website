@@ -16,7 +16,40 @@ import { getAllLessons } from "@/lib/learn";
  * /go/*, /qr, /keystatic and skeleton pages never appear.
  * (The old static public/sitemap.xml that shadowed this file has been deleted.)
  */
-const CONTENT_UPDATED = new Date("2026-12-30");
+// Honest per-route modification dates (no single build stamp across untouched pages).
+const DEFAULT_CONTENT_UPDATED = new Date("2026-12-26");
+const LEARN_FALLBACK_DATE = new Date("2026-12-15");
+
+const STATIC_LAST_MOD: Record<string, string> = {
+  "": "2026-12-29",
+  "/institutions": "2027-01-01",
+  "/team": "2026-12-29",
+  "/privacy": "2026-11-20",
+  "/terms": "2026-11-20",
+  "/features": "2026-12-29",
+  "/how-to-use": "2026-12-29",
+  "/contact": "2026-12-29",
+};
+
+const specLastMod = (path: string): Date => {
+  if (path.startsWith("/institutions/")) return new Date("2026-12-29");
+  if (path.startsWith("/features/") || path.startsWith("/for/") || path.startsWith("/vs/")) {
+    return new Date("2026-12-26");
+  }
+  return DEFAULT_CONTENT_UPDATED;
+};
+
+const EXAM_LAST_MOD: Record<string, string> = {
+  "/exams": "2026-12-26",
+  "/exams/neet-pg": "2027-01-01",
+  "/exams/neet-pg-eligibility-and-application": "2026-12-11",
+  "/exams/neet-pg-exam-pattern-and-syllabus": "2026-11-15",
+  "/exams/neet-pg-test-day-guide": "2026-12-11",
+  "/exams/neet-pg-result-and-counselling": "2026-12-30",
+  "/exams/neet-pg-preparation-guide": "2027-01-01",
+  "/exams/neet-pg-mcq-practice": "2027-01-01",
+  "/exams/fmge-syllabus-and-pattern": "2027-01-01",
+};
 
 const maxDate = (dates: (string | undefined)[], fallback: Date): Date => {
   const times = dates.map((d) => (d ? new Date(d).getTime() : NaN)).filter((t) => Number.isFinite(t));
@@ -26,22 +59,36 @@ const maxDate = (dates: (string | undefined)[], fallback: Date): Date => {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPostsMeta();
   const url = (path: string) => `${SITE.url}${path}`;
+  const blogLastMod = maxDate(
+    posts.map((p) => p.updatedDate || p.date),
+    new Date("2026-12-30"),
+  );
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes
     .filter((r) => r.live)
     .map((r) => ({
       url: url(r.path),
-      lastModified: CONTENT_UPDATED,
+      lastModified:
+        r.path === "/blog"
+          ? blogLastMod
+          : STATIC_LAST_MOD[r.path]
+            ? new Date(STATIC_LAST_MOD[r.path])
+            : DEFAULT_CONTENT_UPDATED,
       changeFrequency: r.path === "" || r.path === "/blog" ? "weekly" : "monthly",
       priority: r.priority,
     }));
 
   const specEntries: MetadataRoute.Sitemap = specPages
     .filter((p) => p.status === "live")
-    .map((p) => ({ url: url(p.path), lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.7 }));
+    .map((p) => ({ url: url(p.path), lastModified: specLastMod(p.path), changeFrequency: "monthly", priority: 0.7 }));
 
   const howToEntries: MetadataRoute.Sitemap = HOW_TO_LIVE
-    ? howToPaths().map((p) => ({ url: url(p), lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.5 }))
+    ? howToPaths().map((p) => ({
+        url: url(p),
+        lastModified: new Date("2026-12-26"),
+        changeFrequency: "monthly",
+        priority: 0.5,
+      }))
     : [];
 
   const lessons = getAllLessons();
@@ -49,7 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const anyReviewed = published.length > 0;
   const learnLastMod = maxDate(
     published.map((l) => l.reviewedOn || l.publishDate),
-    CONTENT_UPDATED,
+    LEARN_FALLBACK_DATE,
   );
   const learnEntries: MetadataRoute.Sitemap = [
     ...(anyReviewed ? [{ url: url("/learn"), lastModified: learnLastMod, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
@@ -59,14 +106,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: url(`/learn/${sub}`),
         lastModified: maxDate(
           published.filter((l) => l.subject === sub).map((l) => l.reviewedOn || l.publishDate),
-          CONTENT_UPDATED,
+          LEARN_FALLBACK_DATE,
         ),
         changeFrequency: "weekly" as const,
         priority: 0.7,
       })),
     ...published.map((l) => ({
       url: url(l.path),
-      lastModified: l.reviewedOn || l.publishDate ? new Date(l.reviewedOn || l.publishDate) : CONTENT_UPDATED,
+      lastModified: l.reviewedOn || l.publishDate ? new Date(l.reviewedOn || l.publishDate) : LEARN_FALLBACK_DATE,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
@@ -75,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const examEntries: MetadataRoute.Sitemap = EXAM_PAGES_LIVE
     ? EXAM_PAGES.filter((p) => p !== "/exams/neet-pg-mcq-practice" || mcqPageIndexable(anyReviewed)).map((p) => ({
         url: url(p),
-        lastModified: CONTENT_UPDATED,
+        lastModified: new Date(EXAM_LAST_MOD[p] ?? "2026-12-26"),
         changeFrequency: "monthly",
         priority: 0.7,
       }))
@@ -83,7 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: url(`/blog/${post.slug}`),
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updatedDate || post.date),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -93,8 +140,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categoryEntries: MetadataRoute.Sitemap = activeCategories.map((category) => ({
     url: url(`/blog/category/${getCategorySlug(category)}`),
     lastModified: maxDate(
-      posts.filter((p) => p.category === category).map((p) => p.date),
-      CONTENT_UPDATED,
+      posts.filter((p) => p.category === category).map((p) => p.updatedDate || p.date),
+      blogLastMod,
     ),
     changeFrequency: "weekly",
     priority: 0.5,

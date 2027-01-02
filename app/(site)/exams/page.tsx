@@ -8,7 +8,7 @@ const path = "/exams";
 export const metadata = buildMetadata({
   title: "Exam Guides: NEET PG and FMGE",
   description:
-    "Plain guides to NEET PG and FMGE: exam pattern, eligibility, application, preparation, test day and results, with every exam fact taken from the official NBEMS bulletin.",
+    "Plain guides to NEET PG and FMGE: pattern, eligibility, application, prep, test day, and results. Every exam fact comes from the official NBEMS bulletin.",
   path,
   noindex: !EXAM_PAGES_LIVE,
   image: "/og/exams.png",

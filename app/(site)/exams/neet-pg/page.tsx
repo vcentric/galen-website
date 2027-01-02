@@ -6,9 +6,9 @@ import { ExamBody, ExamHeader, FactTable, VerifiedBox, StatusBanner } from "@/ap
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg";
-const TITLE = "NEET PG Guide 2026-2027: Dates, Pattern, Prep";
+const TITLE = "NEET PG Guide: Pattern, Syllabus, Dates & Prep";
 const DESCRIPTION =
-  "A plain guide to NEET PG: what it is, how a cycle runs from application to counselling, the exam pattern, and where to start preparing. From the NBEMS bulletin.";
+  "Complete evergreen NEET PG guide: exam pattern, NMC syllabus, eligibility, cycle stages, counselling, and preparation roadmap based on NBEMS bulletins.";
 
 export const metadata = buildMetadata({
   title: TITLE,
@@ -65,7 +65,7 @@ export default function Page() {
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-30" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2027-01-01" }),
           faqLd(FAQS),
         ]}
       />
@@ -76,7 +76,17 @@ export default function Page() {
         lead="One exam decides most MD, MS and PG Diploma seats in India. This guide covers what it is, how a cycle runs, and how to start preparing, with every exam fact taken from the official NBEMS bulletin."
       >
         <StatusBanner checked={NEET_PG_LAST_CHECKED} />
-        <p className="mt-2 text-xs opacity-75">FAQs updated 30 December 2026.</p>
+        <p className="mt-2 text-xs opacity-75">
+          Guide and FAQs updated 1 January 2027. Tracking 2027 dates? See the{" "}
+          <Link href="/blog/neet-pg-2027-exam-date-pattern-and-preparation-timeline" className="underline">
+            NEET PG 2027 exam date &amp; NBEMS calendar tracker
+          </Link>{" "}
+          or jump straight to{" "}
+          <Link href="/exams/neet-pg-mcq-practice" className="underline">
+            free MCQ practice
+          </Link>
+          .
+        </p>
       </ExamHeader>
 
       <ExamBody

@@ -73,6 +73,10 @@ export default config({
           label: "Publish date",
           validation: { isRequired: true },
         }),
+        updated_date: fields.date({
+          label: "Updated date",
+          description: "Optional. Set when an existing post is materially refreshed (drives dateModified, visible Updated note, and sitemap lastmod).",
+        }),
         read_time_minutes: fields.integer({
           label: "Read time (minutes)",
           description: "Leave empty to auto-calculate from content. Set to override.",

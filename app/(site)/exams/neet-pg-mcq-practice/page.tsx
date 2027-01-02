@@ -7,14 +7,13 @@ import { mcqPageIndexable } from "@/lib/exams";
 import McqPractice from "@/app/components/v2/McqPractice";
 
 const path = "/exams/neet-pg-mcq-practice";
-const TITLE = "Free NEET PG & FMGE MCQ Practice";
-const DESCRIPTION =
-  "Free MCQ practice for NEET PG, INI-CET and FMGE, built from GalenAI lessons and mapped to NMC competencies, with an explanation for every answer.";
 const lessons = getAllLessons();
 const anyReviewed = lessons.some((l) => l.isPublished);
 const indexable = mcqPageIndexable(anyReviewed);
 // When the page is public, serve reviewed questions only. Drafts are visible only while the page is noindex.
 const mcqs = getAllMcqs(indexable);
+const TITLE = `Free NEET PG & FMGE MCQ Practice (${mcqs.length} Qs)`;
+const DESCRIPTION = `Practise ${mcqs.length} free NEET PG, INI-CET and FMGE MCQs with no login required. Mapped to NMC competencies with explanations linking to full MBBS lessons.`;
 
 export const metadata = buildMetadata({
   title: TITLE,
@@ -43,13 +42,13 @@ const FAQS = [
   },
 ];
 
-const SUBJECT_HUBS: [string, string][] = [
-  ["Anatomy", "/learn/anatomy"],
-  ["Physiology", "/learn/physiology"],
-  ["Biochemistry", "/learn/biochemistry"],
-  ["Pathology", "/learn/pathology"],
-  ["Microbiology", "/learn/microbiology"],
-  ["Pharmacology", "/learn/pharmacology"],
+const SUBJECT_HUBS: [string, string, string][] = [
+  ["anatomy", "Anatomy", "/learn/anatomy"],
+  ["physiology", "Physiology", "/learn/physiology"],
+  ["biochemistry", "Biochemistry", "/learn/biochemistry"],
+  ["pathology", "Pathology", "/learn/pathology"],
+  ["microbiology", "Microbiology", "/learn/microbiology"],
+  ["pharmacology", "Pharmacology", "/learn/pharmacology"],
 ];
 
 export default function Page() {
@@ -59,13 +58,17 @@ export default function Page() {
     { name: "NEET PG guide", path: "/exams/neet-pg" },
     { name: "MCQ practice", path },
   ];
-  const subjects = [...new Set(mcqs.map((q) => q.subject))].map((key) => ({ key, name: subjectName(key) }));
+  const countBySubject = new Map<string, number>();
+  for (const q of mcqs) {
+    countBySubject.set(q.subject, (countBySubject.get(q.subject) ?? 0) + 1);
+  }
+  const subjects = [...countBySubject.keys()].map((key) => ({ key, name: subjectName(key) }));
   return (
     <div className="v2 lesson exam">
       <JsonLd
         data={[
           breadcrumbLd(trail),
-          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2026-12-29" }),
+          articleLd({ headline: TITLE, description: DESCRIPTION, path, datePublished: "2026-11-15", dateModified: "2027-01-01" }),
           faqLd(FAQS),
         ]}
       />
@@ -76,7 +79,7 @@ export default function Page() {
         lead="Questions come from GalenAI lessons on basic medical subjects. Pick a subject, answer, and read why. Every question links back to its lesson."
       >
         <p className="mt-4 text-sm font-semibold opacity-80">
-          {mcqs.length} free MCQs across {subjects.length} subjects · Updated 29 December 2026
+          {mcqs.length} free MCQs across {subjects.length} subjects · No login required · Updated 1 January 2027
         </p>
         {!indexable && (
           <p className="exam-status" role="note">
@@ -89,14 +92,25 @@ export default function Page() {
         <section className="lesson-body exam-body mt-12" aria-labelledby="explore-subjects">
           <h2 id="explore-subjects">Explore lessons and exam prep</h2>
           <p>
-            Every question above comes from an NMC-mapped MBBS lesson. Browse subject hubs or see how GalenAI supports each exam:
+            Every question above comes from an NMC-mapped MBBS lesson. Browse each subject hub with live question counts, or see how GalenAI supports each exam:
           </p>
-          <ul>
-            {SUBJECT_HUBS.map(([label, href]) => (
-              <li key={href}>
-                <Link href={href}>{label} lessons</Link>
-              </li>
-            ))}
+          <ul className="!list-none !pl-0 flex flex-wrap gap-2.5 my-5">
+            {SUBJECT_HUBS.map(([key, label, href]) => {
+              const count = countBySubject.get(key) ?? 0;
+              return (
+                <li key={href} className="!m-0">
+                  <Link
+                    href={href}
+                    className="inline-flex items-center gap-2 rounded-full border border-[rgba(46,46,46,0.18)] bg-white px-3.5 py-1.5 text-sm font-semibold !no-underline hover:border-[var(--color-orange)]"
+                  >
+                    <span>{label}</span>
+                    <span className="rounded-full bg-[rgba(46,46,46,0.07)] px-2 py-0.5 text-xs font-bold tabular-nums opacity-85">
+                      {count} MCQs
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <p>
             Preparing for a specific exam? Explore <Link href="/for/neet-pg">GalenAI for NEET PG</Link>,{" "}

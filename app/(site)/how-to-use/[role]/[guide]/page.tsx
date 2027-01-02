@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const roleLabel = ROLE_SINGULAR[hit.r.label] ?? hit.r.label;
   return buildMetadata({
     title: `${hit.g.title}: GalenAI ${roleLabel} Guide`,
-    description: `${hit.g.description} A step-by-step GalenAI guide for ${hit.r.label.toLowerCase()}, with screenshots of every screen.`.slice(0, 160),
+    description: `${hit.g.description} A step-by-step GalenAI guide for ${hit.r.label.toLowerCase()}, with screenshots of every screen.`,
     path: `/how-to-use/${role}/${guide}`,
     noindex: !HOW_TO_LIVE,
     image: "/og/how-to-use.png",

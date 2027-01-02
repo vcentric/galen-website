@@ -39,6 +39,7 @@ function buildArticleJsonLd(meta: PostMeta, slug: string) {
   const pageUrl = `${BASE_URL}/blog/${slug}`;
   const imageUrl = absoluteImageUrl(meta.coverImage);
   const publishedIso = new Date(meta.date).toISOString();
+  const modifiedIso = new Date(meta.updatedDate || meta.date).toISOString();
 
   // A named person shows author E-E-A-T; the generic "Team GalenAI" byline isn't a
   // person, so it's expressed as the Organization instead.
@@ -58,7 +59,7 @@ function buildArticleJsonLd(meta: PostMeta, slug: string) {
     description: meta.metaDescription || meta.excerpt,
     ...(imageUrl ? { image: imageUrl } : {}),
     datePublished: publishedIso,
-    dateModified: publishedIso,
+    dateModified: modifiedIso,
     author,
     publisher: {
       "@type": "Organization",
@@ -183,6 +184,12 @@ export default async function BlogPostPage({
                   </span>
                   <span className="text-black/10">•</span>
                   <span>{formatDate(meta.date)}</span>
+                  {meta.updatedDate && meta.updatedDate !== meta.date && (
+                    <>
+                      <span className="text-black/10">•</span>
+                      <span>Updated {formatDate(meta.updatedDate)}</span>
+                    </>
+                  )}
                   <span className="text-black/10">•</span>
                   <span className="flex items-center gap-1.5">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

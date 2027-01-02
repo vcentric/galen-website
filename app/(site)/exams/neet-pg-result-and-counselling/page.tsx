@@ -6,7 +6,7 @@ import PercentileCalculator from "@/app/components/v2/PercentileCalculator";
 import { EXAM_PAGES_LIVE, NEET_PG_LAST_CHECKED } from "@/lib/exams";
 
 const path = "/exams/neet-pg-result-and-counselling";
-const TITLE = "NEET PG Percentile Calculator, Cut-off & Counselling";
+const TITLE = "NEET PG Percentile Calculator & Counselling";
 const DESCRIPTION =
   "Calculate your NEET PG percentile using the official NBEMS formula, check category qualifying cut-offs (50th, 45th, 40th), tie-breakers and MCC counselling.";
 

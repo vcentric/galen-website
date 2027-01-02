@@ -52,36 +52,7 @@ const contactPageLd = {
   description:
     "Get in touch with GalenAI: student support, medical college and faculty enquiries, demos and partnerships. Email, phone and WhatsApp. Bengaluru, India.",
   isPartOf: { "@id": `${SITE.url}/#website` },
-  mainEntity: {
-    "@id": `${SITE.url}/#organization`,
-    "@type": "Organization",
-    name: SITE.name,
-    email: CONTACT.corporate,
-    telephone: CONTACT.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: CONTACT.address,
-      addressLocality: "Bengaluru",
-      postalCode: "560078",
-      addressCountry: "IN",
-    },
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        email: CONTACT.corporate,
-        telephone: CONTACT.phone,
-        areaServed: "IN",
-        availableLanguage: "en",
-      },
-      {
-        "@type": "ContactPoint",
-        contactType: "customer support",
-        email: CONTACT.support,
-        availableLanguage: "en",
-      },
-    ],
-  },
+  mainEntity: { "@id": `${SITE.url}/#organization` },
 };
 
 /** Contact details must match lib/site.ts exactly (design system section 8). */

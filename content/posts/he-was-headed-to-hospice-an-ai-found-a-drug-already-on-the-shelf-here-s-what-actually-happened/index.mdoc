@@ -85,15 +85,65 @@ Early candidates under study include bosutinib for ALS, metreleptin for severe a
 A post about this case went viral on X, describing the patient as 37 years old and saying he responded within a week. The documented record says he was 50, and that a week-long response came after two years and five failed regimens, not instead of them. Worth checking the original source before sharing a number.
 {% /callout %}
 
+## At a glance: documented case record vs. viral post
+
+{% table %}
+- **Detail**
+- **Viral X post**
+- **Documented record (NEJM / Every Cure)**
+---
+- **Patient age**
+- 37 years old
+- 50 years old (identified publicly as Alan)
+---
+- **Prior treatment history**
+- Omitted prior failed regimens
+- Two years of iMCD and five failed regimens (BTK inhibitors, immunosuppressants, anti-cancer agents)
+---
+- **Drug and model**
+- AI-found repurposed drug
+- Adalimumab (approved for rheumatoid arthritis and Crohn's disease), top-ranked by KGML-xDTD
+---
+- **Response and remission**
+- Responded within a week
+- Organs began recovering within days of adding adalimumab to regimen six; 22 months of remission as of Feb 2025
+---
+- **Underlying biology**
+- Not highlighted
+- Elevated TNF activity confirmed in blood samples from iMCD patients with the most severe disease
+---
+- **Follow-on platform**
+- Not specified
+- Every Cure's MATRIX scores ~75 million drug-disease combinations (USD 48.3M ARPA-H, USD 60M Audacious Project); goal of 15 to 25 validated treatments by 2030
+{% /table %}
+
 ## Limits of this case study
 
 One documented case isn't a clinical trial. Twenty-two months is a real and meaningful remission, and it's also a number measured at the time of publication, not a guarantee the disease won't return, the way it returned five times before. The honest version of this story is a genuine success built on real biology, with real uncertainty still attached. Both things are true at once.
+
+## Frequently asked questions
+
+### Which drug did the AI model identify for Castleman disease?
+
+The KGML-xDTD knowledge-graph model ranked adalimumab, an FDA-approved drug for rheumatoid arthritis and Crohn's disease, as the top candidate for idiopathic multicentric Castleman disease (iMCD). When added to Alan's sixth regimen alongside his existing BTK inhibitor and immune-suppressing drugs, his symptoms eased within days and he reached 22 months of remission as of February 2025.
+
+### What did the viral post about this hospice case get wrong?
+
+A viral post on X stated the patient was 37 years old and responded within a week. The documented record states he was 50 years old, and that the rapid improvement followed two years of illness and five failed treatment regimens rather than replacing them.
+
+### What biological mechanism explained why adalimumab worked?
+
+Adalimumab blocks tumor necrosis factor (TNF). When David Fajgenbaum's team checked blood samples from iMCD patients, those with the most severe disease had unusually high TNF activity, giving the team a biological reason to act on the model's ranking.
+
+### Does this case prove AI drug repurposing works reliably across diseases?
+
+No. One documented case is not a clinical trial, and 22 months of remission reflects the point of publication rather than a permanent guarantee. Other candidates flagged by Every Cure's MATRIX platform, such as bosutinib for ALS, metreleptin for severe anorexia, and leucovorin for some cases of autism spectrum disorder, remain unconfirmed hypotheses.
 
 ## Why this is worth knowing as a student, not just a headline
 
 The habit that actually matters here isn't "trust the AI." It's the one Fajgenbaum's team used before they trusted it: they had a prediction, and they went looking for the biology that would explain it, elevated TNF levels in the sickest patients, before anyone gave a patient the drug. The model pointed somewhere. The reasoning is what made it safe to act on.
 
-That's the same habit worth building with anything an AI tells you while you're still a student, a viral post, a chatbot answer, a study tool. Check where it came from. Ask what would have to be true for it to be right. A result without a reason behind it is a guess wearing a lab coat.
+That's the same habit worth building with anything an AI tells you while you're still a student, a viral post, a chatbot answer, a study tool. Check where it came from. Ask what would have to be true for it to be right. A result without a reason behind it is a guess wearing a lab coat. For why checking the source matters equally during exam prep, read our analysis of [hallucinated pedagogy in general chatbots](/blog/hallucinated-pedagogy-the-hidden-danger-of-using-chat-gpt-for-medical-studies).
 
 {% actionBox title="Build that habit here first" %}
 Most AI tools students use weren't built for medicine. They answer from the open internet, and when they don't actually know something, they still answer anyway, confidently, and sometimes wrong. You end up trusting a result with no reason attached, the exact thing Fajgenbaum's team was careful not to do.

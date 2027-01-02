@@ -93,7 +93,35 @@ This isn't contained to individual study sessions either. A 2026 Lancet systemat
 
 ## It's not just citations
 
-The Loyzide mix-up wasn't a citation problem. It was the explanation itself, the drug class, the indication, the mechanism, that was wrong, which is a harder failure to catch because there's no reference to go check in the first place. That's not an isolated incident either. A 2023 medical-education hazards review found that ChatGPT, evaluated against a medical licensing exam, still missed more than one in three questions. The same review found a separate study in which researchers couldn't even locate 16% of the references ChatGPT had cited, not fabricated exactly, just unfindable. The review also flagged something quieter but just as serious: when a student uses the tool to generate a differential diagnosis but leaves out one physical exam finding, the model doesn't know what it doesn't have. It simply generates a confident, incomplete list, with no indication anything is missing.
+The Loyzide mix-up wasn't a citation problem. It was the explanation itself, the drug class, the indication, the mechanism, that was wrong, which is a harder failure to catch because there's no reference to go check in the first place. That's not an isolated incident either. A 2023 medical-education hazards review found that ChatGPT, evaluated against a medical licensing exam, still missed more than one in three questions. The same review found a separate study in which researchers couldn't even locate 16% of the references ChatGPT had cited, not fabricated exactly, just unfindable. The review also flagged something quieter but just as serious: when a student uses the tool to generate a differential diagnosis but leaves out one physical exam finding, the model doesn't know what it doesn't have. It simply generates a confident, incomplete list, with no indication anything is missing. And follow-up pushback carries its own risk: our review of [asking medical AI "Are you sure?"](/blog/ask-medical-ai-are-you-sure-study) shows how easily a bare prompt can flip a model's answer. To compare an open-web chatbot against a curriculum-grounded study companion directly, see [GalenAI vs. ChatGPT](/vs/chatgpt).
+
+## Measured hallucination and error findings in this post
+
+{% table %}
+- **Source / study**
+- **What was tested**
+- **Reported finding**
+---
+- **Gravel et al. (2023)**
+- GPT-3.5 on medical questions (59 citations across 20 answers)
+- 69% of citations fabricated outright, using real journal, publisher, and author names
+---
+- **Deakin University study (2026)**
+- GPT-4o on mental health literature citations
+- 56% fake or contained errors overall (6% major depressive disorder, 28% binge eating disorder, 29% body dysmorphic disorder)
+---
+- **The Lancet systematic review (2026)**
+- Fabricated references in published biomedical literature (2023 to 2025)
+- Twelve-fold increase
+---
+- **Medical-education hazards review (2023)**
+- ChatGPT on licensing exam questions and cited references
+- Missed more than 1 in 3 exam questions; 16% of cited references unfindable
+---
+- **Doctor query shared with GalenAI (2026)**
+- Loyzide drug identification (Indian brand)
+- First described as Losartan/Hydrochlorothiazide (antihypertensive); gave gliclazide (oral antidiabetic) on second ask, same tone
+{% /table %}
 
 ## Why this hits differently when you're the one learning
 
@@ -141,6 +169,7 @@ ChatGPT isn't lying to you in any sense it's aware of. It's predicting plausible
 ### Related on GalenAI
 
 - [GalenAI vs. ChatGPT](/vs/chatgpt): why curriculum-grounded medical AI outperforms general chatbots.
+- [Ask Medical AI "Are You Sure?" Study](/blog/ask-medical-ai-are-you-sure-study): what happened when 10 AI models were challenged on medical answers.
 - [AI Tutor](/features/ai-tutor): get verifiable explanations anchored in NMC-standard content.
 - [Tutor Modes](/features/tutor-modes): learn with Explain, Socratic, Case-based, and Quick Q&A modes.
 - [AI Quiz Generator](/features/ai-quiz-generator): test your understanding with targeted practice questions.
